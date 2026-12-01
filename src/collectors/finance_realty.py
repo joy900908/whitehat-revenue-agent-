@@ -6,26 +6,30 @@ import os
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Any
 
 from src.models import RawItem
 from src.storage import today_kst_str
 
-# 투자자가 특히 주목하는 핵심 사실 공시 키워드 (단순 정정·형식 공시 노이즈 제거)
-IMPORTANT_DART_KEYWORDS = (
-    "단일판매",
-    "공급계약",
-    "영업(잠정)실적",
-    "유상증자",
-    "무상증자",
-    "자기주식",
-    "현금ㆍ현물배당",
-    "전환사채",
-    "신규시설투자",
-    "주요사항보고서",
-    "최대주주변경",
+# 수익성·관심도가 가장 높은 핵심 사실 공시 분류 (IPO·공모주, 배당·자사주, 수주·실적, 5% 지분)
+DART_CATEGORY_RULES: list[tuple[str, tuple[str, ...]]] = [
+    ("IPO·공모주", ("증권신고서(지분증권)", "투자설명서", "증권발행실적보고서", "신규상장")),
+    ("배당·주주환원", ("현금ㆍ현물배당", "주식소각결정", "자기주식취득", "자기주식처분", "무상증자")),
+    ("수주·실적", ("단일판매", "공급계약", "영업(잠정)실적", "신규시설투자")),
+    ("지분·자본변동", ("대량보유상황보고서", "최대주주변경", "유상증자", "전환사채", "주요사항보고서")),
+]
+
+IMPORTANT_DART_KEYWORDS: tuple[str, ...] = tuple(
+    kw for _, kws in DART_CATEGORY_RULES for kw in kws
 )
+
+
+def _classify_dart_report(report_nm: str) -> str | None:
+    for label, keywords in DART_CATEGORY_RULES:
+        if any(kw in report_nm for kw in keywords):
+            return label
+    return None
 
 
 def _http_get_json(url: str, timeout: int = 15) -> Any:
@@ -134,18 +138,19 @@ def collect_finance_realty(demo: bool = False, max_items: int = 5) -> list[RawIt
 
     items: list[RawItem] = []
 
-    # 1) 금융감독원 DART 공식 API
+    # 1) 금융감독원 DART 공식 API (최근 3일 윈도우 조회로 공모주·배당·수주 공시 누락 방지)
     dart_key = os.getenv("DART_API_KEY", "").strip()
     if dart_key:
         try:
-            today_compact = datetime.now().strftime("%Y%m%d")
+            end_dt = datetime.now()
+            bgn_dt = end_dt - timedelta(days=2)
             params = urllib.parse.urlencode(
                 {
                     "crtfc_key": dart_key,
-                    "bgn_de": today_compact,
-                    "end_de": today_compact,
+                    "bgn_de": bgn_dt.strftime("%Y%m%d"),
+                    "end_de": end_dt.strftime("%Y%m%d"),
                     "page_no": "1",
-                    "page_count": "50",
+                    "page_count": "100",
                 }
             )
             url = f"https://opendart.fss.or.kr/api/list.json?{params}"
@@ -153,7 +158,8 @@ def collect_finance_realty(demo: bool = False, max_items: int = 5) -> list[RawIt
             rows = data.get("list", []) if isinstance(data, dict) else []
             for row in rows:
                 report_nm = str(row.get("report_nm") or "").strip()
-                if not any(kw in report_nm for kw in IMPORTANT_DART_KEYWORDS):
+                category = _classify_dart_report(report_nm)
+                if not category:
                     continue
                 rcept_no = str(row.get("rcept_no") or "")
                 corp_name = str(row.get("corp_name") or "").strip()
@@ -164,18 +170,22 @@ def collect_finance_realty(demo: bool = False, max_items: int = 5) -> list[RawIt
                     RawItem(
                         item_id=f"dart-{rcept_no}",
                         topic="finance_realty",
-                        source_name="금융감독원 DART 공식 API",
-                        title=f"[{corp_name}] {report_nm}",
+                        source_name=f"금융감독원 DART ({category})",
+                        title=f"[{category} · {corp_name}] {report_nm}",
                         source_url=link,
                         published_at=today_kst_str(),
-                        raw_summary=f"{corp_name}({row.get('stock_code', '비상장')})의 '{report_nm}' 공식 공시가 접수되었습니다.",
+                        raw_summary=(
+                            f"{corp_name}({row.get('stock_code') or '비상장/IPO'})의 "
+                            f"[{category}] 공식 공시('{report_nm}')가 금융감독원 DART에 접수되었습니다."
+                        ),
                         verified_facts={
+                            "공시분류": category,
                             "기업명": corp_name,
-                            "종목코드": str(row.get("stock_code") or "해당없음"),
+                            "종목코드": str(row.get("stock_code") or "비상장/상장준비"),
                             "보고서명": report_nm,
-                            "접수일자": str(row.get("rcept_dt") or today_compact),
+                            "접수일자": str(row.get("rcept_dt") or end_dt.strftime("%Y%m%d")),
                         },
-                        tags=["공시", "DART", "주식", "기업", report_nm],
+                        tags=["공시", "DART", "주식", "기업", category, report_nm],
                     )
                 )
                 if len(items) >= max_items:
