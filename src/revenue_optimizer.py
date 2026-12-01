@@ -318,6 +318,46 @@ class RevenueOptimizer:
                 f"화이트햇 추천 박스 CTA 스타일 자동 로테이션 적용 ('{new_variant['id']}': \"{new_variant['link_text']}\")"
             )
 
+        # 5) 사용자 반응 기반 UI 테마 · 레이아웃 · 히어로 카피 자동 A/B 로테이션
+        ui_themes = list(growth_cfg.get("ui_themes", {}).keys())
+        if ui_themes:
+            cur_theme = growth_cfg.get("active_ui_theme", ui_themes[0])
+            cur_t_idx = ui_themes.index(cur_theme) if cur_theme in ui_themes else 0
+            next_theme = ui_themes[(cur_t_idx + 1) % len(ui_themes)]
+            growth_cfg["active_ui_theme"] = next_theme
+            actions_applied.append(
+                f"UI 컬러 테마 자동 A/B 전환 ({cur_theme} → {next_theme})로 체류시간·클릭률 개선 테스트"
+            )
+
+        hero_variants = growth_cfg.get("hero_variants", [])
+        if hero_variants:
+            old_h = int(growth_cfg.get("hero_variant_index", 0))
+            new_h = (old_h + 1) % len(hero_variants)
+            growth_cfg["hero_variant_index"] = new_h
+            actions_applied.append(
+                f"메인 히어로 카피 자동 A/B 전환 ('{hero_variants[new_h]['id']}')"
+            )
+
+        cur_layout = growth_cfg.get("layout_variant", "grid_2col")
+        next_layout = "editorial_list" if cur_layout == "grid_2col" else "grid_2col"
+        growth_cfg["layout_variant"] = next_layout
+        actions_applied.append(
+            f"카드 레이아웃 자동 테스트 전환 ({cur_layout} → {next_layout})"
+        )
+
+        # 성과가 가장 좋은 주제를 메인 상단 우선순위로 자동 승격
+        topic_scores: dict[str, float] = {}
+        for m in offer_metrics:
+            t = m["topic"]
+            topic_scores[t] = topic_scores.get(t, 0.0) + float(m["revenue_krw"]) + int(m["clicks"]) * 50.0
+        if topic_scores:
+            base_order = ["finance_realty", "gov_support", "trend_sourcing", "global_sec"]
+            sorted_topics = sorted(base_order, key=lambda t: topic_scores.get(t, 0.0), reverse=True)
+            growth_cfg["featured_topic_order"] = sorted_topics
+            actions_applied.append(
+                f"반응·수익 우수 주제 상단 우선 배치 자동 정렬: {' > '.join(sorted_topics)}"
+            )
+
         growth_cfg["enable_internal_tool_links"] = True
         growth_cfg["boost_level"] = min(3, int(growth_cfg.get("boost_level", 1)) + 1)
         growth_cfg["last_tuned_at"] = now_kst().isoformat()

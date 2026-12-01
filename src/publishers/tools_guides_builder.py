@@ -30,6 +30,8 @@ class ToolsAndGuidesBuilder:
         base_css: str,
         head_meta_html: str,
         adsense_slot_html: str,
+        sticky_header_fn: object | None = None,
+        telemetry_script: str = "",
     ) -> None:
         self.docs_dir = docs_dir
         self.tools_dir = docs_dir / "tools"
@@ -39,19 +41,8 @@ class ToolsAndGuidesBuilder:
         self.base_css = base_css
         self.head_meta_html = head_meta_html
         self.adsense_slot_html = adsense_slot_html
-
-    def _nav_html(self, prefix: str, active: str) -> str:
-        links = [
-            ("home", f"{prefix}index.html", "데일리 브리핑"),
-            ("tools", f"{prefix}tools/index.html", "무료 실무 계산기"),
-            ("guides", f"{prefix}guides/index.html", "핵심 비교 가이드"),
-            ("en", f"{prefix}en/index.html", "Global (US SEC)"),
-        ]
-        items = []
-        for key, href, label in links:
-            cls = "nav-link active" if key == active else "nav-link"
-            items.append(f'<a class="{cls}" href="{href}">{label}</a>')
-        return f'<nav class="top-nav">{"".join(items)}</nav>'
+        self.sticky_header_fn = sticky_header_fn
+        self.telemetry_script = telemetry_script
 
     def _wrap_page(
         self,
@@ -63,31 +54,30 @@ class ToolsAndGuidesBuilder:
         extra_script: str = "",
     ) -> str:
         extra_css = """
-        .top-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-        .nav-link {
-          text-decoration: none; font-size: 0.88rem; font-weight: 600;
-          padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
-          background: var(--card); color: var(--text);
-        }
-        .nav-link.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-        .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
-        .field label { display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 5px; }
+        .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 18px 0; }
+        .field label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
         .field input, .field select {
-          width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px;
-          font-size: 0.95rem; background: #fff;
+          width: 100%; padding: 11px 13px; border: 1px solid var(--border); border-radius: 10px;
+          font-size: 0.96rem; background: var(--surface-2); color: var(--text); outline: none;
         }
+        .field input:focus { border-color: var(--accent); background: var(--surface); }
         .result-box {
-          display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;
-          background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 16px; margin-top: 16px;
+          display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px;
+          background: var(--soft); border: 1px solid var(--accent); border-radius: 14px; padding: 18px; margin-top: 18px;
         }
-        .metric-label { font-size: 0.8rem; color: #475569; }
-        .metric-val { font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-top: 2px; }
-        .metric-val.positive { color: #0f766e; }
+        .metric-label { font-size: 0.79rem; font-weight: 600; color: var(--muted); }
+        .metric-val { font-size: 1.32rem; font-weight: 800; color: var(--text); margin-top: 3px; letter-spacing: -0.02em; }
+        .metric-val.positive { color: #059669; }
         .metric-val.negative { color: #dc2626; }
-        .compare-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
-        .compare-table th, .compare-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
-        .compare-table th { background: #f1f5f9; }
+        .compare-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.92rem; }
+        .compare-table th, .compare-table td { border: 1px solid var(--border); padding: 11px 13px; text-align: left; }
+        .compare-table th { background: var(--surface-2); color: var(--text); font-weight: 700; }
         """
+        header_html = (
+            self.sticky_header_fn(prefix, active)
+            if callable(self.sticky_header_fn)
+            else ""
+        )
         return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -99,21 +89,16 @@ class ToolsAndGuidesBuilder:
   <style>{self.base_css}{extra_css}</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <h1><a href="{prefix}index.html">{html.escape(self.site_title)}</a></h1>
-        <p class="subtitle">공식 출처 기반 화이트햇 데일리 브리핑 · 무료 실무 계산기 · 핵심 비교 가이드</p>
-      </div>
-    </header>
-    {self._nav_html(prefix, active)}
+  {header_html}
+  <div class="container narrow">
     {body_html}
     <footer>
-      <span>&copy; {now_kst().year} {html.escape(self.site_title)}</span>
-      <span><a href="{prefix}rss.xml">RSS</a> · <a href="{prefix}sitemap.xml">Sitemap</a></span>
+      <span>&copy; {now_kst().year} {html.escape(self.site_title)} · White-Hat Verified</span>
+      <span><a href="{prefix}index.html">데일리 브리핑</a> · <a href="{prefix}rss.xml">RSS</a> · <a href="{prefix}sitemap.xml">Sitemap</a></span>
     </footer>
   </div>
   {extra_script}
+  {self.telemetry_script}
 </body>
 </html>
 """

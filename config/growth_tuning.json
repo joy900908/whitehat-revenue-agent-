@@ -1,21 +1,67 @@
 {
   "boost_level": 1,
   "enable_internal_tool_links": true,
+  "active_ui_theme": "editorial_slate",
+  "layout_variant": "grid_2col",
+  "hero_variant_index": 0,
   "cta_variant_index": 0,
+  "featured_topic_order": [
+    "finance_realty",
+    "gov_support",
+    "trend_sourcing",
+    "global_sec"
+  ],
+  "ui_themes": {
+    "editorial_slate": {
+      "name": "Editorial Slate (핀테크 신뢰형)",
+      "accent": "#2563eb",
+      "accent_dark": "#1d4ed8",
+      "hero_bg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%)",
+      "soft_bg": "#eff6ff"
+    },
+    "emerald_wealth": {
+      "name": "Emerald Wealth (자산·비즈니스형)",
+      "accent": "#059669",
+      "accent_dark": "#047857",
+      "hero_bg": "linear-gradient(135deg, #064e3b 0%, #0f766e 55%, #1e293b 100%)",
+      "soft_bg": "#ecfdf5"
+    },
+    "midnight_pro": {
+      "name": "Midnight Pro (프리미엄 리서치형)",
+      "accent": "#4f46e5",
+      "accent_dark": "#4338ca",
+      "hero_bg": "linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #0f172a 100%)",
+      "soft_bg": "#eef2ff"
+    }
+  },
+  "hero_variants": [
+    {
+      "id": "trust_briefing",
+      "badge": "100% 공식 출처 · 매일 오전 8시 자동 업데이트",
+      "title": "돈과 시간을 아껴주는 핵심 실용 브리핑",
+      "subtitle": "정부지원금·나라장터 입찰, DART·미국 SEC 공시, 해외 히트상품 트렌드와 무료 실무 계산기를 광고·스팸 없이 한눈에 확인하세요."
+    },
+    {
+      "id": "action_tools",
+      "badge": "공식 API 검증 · 무료 실무 계산기 3종 포함",
+      "title": "놓치면 손해 보는 공고·공시·소싱 레이더",
+      "subtitle": "매일 쏟아지는 공공데이터와 글로벌 시장 신호에서 실무에 바로 쓰는 핵심 팩트만 AI가 선별해 정리합니다."
+    }
+  ],
   "cta_variants": [
     {
       "id": "soft_guide",
-      "label_affiliate": "제휴 참고 도구 (본문 관련 1건 엄선)",
+      "label_affiliate": "EDITOR'S PICK · 본문 연계 공식 파트너",
       "link_text": "공식 페이지에서 자세히 확인하기"
     },
     {
       "id": "benefit_highlight",
-      "label_affiliate": "실무 활용 추천 (무료 확인 가능)",
+      "label_affiliate": "실무 활용 추천 · 무료 확인 가능",
       "link_text": "혜택 및 상세 조건 바로 보기"
     },
     {
       "id": "comparison_action",
-      "label_affiliate": "독자 실무 연계 도구 (1건 선별)",
+      "label_affiliate": "독자 실무 연계 도구 · 1건 엄선",
       "link_text": "시세·조건 직접 비교해 보기"
     }
   ],
