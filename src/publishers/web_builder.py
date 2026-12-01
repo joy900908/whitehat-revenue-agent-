@@ -1,0 +1,350 @@
+from __future__ import annotations
+
+import html
+import os
+import re
+from pathlib import Path
+from typing import Any
+
+from src.storage import now_kst
+
+TOPIC_LABELS = {
+    "gov_support": ("정부지원금 · 입찰", "#0f766e"),
+    "finance_realty": ("DART 공시 · 청약", "#1d4ed8"),
+    "trend_sourcing": ("해외 히트상품 · 소싱", "#b45309"),
+}
+
+
+def make_slug(item_id: str) -> str:
+    cleaned = re.sub(r"[^a-zA-Z0-9_-]+", "-", item_id).strip("-").lower()
+    return cleaned[:80] or "post"
+
+
+class WebArchiveBuilder:
+    """
+    월 0원 GitHub Pages / Cloudflare Pages 호스팅용 SEO + 애드센스 + 맥락형 제휴 정적 사이트 빌더.
+    - 순수 정보 중심의 깔끔한 가독성 UI (팝업·스팸 광고 배제)
+    - 애드센스 ID 입력 시 자동 광고 스크립트 및 적정 위치 슬롯 삽입
+    - sitemap.xml 및 rss.xml 자동 생성으로 검색 유입(SEO) 최적화
+    """
+
+    def __init__(self, docs_dir: Path) -> None:
+        self.docs_dir = docs_dir
+        self.posts_dir = docs_dir / "posts"
+        self.site_title = os.getenv("SITE_TITLE", "데일리 실용 인사이트 허브")
+        self.base_url = os.getenv(
+            "SITE_BASE_URL", "https://example.github.io/whitehat-revenue-agent"
+        ).rstrip("/")
+        self.adsense_id = os.getenv("ADSENSE_CLIENT_ID", "").strip()
+
+    def _adsense_head(self) -> str:
+        if not self.adsense_id:
+            return ""
+        safe_id = html.escape(self.adsense_id)
+        return (
+            f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
+            f'?client={safe_id}" crossorigin="anonymous"></script>'
+        )
+
+    def _adsense_slot(self) -> str:
+        if not self.adsense_id:
+            return ""
+        safe_id = html.escape(self.adsense_id)
+        return f"""
+        <div class="ad-slot" aria-label="광고 영역">
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="{safe_id}"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({{}});</script>
+        </div>
+        """
+
+    def _base_css(self) -> str:
+        return """
+        :root {
+          --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569;
+          --border: #e2e8f0; --accent: #2563eb; --soft: #eff6ff;
+        }
+        * { box-sizing: border-box; }
+        body {
+          margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif;
+          background: var(--bg); color: var(--text); line-height: 1.65;
+        }
+        .container { max-width: 880px; margin: 0 auto; padding: 24px 18px 60px; }
+        header {
+          border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 24px;
+          display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px;
+        }
+        header h1 { margin: 0; font-size: 1.45rem; }
+        header h1 a { color: inherit; text-decoration: none; }
+        .subtitle { color: var(--muted); font-size: 0.92rem; margin: 4px 0 0; }
+        .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .filter-btn {
+          border: 1px solid var(--border); background: var(--card); color: var(--text);
+          padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: 0.88rem;
+        }
+        .filter-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+        .card {
+          background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+          padding: 20px 22px; margin-bottom: 16px; transition: box-shadow 0.15s ease;
+        }
+        .card:hover { box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06); }
+        .badge {
+          display: inline-block; font-size: 0.78rem; font-weight: 600; color: #fff;
+          padding: 3px 10px; border-radius: 999px; margin-right: 8px;
+        }
+        .meta { color: var(--muted); font-size: 0.84rem; margin-bottom: 8px; }
+        .card h2 { margin: 6px 0 10px; font-size: 1.15rem; }
+        .card h2 a { color: var(--text); text-decoration: none; }
+        .card h2 a:hover { color: var(--accent); }
+        .facts-table {
+          width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92rem;
+        }
+        .facts-table th, .facts-table td {
+          border: 1px solid var(--border); padding: 9px 12px; text-align: left;
+        }
+        .facts-table th { background: #f1f5f9; width: 28%; color: #334155; }
+        .bullets { padding-left: 20px; margin: 12px 0; }
+        .bullets li { margin-bottom: 6px; }
+        .tip-box {
+          background: var(--soft); border-left: 4px solid var(--accent);
+          padding: 12px 14px; border-radius: 8px; margin: 16px 0; font-size: 0.94rem;
+        }
+        .source-btn {
+          display: inline-block; margin-top: 8px; padding: 9px 16px; border-radius: 8px;
+          background: var(--text); color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 600;
+        }
+        .offer-box {
+          margin-top: 24px; padding: 16px 18px; border-radius: 12px;
+          border: 1px dashed #94a3b8; background: #f8fafc;
+        }
+        .offer-label { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+        .offer-box h3 { margin: 4px 0 6px; font-size: 1.02rem; }
+        .offer-box p { margin: 0 0 10px; font-size: 0.9rem; color: var(--muted); }
+        .offer-link { color: var(--accent); font-weight: 600; text-decoration: none; font-size: 0.92rem; }
+        .disclosure {
+          margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border);
+          font-size: 0.8rem; color: #64748b;
+        }
+        .ad-slot { margin: 20px 0; min-height: 24px; }
+        footer {
+          margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border);
+          color: var(--muted); font-size: 0.82rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+        }
+        """
+
+    def _render_post(self, record: dict[str, Any]) -> str:
+        p = record["payload"]
+        topic = record["topic"]
+        topic_name, color = TOPIC_LABELS.get(topic, (topic, "#334155"))
+        headline = html.escape(p["headline"])
+        source_name = html.escape(p["source_name"])
+        source_url = html.escape(p["source_url"])
+        pub_date = html.escape(record["published_date"])
+
+        facts_rows = "".join(
+            f"<tr><th>{html.escape(str(k))}</th><td>{html.escape(str(v))}</td></tr>"
+            for k, v in p.get("verified_facts", {}).items()
+        )
+        bullets_html = "".join(
+            f"<li>{html.escape(str(b))}</li>" for b in p.get("summary_bullets", [])
+        )
+        action_tip = html.escape(p.get("action_tip", ""))
+
+        offer_html = ""
+        offer = p.get("offer")
+        if offer:
+            offer_badge = "제휴 추천 도구" if offer.get("is_affiliate") else "실무 참고 자료"
+            offer_html = f"""
+            <aside class="offer-box">
+              <div class="offer-label">{offer_badge} (본문 관련 1건 엄선)</div>
+              <h3>{html.escape(offer['title'])}</h3>
+              <p>{html.escape(offer['description'])}</p>
+              <a class="offer-link" href="{html.escape(offer['tracked_url'])}" target="_blank" rel="noopener noreferrer nofollow">
+                자세히 살펴보기 &rarr;
+              </a>
+            </aside>
+            """
+
+        disclosures_html = "".join(
+            f"<p>{html.escape(d)}</p>" for d in p.get("disclosures", [])
+        )
+
+        return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{headline} | {html.escape(self.site_title)}</title>
+  <meta name="description" content="{html.escape(' '.join(p.get('summary_bullets', []))[:155])}" />
+  <style>{self._base_css()}</style>
+  {self._adsense_head()}
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1><a href="../index.html">{html.escape(self.site_title)}</a></h1>
+        <p class="subtitle">공식 출처 기반 화이트햇 데일리 브리핑 (스팸·과장 없는 사실 요약)</p>
+      </div>
+      <a href="../index.html" style="font-size:0.9rem;color:#2563eb;text-decoration:none;">&larr; 전체 목록</a>
+    </header>
+
+    <article class="card">
+      <div class="meta">
+        <span class="badge" style="background:{color}">{html.escape(topic_name)}</span>
+        <span>출처: {source_name}</span> · <span>{pub_date}</span>
+      </div>
+      <h2 style="font-size:1.35rem;margin-bottom:14px;">{headline}</h2>
+
+      <ul class="bullets">{bullets_html}</ul>
+
+      <table class="facts-table">
+        <tbody>{facts_rows}</tbody>
+      </table>
+
+      <div class="tip-box">
+        <strong>실무 체크포인트:</strong> {action_tip}
+      </div>
+
+      <a class="source-btn" href="{source_url}" target="_blank" rel="noopener noreferrer">
+        공식 원문 바로 확인하기 &rarr;
+      </a>
+
+      {self._adsense_slot()}
+      {offer_html}
+
+      <div class="disclosure">
+        {disclosures_html}
+      </div>
+    </article>
+
+    <footer>
+      <span>&copy; {now_kst().year} {html.escape(self.site_title)}</span>
+      <span>White-Hat Automated Curation · <a href="../rss.xml">RSS</a></span>
+    </footer>
+  </div>
+</body>
+</html>
+"""
+
+    def build_site(self, records: list[dict[str, Any]]) -> dict[str, Any]:
+        self.docs_dir.mkdir(parents=True, exist_ok=True)
+        self.posts_dir.mkdir(parents=True, exist_ok=True)
+
+        # 개별 포스트 HTML 생성
+        cards_html: list[str] = []
+        sitemap_urls: list[str] = [f"{self.base_url}/"]
+        rss_items: list[str] = []
+
+        for rec in records:
+            slug = rec["web_slug"]
+            post_file = self.posts_dir / f"{slug}.html"
+            post_file.write_text(self._render_post(rec), encoding="utf-8")
+
+            p = rec["payload"]
+            topic = rec["topic"]
+            topic_name, color = TOPIC_LABELS.get(topic, (topic, "#334155"))
+            post_url = f"{self.base_url}/posts/{slug}.html"
+            sitemap_urls.append(post_url)
+
+            first_bullet = html.escape(p.get("summary_bullets", [""])[0][:140])
+            cards_html.append(
+                f"""
+                <article class="card post-card" data-topic="{html.escape(topic)}">
+                  <div class="meta">
+                    <span class="badge" style="background:{color}">{html.escape(topic_name)}</span>
+                    <span>{html.escape(p['source_name'])}</span> · <span>{html.escape(rec['published_date'])}</span>
+                  </div>
+                  <h2><a href="posts/{slug}.html">{html.escape(p['headline'])}</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">{first_bullet}</p>
+                </article>
+                """
+            )
+            rss_items.append(
+                f"""
+                <item>
+                  <title>{html.escape(p['headline'])}</title>
+                  <link>{html.escape(post_url)}</link>
+                  <description>{first_bullet}</description>
+                  <guid>{html.escape(post_url)}</guid>
+                </item>
+                """
+            )
+
+        index_html = f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{html.escape(self.site_title)}</title>
+  <meta name="description" content="정부지원금·입찰, DART 공시·청약, 해외 히트상품 트렌드를 공식 출처 기반으로 매일 요약해 드립니다." />
+  <style>{self._base_css()}</style>
+  {self._adsense_head()}
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1><a href="index.html">{html.escape(self.site_title)}</a></h1>
+        <p class="subtitle">공식 출처 기반 화이트햇 데일리 브리핑 · 광고·스팸 최소화 원칙 준수</p>
+      </div>
+      <span style="font-size:0.84rem;color:#64748b;">최근 업데이트: {now_kst().strftime('%Y-%m-%d %H:%M KST')}</span>
+    </header>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterTopic('all', this)">전체 ({len(records)})</button>
+      <button class="filter-btn" onclick="filterTopic('gov_support', this)">정부지원금 · 입찰</button>
+      <button class="filter-btn" onclick="filterTopic('finance_realty', this)">DART 공시 · 청약</button>
+      <button class="filter-btn" onclick="filterTopic('trend_sourcing', this)">해외 히트상품 · 소싱</button>
+    </div>
+
+    {self._adsense_slot()}
+    <main id="post-list">
+      {''.join(cards_html) or '<div class="card">아직 등록된 브리핑이 없습니다.</div>'}
+    </main>
+
+    <footer>
+      <span>&copy; {now_kst().year} {html.escape(self.site_title)}</span>
+      <span><a href="rss.xml">RSS 피드</a> · <a href="sitemap.xml">Sitemap</a></span>
+    </footer>
+  </div>
+  <script>
+    function filterTopic(topic, btn) {{
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.post-card').forEach(card => {{
+        card.style.display = (topic === 'all' || card.dataset.topic === topic) ? 'block' : 'none';
+      }});
+    }}
+  </script>
+</body>
+</html>
+"""
+        (self.docs_dir / "index.html").write_text(index_html, encoding="utf-8")
+
+        sitemap_xml = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "\n".join(f"  <url><loc>{html.escape(u)}</loc></url>" for u in sitemap_urls)
+            + "\n</urlset>\n"
+        )
+        (self.docs_dir / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
+
+        rss_xml = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0"><channel>\n'
+            f"<title>{html.escape(self.site_title)}</title>\n"
+            f"<link>{html.escape(self.base_url)}</link>\n"
+            "<description>공식 출처 기반 화이트햇 데일리 큐레이션</description>\n"
+            + "".join(rss_items[:30])
+            + "\n</channel></rss>\n"
+        )
+        (self.docs_dir / "rss.xml").write_text(rss_xml, encoding="utf-8")
+
+        return {
+            "index_path": str(self.docs_dir / "index.html"),
+            "posts_built": len(records),
+        }

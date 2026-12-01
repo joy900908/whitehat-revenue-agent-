@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>데일리 실용 인사이트 허브</title>
+  <meta name="description" content="정부지원금·입찰, DART 공시·청약, 해외 히트상품 트렌드를 공식 출처 기반으로 매일 요약해 드립니다." />
+  <style>
+        :root {
+          --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569;
+          --border: #e2e8f0; --accent: #2563eb; --soft: #eff6ff;
+        }
+        * { box-sizing: border-box; }
+        body {
+          margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif;
+          background: var(--bg); color: var(--text); line-height: 1.65;
+        }
+        .container { max-width: 880px; margin: 0 auto; padding: 24px 18px 60px; }
+        header {
+          border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 24px;
+          display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px;
+        }
+        header h1 { margin: 0; font-size: 1.45rem; }
+        header h1 a { color: inherit; text-decoration: none; }
+        .subtitle { color: var(--muted); font-size: 0.92rem; margin: 4px 0 0; }
+        .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .filter-btn {
+          border: 1px solid var(--border); background: var(--card); color: var(--text);
+          padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: 0.88rem;
+        }
+        .filter-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+        .card {
+          background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+          padding: 20px 22px; margin-bottom: 16px; transition: box-shadow 0.15s ease;
+        }
+        .card:hover { box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06); }
+        .badge {
+          display: inline-block; font-size: 0.78rem; font-weight: 600; color: #fff;
+          padding: 3px 10px; border-radius: 999px; margin-right: 8px;
+        }
+        .meta { color: var(--muted); font-size: 0.84rem; margin-bottom: 8px; }
+        .card h2 { margin: 6px 0 10px; font-size: 1.15rem; }
+        .card h2 a { color: var(--text); text-decoration: none; }
+        .card h2 a:hover { color: var(--accent); }
+        .facts-table {
+          width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92rem;
+        }
+        .facts-table th, .facts-table td {
+          border: 1px solid var(--border); padding: 9px 12px; text-align: left;
+        }
+        .facts-table th { background: #f1f5f9; width: 28%; color: #334155; }
+        .bullets { padding-left: 20px; margin: 12px 0; }
+        .bullets li { margin-bottom: 6px; }
+        .tip-box {
+          background: var(--soft); border-left: 4px solid var(--accent);
+          padding: 12px 14px; border-radius: 8px; margin: 16px 0; font-size: 0.94rem;
+        }
+        .source-btn {
+          display: inline-block; margin-top: 8px; padding: 9px 16px; border-radius: 8px;
+          background: var(--text); color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 600;
+        }
+        .offer-box {
+          margin-top: 24px; padding: 16px 18px; border-radius: 12px;
+          border: 1px dashed #94a3b8; background: #f8fafc;
+        }
+        .offer-label { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+        .offer-box h3 { margin: 4px 0 6px; font-size: 1.02rem; }
+        .offer-box p { margin: 0 0 10px; font-size: 0.9rem; color: var(--muted); }
+        .offer-link { color: var(--accent); font-weight: 600; text-decoration: none; font-size: 0.92rem; }
+        .disclosure {
+          margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border);
+          font-size: 0.8rem; color: #64748b;
+        }
+        .ad-slot { margin: 20px 0; min-height: 24px; }
+        footer {
+          margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border);
+          color: var(--muted); font-size: 0.82rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+        }
+        </style>
+  
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1><a href="index.html">데일리 실용 인사이트 허브</a></h1>
+        <p class="subtitle">공식 출처 기반 화이트햇 데일리 브리핑 · 광고·스팸 최소화 원칙 준수</p>
+      </div>
+      <span style="font-size:0.84rem;color:#64748b;">최근 업데이트: 2026-12-01 19:49 KST</span>
+    </header>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterTopic('all', this)">전체 (10)</button>
+      <button class="filter-btn" onclick="filterTopic('gov_support', this)">정부지원금 · 입찰</button>
+      <button class="filter-btn" onclick="filterTopic('finance_realty', this)">DART 공시 · 청약</button>
+      <button class="filter-btn" onclick="filterTopic('trend_sourcing', this)">해외 히트상품 · 소싱</button>
+    </div>
+
+    
+    <main id="post-list">
+      
+                <article class="card post-card" data-topic="trend_sourcing">
+                  <div class="meta">
+                    <span class="badge" style="background:#b45309">해외 히트상품 · 소싱</span>
+                    <span>Product Hunt 공식 피드</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="posts/ph-9490f8e1df6c.html">[해외 신제품/툴] Obvious</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">글로벌 Product Hunt 신규 주목 프로젝트: Obvious</p>
+                </article>
+                
+                <article class="card post-card" data-topic="trend_sourcing">
+                  <div class="meta">
+                    <span class="badge" style="background:#b45309">해외 히트상품 · 소싱</span>
+                    <span>Product Hunt 공식 피드</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="posts/ph-719e4f00fb87.html">[해외 신제품/툴] PromptFix 2.1</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">글로벌 Product Hunt 신규 주목 프로젝트: PromptFix 2.1</p>
+                </article>
+                
+                <article class="card post-card" data-topic="trend_sourcing">
+                  <div class="meta">
+                    <span class="badge" style="background:#b45309">해외 히트상품 · 소싱</span>
+                    <span>Product Hunt 공식 피드</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="posts/ph-056225a005e3.html">[해외 신제품/툴] returnmd</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">글로벌 Product Hunt 신규 주목 프로젝트: returnmd</p>
+                </article>
+                
+                <article class="card post-card" data-topic="trend_sourcing">
+                  <div class="meta">
+                    <span class="badge" style="background:#b45309">해외 히트상품 · 소싱</span>
+                    <span>Product Hunt 공식 피드</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="posts/ph-5f4852db315e.html">[해외 신제품/툴] Rho Incorporation</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">글로벌 Product Hunt 신규 주목 프로젝트: Rho Incorporation</p>
+                </article>
+                
+                <article class="card post-card" data-topic="trend_sourcing">
+                  <div class="meta">
+                    <span class="badge" style="background:#b45309">해외 히트상품 · 소싱</span>
+                    <span>Product Hunt 공식 피드</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="posts/ph-b35afeacc186.html">[해외 신제품/툴] Apple Music Replay ’26</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">글로벌 Product Hunt 신규 주목 프로젝트: Apple Music Replay ’26</p>
+                </article>
+                
+                <article class="card post-card" data-topic="finance_realty">
+                  <div class="meta">
+                    <span class="badge" style="background:#1d4ed8">DART 공시 · 청약</span>
+                    <span>금융감독원 DART 공식 RSS</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="posts/dart-rss-760e1750b28f.html">(코스닥)씨메스로보틱스 - 주요사항보고서(전환사채권발행결정)</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">금융감독원 전자공시시스템(DART)에 공식 접수된 공시입니다: (코스닥)씨메스로보틱스 - 주요사항보고서(전환사채권발행결정)</p>
+                </article>
+                
+                <article class="card post-card" data-topic="finance_realty">
+                  <div class="meta">
+                    <span class="badge" style="background:#1d4ed8">DART 공시 · 청약</span>
+                    <span>금융감독원 DART 공식 RSS</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="posts/dart-rss-48b0e2d4dfa9.html">(코스닥)씨메스로보틱스 - 주요사항보고서(유상증자결정)</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">금융감독원 전자공시시스템(DART)에 공식 접수된 공시입니다: (코스닥)씨메스로보틱스 - 주요사항보고서(유상증자결정)</p>
+                </article>
+                
+                <article class="card post-card" data-topic="finance_realty">
+                  <div class="meta">
+                    <span class="badge" style="background:#1d4ed8">DART 공시 · 청약</span>
+                    <span>금융감독원 DART 공식 RSS</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="posts/dart-rss-a24d7583d175.html">(코스닥)드림인사이트 - 최대주주변경</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">금융감독원 전자공시시스템(DART)에 공식 접수된 공시입니다: (코스닥)드림인사이트 - 최대주주변경</p>
+                </article>
+                
+                <article class="card post-card" data-topic="finance_realty">
+                  <div class="meta">
+                    <span class="badge" style="background:#1d4ed8">DART 공시 · 청약</span>
+                    <span>금융감독원 DART 공식 RSS</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="posts/dart-rss-e985dca69d57.html">(코스닥)애드바이오텍 - [기재정정]주요사항보고서(타법인주식및출자증권양수결정)</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">금융감독원 전자공시시스템(DART)에 공식 접수된 공시입니다: (코스닥)애드바이오텍 - [기재정정]주요사항보고서(타법인주식및출자증권양수결정)</p>
+                </article>
+                
+                <article class="card post-card" data-topic="finance_realty">
+                  <div class="meta">
+                    <span class="badge" style="background:#1d4ed8">DART 공시 · 청약</span>
+                    <span>금융감독원 DART 공식 RSS</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="posts/dart-rss-89bf9e9af6fe.html">(유가)엘앤에프 - 주요사항보고서(전환사채권발행결정)</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">금융감독원 전자공시시스템(DART)에 공식 접수된 공시입니다: (유가)엘앤에프 - 주요사항보고서(전환사채권발행결정)</p>
+                </article>
+                
+    </main>
+
+    <footer>
+      <span>&copy; 2026 데일리 실용 인사이트 허브</span>
+      <span><a href="rss.xml">RSS 피드</a> · <a href="sitemap.xml">Sitemap</a></span>
+    </footer>
+  </div>
+  <script>
+    function filterTopic(topic, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.post-card').forEach(card => {
+        card.style.display = (topic === 'all' || card.dataset.topic === topic) ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

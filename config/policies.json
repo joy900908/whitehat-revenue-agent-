@@ -1,0 +1,43 @@
+{
+  "ethics_version": "1.0-whitehat",
+  "timezone": "Asia/Seoul",
+  "quiet_hours_kst": {
+    "start_hour": 21,
+    "end_hour": 7,
+    "end_minute": 30
+  },
+  "rate_limits": {
+    "max_telegram_messages_per_day_per_topic": 1,
+    "max_items_per_digest": 5,
+    "max_promo_blocks_per_post": 1,
+    "max_promo_text_ratio": 0.15
+  },
+  "quality_thresholds": {
+    "min_critic_score": 80,
+    "require_source_url": true,
+    "allow_unverified_numbers": false
+  },
+  "blocked_phrases": [
+    "무조건 수익",
+    "100% 보장",
+    "원금 보장",
+    "급등 확정",
+    "폭등 예정",
+    "강력 매수",
+    "매수 추천",
+    "매도 추천",
+    "지금 안 사면 후회",
+    "선착순 마감 임박",
+    "대박 종목",
+    "인생 역전",
+    "비밀 정보 유출",
+    "무료 리딩방",
+    "세력 매집"
+  ],
+  "disclosures": {
+    "affiliate": "※ 안내: 본 추천 링크는 제휴 마케팅 활동의 일환으로, 이용 시 운영자에게 소정의 수수료가 제공될 수 있으며 이용자에게 추가 비용은 발생하지 않습니다.",
+    "finance_realty": "※ 면책 고지: 본 내용은 공공기관(DART·청약홈 등) 공식 공시·공고 사실을 단순 요약한 정보이며, 특정 금융상품·종목·부동산의 매수·매도 권유나 투자 자문이 아닙니다. 모든 최종 판단과 책임은 본인에게 있습니다.",
+    "gov_support": "※ 안내: 지원 자격, 예산 소진 여부 및 최종 마감일은 공고 기관 사정에 따라 변경될 수 있으므로 반드시 공식 원문 공고를 확인하시기 바랍니다.",
+    "trend_sourcing": "※ 안내: 해외 트렌드 및 검색 추이 요약 정보이며, 실제 수입·판매 시 지식재산권·KC인증·수입 요건 등을 반드시 별도 확인하시기 바랍니다."
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "optimizer": {
+    "algorithm": "ucb1",
+    "exploration_weight": 1.2,
+    "min_context_relevance": 0.5,
+    "auto_pause_ctr_threshold": 0.002,
+    "min_impressions_before_pause": 500
+  },
+  "headline_variants": [
+    {
+      "id": "practical_brief",
+      "style": "핵심 수치·마감일 중심의 담백한 실무 브리핑형"
+    },
+    {
+      "id": "checklist_guide",
+      "style": "대상자·혜택을 한눈에 정리한 체크리스트형"
+    },
+    {
+      "id": "comparison_insight",
+      "style": "전일 대비 핵심 변화·포인트를 짚어주는 요약형"
+    }
+  ],
+  "offers": [
+    {
+      "id": "gov_bizplan_template",
+      "topic": "gov_support",
+      "keywords": ["지원", "R&D", "창업", "사업화", "보조금", "정책자금", "입찰"],
+      "type": "digital_product",
+      "title": "정부지원사업 합격 사업계획서 구조 체크리스트 (노션 템플릿)",
+      "description": "공고별 평가 항목 누락을 줄여주는 실무용 작성 체크리스트입니다.",
+      "url": "https://example.com/gov-template",
+      "estimated_epc_krw": 180,
+      "is_affiliate": false,
+      "enabled": true
+    },
+    {
+      "id": "gov_tax_cpa",
+      "topic": "gov_support",
+      "keywords": ["소상공인", "법인", "창업", "세무", "정책자금", "기업"],
+      "type": "cpa_affiliate",
+      "title": "1인·초기 사업자 세무 기장 및 지원금 환급 무료 진단",
+      "description": "사업자 업종별 적용 가능한 세액공제와 기장 조건을 무료로 비교할 수 있습니다.",
+      "url": "https://example.com/tax-compare",
+      "estimated_epc_krw": 260,
+      "is_affiliate": true,
+      "enabled": true
+    },
+    {
+      "id": "fin_dart_checklist",
+      "topic": "finance_realty",
+      "keywords": ["공시", "유상증자", "수주", "실적", "DART", "계약", "배당"],
+      "type": "digital_product",
+      "title": "DART 주요 공시 유형별 핵심 체크포인트 PDF 가이드",
+      "description": "단일판매·공급계약, 전환사채, 유상증자 공시에서 꼭 확인해야 할 숫자 항목 정리본입니다.",
+      "url": "https://example.com/dart-guide",
+      "estimated_epc_krw": 150,
+      "is_affiliate": false,
+      "enabled": true
+    },
+    {
+      "id": "fin_chart_tool",
+      "topic": "finance_realty",
+      "keywords": ["공시", "실적", "주식", "기업", "청약", "부동산"],
+      "type": "affiliate",
+      "title": "글로벌 재무·차트 분석 툴 무료 체험 (공식 파트너)",
+      "description": "국내외 기업 실적 추이와 주요 지표를 한 화면에서 비교할 수 있는 분석 도구입니다.",
+      "url": "https://example.com/chart-tool",
+      "estimated_epc_krw": 240,
+      "is_affiliate": true,
+      "enabled": true
+    },
+    {
+      "id": "trend_margin_sheet",
+      "topic": "trend_sourcing",
+      "keywords": ["소싱", "상품", "키워드", "수입", "마진", "이커머스", "트렌드"],
+      "type": "digital_product",
+      "title": "해외소싱·스마트스토어 자동 마진·수수료 계산기 엑셀/시트",
+      "description": "환율, 관부가세, 배송비, 마켓 수수료를 반영해 실수령 순이익을 자동 계산합니다.",
+      "url": "https://example.com/margin-sheet",
+      "estimated_epc_krw": 170,
+      "is_affiliate": false,
+      "enabled": true
+    },
+    {
+      "id": "trend_sourcing_partner",
+      "topic": "trend_sourcing",
+      "keywords": ["해외", "트렌드", "신제품", "구매대행", "아이디어", "도매"],
+      "type": "affiliate",
+      "title": "글로벌 인기 신상품 도매·트렌드 공식 탐색 링크",
+      "description": "오늘 소개된 카테고리의 해외 최신 베스트셀러와 리뷰 동향을 바로 확인할 수 있습니다.",
+      "url": "https://example.com/global-sourcing",
+      "estimated_epc_krw": 220,
+      "is_affiliate": true,
+      "enabled": true
+    }
+  ]
+}

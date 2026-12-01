@@ -1,0 +1,59 @@
+name: Daily White-Hat Curation & Web Build
+
+on:
+  schedule:
+    # 매일 한국시간 오전 8시 00분 (UTC 23:00) 자동 실행 - 야간 방해 금지 시간 회피
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+    inputs:
+      demo:
+        description: '샘플 데모 데이터로 테스트 실행 여부 (true/false)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+jobs:
+  run-curation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run daily white-hat pipeline
+        env:
+          SITE_TITLE: ${{ secrets.SITE_TITLE }}
+          SITE_BASE_URL: ${{ secrets.SITE_BASE_URL }}
+          ADSENSE_CLIENT_ID: ${{ secrets.ADSENSE_CLIENT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
+          BIZINFO_API_KEY: ${{ secrets.BIZINFO_API_KEY }}
+          G2B_API_KEY: ${{ secrets.G2B_API_KEY }}
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          APPLYHOME_API_KEY: ${{ secrets.APPLYHOME_API_KEY }}
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+        run: |
+          if [ "${{ github.event.inputs.demo }}" = "true" ]; then
+            python src/pipeline.py --demo --ignore-quiet-hours
+          else
+            python src/pipeline.py
+          fi
+
+      - name: Commit updated static site & SQLite state
+        run: |
+          git config user.name "whitehat-revenue-agent[bot]"
+          git config user.email "bot@users.noreply.github.com"
+          git add docs/ data/
+          git diff --staged --quiet || git commit -m "chore: daily white-hat briefing & web archive update"
+          git push

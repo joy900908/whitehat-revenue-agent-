@@ -1,0 +1,36 @@
+name: Weekly AI Revenue Optimizer
+
+on:
+  schedule:
+    # 매주 일요일 한국시간 오후 8시 (UTC 11:00) 수익·반응 자동 최적화 및 리포트 발송
+    - cron: '0 11 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  optimize-revenue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run weekly AI revenue optimization
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
+        run: python src/pipeline.py --weekly-optimize
+
+      - name: Save updated optimizer state
+        run: |
+          git config user.name "whitehat-revenue-agent[bot]"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/
+          git diff --staged --quiet || git commit -m "chore: weekly AI revenue optimization update"
+          git push
