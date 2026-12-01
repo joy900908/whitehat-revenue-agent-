@@ -36,6 +36,14 @@ class WebArchiveBuilder:
             "SITE_BASE_URL", "https://joy900908.github.io/whitehat-revenue-agent-"
         ).rstrip("/")
         self.adsense_id = os.getenv("ADSENSE_CLIENT_ID", "").strip()
+        self.gsc_verification = os.getenv(
+            "GSC_VERIFICATION_TOKEN", "RVzOJADleIQoAoMsspRgadfYIdIbjWHaXxbgBZZ8djo"
+        ).strip()
+
+    def _gsc_head(self) -> str:
+        if not self.gsc_verification:
+            return ""
+        return f'<meta name="google-site-verification" content="{html.escape(self.gsc_verification)}" />'
 
     def _adsense_head(self) -> str:
         if not self.adsense_id:
@@ -179,6 +187,7 @@ class WebArchiveBuilder:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{headline} | {html.escape(self.site_title)}</title>
   <meta name="description" content="{html.escape(' '.join(p.get('summary_bullets', []))[:155])}" />
+  {self._gsc_head()}
   <style>{self._base_css()}</style>
   {self._adsense_head()}
 </head>
@@ -281,6 +290,7 @@ class WebArchiveBuilder:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{html.escape(self.site_title)}</title>
   <meta name="description" content="정부지원금·입찰, DART 공시·청약, 해외 히트상품 트렌드를 공식 출처 기반으로 매일 요약해 드립니다." />
+  {self._gsc_head()}
   <style>{self._base_css()}</style>
   {self._adsense_head()}
 </head>
