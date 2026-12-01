@@ -25,6 +25,7 @@ class MonthlyEmailReporter:
         self.to_email = os.getenv("REPORT_TO_EMAIL", "joy900908@gmail.com").strip() or "joy900908@gmail.com"
         self.gmail_user = os.getenv("GMAIL_USER", self.to_email).strip() or self.to_email
         self.gmail_app_password = os.getenv("GMAIL_APP_PASSWORD", "").strip().replace(" ", "")
+        self.resend_api_key = os.getenv("RESEND_API_KEY", "").strip()
         self.monthly_goal_krw = float(os.getenv("MONTHLY_REVENUE_GOAL_KRW", "100000") or "100000")
         self.gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
         self.gemini_model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
@@ -205,9 +206,37 @@ class MonthlyEmailReporter:
 """
         return subject, text_body, html_body
 
+    def _send_via_resend(self, subject: str, text_body: str, html_body: str) -> dict[str, Any]:
+        req = urllib.request.Request(
+            "https://api.resend.com/emails",
+            data=json.dumps(
+                {
+                    "from": "WhiteHat Revenue Agent <onboarding@resend.dev>",
+                    "to": [self.to_email],
+                    "subject": subject,
+                    "text": text_body,
+                    "html": html_body,
+                }
+            ).encode("utf-8"),
+            headers={
+                "Authorization": f"Bearer {self.resend_api_key}",
+                "Content-Type": "application/json",
+                "User-Agent": "WhiteHatRevenueAgent/1.0",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                if resp.status in (200, 201):
+                    return {"sent": True, "provider": "resend", "to": self.to_email, "subject": subject, "text_body": text_body}
+                return {"sent": False, "reason": f"HTTP {resp.status}", "to": self.to_email, "subject": subject, "text_body": text_body}
+        except Exception as exc:
+            print(f"[monthly_email] Resend 발송 실패: {exc}")
+            return {"sent": False, "reason": str(exc), "to": self.to_email, "subject": subject, "text_body": text_body}
+
     def send_email(self, dry_run: bool = False) -> dict[str, Any]:
         subject, text_body, html_body = self.build_report()
-        if dry_run or not self.gmail_app_password:
+        if dry_run or (not self.gmail_app_password and not self.resend_api_key):
             print("\n--- [Monthly Email Report Preview] ---")
             print(f"To: {self.to_email}")
             print(f"Subject: {subject}\n")
@@ -215,11 +244,14 @@ class MonthlyEmailReporter:
             print("--- [End Email Preview] ---\n")
             return {
                 "sent": False,
-                "reason": "dry_run 또는 GMAIL_APP_PASSWORD 미설정",
+                "reason": "dry_run 또는 GMAIL_APP_PASSWORD / RESEND_API_KEY 미설정",
                 "to": self.to_email,
                 "subject": subject,
                 "text_body": text_body,
             }
+
+        if self.resend_api_key:
+            return self._send_via_resend(subject, text_body, html_body)
 
         msg = MIMEMultipart("alternative")
         msg["Subject"] = subject
