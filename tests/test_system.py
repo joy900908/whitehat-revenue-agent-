@@ -140,6 +140,7 @@ class TestWhiteHatRevenueAgent(unittest.TestCase):
         self.assertEqual(stats1["approved"], 6)
         self.assertEqual(stats1["blocked"], 0)
         self.assertEqual(len(stats1["telegram_sent_topics"]), 3)
+        self.assertEqual(len(stats1["discord_sent_topics"]), 3)
         self.assertTrue((docs_dir / "index.html").exists())
         self.assertTrue((docs_dir / "sitemap.xml").exists())
         self.assertTrue((docs_dir / "rss.xml").exists())

@@ -17,6 +17,7 @@ from src.collectors.gov_support import collect_gov_support
 from src.collectors.trend_sourcing import collect_trend_sourcing
 from src.guardrails import WhiteHatGuardrails
 from src.models import RawItem
+from src.publishers.discord_pub import DiscordPublisher
 from src.publishers.sns_promoter import SNSPromoter
 from src.publishers.telegram_pub import TelegramPublisher
 from src.publishers.web_builder import TOPIC_LABELS, WebArchiveBuilder, make_slug
@@ -44,6 +45,7 @@ def run_daily_pipeline(
     curator = AICurator()
     web_builder = WebArchiveBuilder(docs_dir or (ROOT_DIR / "docs"))
     telegram = TelegramPublisher()
+    discord = DiscordPublisher()
 
     max_per_digest = int(guardrails.policy["rate_limits"].get("max_items_per_digest", 5))
     base_url = os.getenv(
@@ -55,6 +57,7 @@ def run_daily_pipeline(
         "approved": 0,
         "blocked": 0,
         "telegram_sent_topics": [],
+        "discord_sent_topics": [],
         "skipped_reasons": [],
     }
 
@@ -137,54 +140,88 @@ def run_daily_pipeline(
                 }
             )
 
-        # 텔레그램 발송: 신규 승인 아이템이 있을 때만 + 스팸/야간 가드레일 통과 시
+        # 텔레그램 & 디스코드 발송: 신규 승인 아이템이 있을 때만 + 스팸/야간 가드레일 독립 검증
         if new_topic_records:
-            dispatch_check = guardrails.can_dispatch_telegram(
-                storage, topic, ignore_quiet_hours=ignore_quiet_hours
-            )
-            if not dispatch_check.passed:
-                stats["skipped_reasons"].extend(dispatch_check.reasons)
-                continue
-
             topic_label = TOPIC_LABELS.get(topic, (topic, ""))[0]
             digest_offer = new_topic_records[0]["payload"].get("offer")
-            if digest_offer:
-                digest_offer = dict(digest_offer)
-                digest_offer["tracked_url"] = optimizer.build_tracked_url(
-                    digest_offer["tracked_url"],
-                    "telegram",
-                    topic,
-                    digest_offer["id"],
-                    headline_variant["id"],
-                )
             disclosures = guardrails.get_disclosures(
                 topic, has_affiliate=bool(digest_offer and digest_offer.get("is_affiliate"))
             )
-            info_text, promo_and_footer = telegram.format_digest_message(
+            info_text, _ = telegram.format_digest_message(
                 topic_label=topic_label,
                 items=new_topic_records,
                 base_url=base_url,
                 selected_offer=digest_offer,
                 disclosures=disclosures,
             )
-
-            # 제휴 비중 15% 이하 가드레일 검증 (초과 시 추천 문구 자동 제거 후 순수 정보만 발송)
             promo_only = digest_offer["title"] if digest_offer else ""
             ratio_check = guardrails.check_promo_ratio(info_text, promo_only)
-            if not ratio_check.passed:
-                _, promo_and_footer = telegram.format_digest_message(
+
+            # 1) 텔레그램 발송
+            dispatch_check = guardrails.can_dispatch_telegram(
+                storage, topic, ignore_quiet_hours=ignore_quiet_hours
+            )
+            if dispatch_check.passed:
+                tg_offer = None
+                if digest_offer and ratio_check.passed:
+                    tg_offer = dict(digest_offer)
+                    tg_offer["tracked_url"] = optimizer.build_tracked_url(
+                        digest_offer["tracked_url"],
+                        "telegram",
+                        topic,
+                        tg_offer["id"],
+                        headline_variant["id"],
+                    )
+                tg_disclosures = guardrails.get_disclosures(
+                    topic, has_affiliate=bool(tg_offer and tg_offer.get("is_affiliate"))
+                )
+                tg_info, tg_promo_and_footer = telegram.format_digest_message(
                     topic_label=topic_label,
                     items=new_topic_records,
                     base_url=base_url,
-                    selected_offer=None,
-                    disclosures=guardrails.get_disclosures(topic, has_affiliate=False),
+                    selected_offer=tg_offer,
+                    disclosures=tg_disclosures,
                 )
+                full_msg = f"{tg_info}\n\n{tg_promo_and_footer}".strip()
+                sent = telegram.send_channel_digest(full_msg, dry_run=dry_run)
+                if sent or dry_run:
+                    storage.log_dispatch("telegram", topic, len(new_topic_records))
+                    stats["telegram_sent_topics"].append(topic)
+            else:
+                stats["skipped_reasons"].extend(dispatch_check.reasons)
 
-            full_msg = f"{info_text}\n\n{promo_and_footer}".strip()
-            sent = telegram.send_channel_digest(full_msg, dry_run=dry_run)
-            if sent or dry_run:
-                storage.log_dispatch("telegram", topic, len(new_topic_records))
-                stats["telegram_sent_topics"].append(topic)
+            # 2) Discord 웹훅 발송 (이메일 기반 무료 알림 채널 - 야간/일일 스팸 가드레일 동일 적용)
+            discord_check = guardrails.can_dispatch_channel(
+                storage, "discord", topic, ignore_quiet_hours=ignore_quiet_hours
+            )
+            if discord_check.passed:
+                discord_offer = None
+                if digest_offer and ratio_check.passed:
+                    discord_offer = dict(digest_offer)
+                    discord_offer["tracked_url"] = optimizer.build_tracked_url(
+                        digest_offer["tracked_url"],
+                        "discord",
+                        topic,
+                        discord_offer["id"],
+                        headline_variant["id"],
+                    )
+                discord_disclosures = guardrails.get_disclosures(
+                    topic, has_affiliate=bool(discord_offer and discord_offer.get("is_affiliate"))
+                )
+                discord_payload = discord.build_digest_payload(
+                    topic=topic,
+                    topic_label=topic_label,
+                    items=new_topic_records,
+                    base_url=base_url,
+                    selected_offer=discord_offer,
+                    disclosures=discord_disclosures,
+                )
+                d_sent = discord.send_channel_digest(discord_payload, dry_run=dry_run)
+                if d_sent or dry_run:
+                    storage.log_dispatch("discord", topic, len(new_topic_records))
+                    stats["discord_sent_topics"].append(topic)
+            else:
+                stats["skipped_reasons"].extend(discord_check.reasons)
 
     # 무료 정적 웹사이트(애드센스 + SEO + 제휴 아카이브) 항상 최신 상태로 재빌드
     all_records = storage.get_all_published_items(limit=120)
@@ -207,6 +244,7 @@ def run_weekly_optimizer(dry_run: bool = False, db_path: Path | None = None) -> 
     if imported > 0:
         report = f"📥 외부 성과 지표 {imported}건 자동 반영 완료\n\n" + report
     TelegramPublisher().send_admin_report(report, dry_run=dry_run)
+    DiscordPublisher().send_admin_report(report, dry_run=dry_run)
     return report
 
 

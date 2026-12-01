@@ -28,9 +28,10 @@ class WhiteHatGuardrails:
             return cur_min >= start_min or cur_min < end_min
         return start_min <= cur_min < end_min
 
-    def can_dispatch_telegram(
+    def can_dispatch_channel(
         self,
         storage: AgentStorage,
+        channel: str,
         topic: str,
         current_time: datetime | None = None,
         ignore_quiet_hours: bool = False,
@@ -40,13 +41,24 @@ class WhiteHatGuardrails:
             reasons.append("야간 방해 금지 시간대(21:00~07:30 KST)이므로 발송을 보류합니다.")
 
         max_per_day = int(self.policy["rate_limits"]["max_telegram_messages_per_day_per_topic"])
-        sent_today = storage.count_dispatches_today("telegram", topic)
+        sent_today = storage.count_dispatches_today(channel, topic)
         if sent_today >= max_per_day:
             reasons.append(
-                f"스팸 방지 한도 도달: '{topic}' 채널은 오늘 이미 {sent_today}/{max_per_day}회 발송되었습니다."
+                f"스팸 방지 한도 도달: '{channel}:{topic}' 채널은 오늘 이미 {sent_today}/{max_per_day}회 발송되었습니다."
             )
 
         return AuditResult(passed=len(reasons) == 0, reasons=reasons)
+
+    def can_dispatch_telegram(
+        self,
+        storage: AgentStorage,
+        topic: str,
+        current_time: datetime | None = None,
+        ignore_quiet_hours: bool = False,
+    ) -> AuditResult:
+        return self.can_dispatch_channel(
+            storage, "telegram", topic, current_time=current_time, ignore_quiet_hours=ignore_quiet_hours
+        )
 
     def is_valid_source_url(self, url: str) -> bool:
         if not url:
