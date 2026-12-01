@@ -41,7 +41,9 @@ class WebArchiveBuilder:
         self.gsc_verification = os.getenv(
             "GSC_VERIFICATION_TOKEN", "RVzOJADleIQoAoMsspRgadfYIdIbjWHaXxbgBZZ8djo"
         ).strip()
-        self.naver_verification = os.getenv("NAVER_VERIFICATION_TOKEN", "").strip()
+        self.naver_verification = os.getenv(
+            "NAVER_VERIFICATION_TOKEN", "fc78ed4bfe776e6cde2ca5a95e7c22214b5ee999"
+        ).strip()
 
     def _gsc_head(self) -> str:
         tags: list[str] = []
