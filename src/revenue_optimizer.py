@@ -137,8 +137,18 @@ class RevenueOptimizer:
     def build_tracked_url(
         base_url: str, source: str, topic: str, offer_id: str, variant_id: str
     ) -> str:
+        """
+        외부 제휴 단축 링크(iryan.kr, bitl.bz, link.coupang.com 등) 및
+        파트너 추적 파라미터(aff_id 등)가 포함된 링크는 리다이렉트/정산 누락을
+        방지하기 위해 원본 제휴 URL을 100% 그대로 보존합니다.
+        """
         parsed = urlparse(base_url)
+        host = parsed.netloc.lower()
+        protected_hosts = ("iryan.kr", "bitl.bz", "link.coupang.com", "bit.ly", "adpick.co.kr")
         query = dict(parse_qsl(parsed.query))
+        if any(h in host for h in protected_hosts) or "aff_id" in query:
+            return base_url
+
         query.update(
             {
                 "utm_source": source,

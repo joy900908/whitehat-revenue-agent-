@@ -107,23 +107,33 @@ class TestWhiteHatRevenueAgent(unittest.TestCase):
         self.assertIsNotNone(matched)
 
         # 성과가 좋은 오퍼가 UCB1에서 선택되는지 검증
-        self.storage.record_impression("offer", "gov_bizplan_template", "gov_support", count=200)
-        self.storage.record_outcome("offer", "gov_bizplan_template", "gov_support", clicks=2, revenue_krw=100)
-        self.storage.record_impression("offer", "gov_tax_cpa", "gov_support", count=200)
-        self.storage.record_outcome("offer", "gov_tax_cpa", "gov_support", clicks=30, revenue_krw=120000)
+        self.storage.record_impression("offer", "gov_alibaba_b2b", "gov_support", count=200)
+        self.storage.record_outcome("offer", "gov_alibaba_b2b", "gov_support", clicks=2, revenue_krw=100)
+        self.storage.record_impression("offer", "gov_albamon_biz", "gov_support", count=200)
+        self.storage.record_outcome("offer", "gov_albamon_biz", "gov_support", clicks=30, revenue_krw=126000)
 
-        best = self.optimizer.select_best_offer("gov_support", "창업 소상공인 정책자금 지원", ["창업", "소상공인", "지원"])
+        best = self.optimizer.select_best_offer("gov_support", "창업 소상공인 기업 지원", ["창업", "소상공인", "지원", "기업"])
         self.assertIsNotNone(best)
-        self.assertEqual(best.offer_id, "gov_tax_cpa")
+        self.assertEqual(best.offer_id, "gov_albamon_biz")
+
+        # 단축 제휴 URL 및 aff_id 파라미터가 손상되지 않고 원형 보존되는지 검증
+        self.assertEqual(
+            self.optimizer.build_tracked_url("https://iryan.kr/t8hg0p2j3o", "web", "gov_support", "gov_albamon_biz", "v1"),
+            "https://iryan.kr/t8hg0p2j3o",
+        )
+        self.assertEqual(
+            self.optimizer.build_tracked_url("https://kr.tradingview.com/?aff_id=1176586", "web", "finance_realty", "fin_tradingview_partner", "v1"),
+            "https://kr.tradingview.com/?aff_id=1176586",
+        )
 
         # 노출 1,200회인데 클릭 2회(CTR 0.17% < 기준 0.2%)인 저효율 오퍼 자동 일시정지 검증
-        self.storage.record_impression("offer", "gov_bizplan_template", "gov_support", count=1000)
+        self.storage.record_impression("offer", "gov_alibaba_b2b", "gov_support", count=1000)
         report = self.optimizer.run_weekly_optimization()
         self.assertIn("자동 중지", report)
         metrics = {
             m["arm_id"]: m for m in self.storage.get_arm_metrics("offer", "gov_support")
         }
-        self.assertEqual(metrics["gov_bizplan_template"]["paused"], 1)
+        self.assertEqual(metrics["gov_alibaba_b2b"]["paused"], 1)
 
     def test_end_to_end_demo_pipeline_and_deduplication(self) -> None:
         docs_dir = self.tmp_path / "docs"
