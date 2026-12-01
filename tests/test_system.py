@@ -7,7 +7,7 @@ from pathlib import Path
 
 from src.guardrails import WhiteHatGuardrails
 from src.models import CuratedItem, RawItem
-from src.pipeline import run_daily_pipeline
+from src.pipeline import run_daily_pipeline, run_monthly_email_report
 from src.revenue_optimizer import RevenueOptimizer
 from src.storage import AgentStorage, KST
 
@@ -171,6 +171,12 @@ class TestWhiteHatRevenueAgent(unittest.TestCase):
         )
         self.assertEqual(stats2["approved"], 0)
         self.assertEqual(len(stats2["telegram_sent_topics"]), 0)
+
+    def test_monthly_email_report_includes_improvement_plan_below_goal(self) -> None:
+        res = run_monthly_email_report(dry_run=True, db_path=self.tmp_path / "test.db")
+        self.assertEqual(res["to"], "joy900908@gmail.com")
+        self.assertIn("부족", res["subject"])
+        self.assertIn("AI 수익 극대화 실행 방안", res["text_body"])
 
 
 if __name__ == "__main__":

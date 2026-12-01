@@ -19,6 +19,7 @@ from src.collectors.trend_sourcing import collect_trend_sourcing
 from src.guardrails import WhiteHatGuardrails
 from src.models import RawItem
 from src.publishers.discord_pub import DiscordPublisher
+from src.publishers.email_reporter import MonthlyEmailReporter
 from src.publishers.sns_promoter import SNSPromoter
 from src.publishers.telegram_pub import TelegramPublisher
 from src.publishers.web_builder import TOPIC_LABELS, WebArchiveBuilder, make_slug
@@ -250,6 +251,17 @@ def run_weekly_optimizer(dry_run: bool = False, db_path: Path | None = None) -> 
     return report
 
 
+def run_monthly_email_report(dry_run: bool = False, db_path: Path | None = None) -> dict[str, Any]:
+    storage = AgentStorage(db_path or (ROOT_DIR / "data" / "agent.db"))
+    optimizer = RevenueOptimizer(ROOT_DIR / "config" / "monetization.json", storage)
+    optimizer.import_external_metrics(ROOT_DIR / "data" / "metrics_import.json")
+    reporter = MonthlyEmailReporter(storage)
+    result = reporter.send_email(dry_run=dry_run)
+    # 디스코드에도 월간 리포트 요약 백업 알림 발송
+    DiscordPublisher().send_admin_report(result["text_body"], dry_run=dry_run)
+    return result
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="White-Hat Autonomous Revenue Curation Agent")
     parser.add_argument(
@@ -270,10 +282,21 @@ def main() -> None:
         action="store_true",
         help="주간 AI 수익 최적화 및 리포트 실행",
     )
+    parser.add_argument(
+        "--monthly-report",
+        action="store_true",
+        help="월간 수익 집계 + 목표 미달 시 AI 개선안 이메일 발송",
+    )
     args = parser.parse_args()
 
     if args.weekly_optimize:
         run_weekly_optimizer(dry_run=args.dry_run)
+        return
+
+    if args.monthly_report:
+        res = run_monthly_email_report(dry_run=args.dry_run)
+        print("=== Monthly Email Report Summary ===")
+        print({"sent": res["sent"], "to": res["to"], "subject": res["subject"]})
         return
 
     topics = (
