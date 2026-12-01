@@ -1,11 +1,11 @@
 [2026-12-01 오늘의 실용 브리핑]
 
-[해외 신제품/툴] Obvious
+[해외 신제품/툴] Responsly AI
 
-· 글로벌 Product Hunt 신규 주목 프로젝트: Obvious
+· 글로벌 Product Hunt 신규 주목 프로젝트: Responsly AI
 · 출처피드: Product Hunt 공식 Atom 피드
 
 공식 원문과 상세 조건 정리:
-https://example.github.io/whitehat-revenue-agent/posts/ph-9490f8e1df6c.html
+https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-5d8d2eb023f6.html
 
 #데일리브리핑 #실용정보 #공식출처요약

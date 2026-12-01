@@ -47,7 +47,7 @@ def run_daily_pipeline(
 
     max_per_digest = int(guardrails.policy["rate_limits"].get("max_items_per_digest", 5))
     base_url = os.getenv(
-        "SITE_BASE_URL", "https://example.github.io/whitehat-revenue-agent"
+        "SITE_BASE_URL", "https://joy900908.github.io/whitehat-revenue-agent-"
     ).rstrip("/")
 
     stats: dict[str, Any] = {

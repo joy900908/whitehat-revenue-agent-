@@ -33,7 +33,7 @@ class WebArchiveBuilder:
         self.posts_dir = docs_dir / "posts"
         self.site_title = os.getenv("SITE_TITLE", "데일리 실용 인사이트 허브")
         self.base_url = os.getenv(
-            "SITE_BASE_URL", "https://example.github.io/whitehat-revenue-agent"
+            "SITE_BASE_URL", "https://joy900908.github.io/whitehat-revenue-agent-"
         ).rstrip("/")
         self.adsense_id = os.getenv("ADSENSE_CLIENT_ID", "").strip()
 
