@@ -140,24 +140,29 @@ class TestWhiteHatRevenueAgent(unittest.TestCase):
         db_path = self.tmp_path / "e2e.db"
 
         stats1 = run_daily_pipeline(
-            topics=["gov_support", "finance_realty", "trend_sourcing"],
+            topics=["gov_support", "finance_realty", "trend_sourcing", "global_sec"],
             demo=True,
             dry_run=True,
             ignore_quiet_hours=True,
             db_path=db_path,
             docs_dir=docs_dir,
         )
-        self.assertEqual(stats1["approved"], 6)
+        self.assertEqual(stats1["approved"], 8)
         self.assertEqual(stats1["blocked"], 0)
-        self.assertEqual(len(stats1["telegram_sent_topics"]), 3)
-        self.assertEqual(len(stats1["discord_sent_topics"]), 3)
+        self.assertEqual(len(stats1["telegram_sent_topics"]), 4)
+        self.assertEqual(len(stats1["discord_sent_topics"]), 4)
         self.assertTrue((docs_dir / "index.html").exists())
         self.assertTrue((docs_dir / "sitemap.xml").exists())
         self.assertTrue((docs_dir / "rss.xml").exists())
+        self.assertTrue((docs_dir / "tools" / "margin-calculator.html").exists())
+        self.assertTrue((docs_dir / "tools" / "dividend-ipo-calculator.html").exists())
+        self.assertTrue((docs_dir / "tools" / "gov-grant-calculator.html").exists())
+        self.assertTrue((docs_dir / "guides" / "sourcing-comparison-guide.html").exists())
+        self.assertTrue((docs_dir / "en" / "index.html").exists())
 
         # 같은 날 재실행 시 SQLite 중복 방지로 추가 승인/발송 0건 확인
         stats2 = run_daily_pipeline(
-            topics=["gov_support", "finance_realty", "trend_sourcing"],
+            topics=["gov_support", "finance_realty", "trend_sourcing", "global_sec"],
             demo=True,
             dry_run=True,
             ignore_quiet_hours=True,

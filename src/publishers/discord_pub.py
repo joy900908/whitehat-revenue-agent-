@@ -9,6 +9,7 @@ TOPIC_COLORS_INT = {
     "gov_support": 0x0F766E,
     "finance_realty": 0x1D4ED8,
     "trend_sourcing": 0xB45309,
+    "global_sec": 0x7C3AED,
 }
 
 

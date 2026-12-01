@@ -25,6 +25,13 @@
         header h1 a { color: inherit; text-decoration: none; }
         .subtitle { color: var(--muted); font-size: 0.92rem; margin: 4px 0 0; }
         .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .top-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+        .nav-link {
+          text-decoration: none; font-size: 0.88rem; font-weight: 600;
+          padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+          background: var(--card); color: var(--text);
+        }
+        .nav-link.active { background: var(--accent); color: #fff; border-color: var(--accent); }
         .filter-btn {
           border: 1px solid var(--border); background: var(--card); color: var(--text);
           padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: 0.88rem;
@@ -87,19 +94,54 @@
         <h1><a href="index.html">데일리 실용 인사이트 허브</a></h1>
         <p class="subtitle">공식 출처 기반 화이트햇 데일리 브리핑 · 광고·스팸 최소화 원칙 준수</p>
       </div>
-      <span style="font-size:0.84rem;color:#64748b;">최근 업데이트: 2026-12-01 22:21 KST</span>
+      <span style="font-size:0.84rem;color:#64748b;">최근 업데이트: 2026-12-01 22:35 KST</span>
     </header>
 
+    <nav class="top-nav">
+      <a class="nav-link active" href="index.html">데일리 브리핑</a>
+      <a class="nav-link" href="tools/index.html">무료 실무 계산기 (3종)</a>
+      <a class="nav-link" href="guides/index.html">핵심 비교 가이드</a>
+      <a class="nav-link" href="en/index.html">Global (US SEC)</a>
+    </nav>
+
     <div class="filters">
-      <button class="filter-btn active" onclick="filterTopic('all', this)">전체 (26)</button>
+      <button class="filter-btn active" onclick="filterTopic('all', this)">전체 (29)</button>
       <button class="filter-btn" onclick="filterTopic('gov_support', this)">정부지원금 · 입찰</button>
       <button class="filter-btn" onclick="filterTopic('finance_realty', this)">DART 공시 · 청약</button>
       <button class="filter-btn" onclick="filterTopic('trend_sourcing', this)">해외 히트상품 · 소싱</button>
+      <button class="filter-btn" onclick="filterTopic('global_sec', this)">미국 SEC 공시</button>
     </div>
 
     
     <main id="post-list">
       
+                <article class="card post-card" data-topic="global_sec">
+                  <div class="meta">
+                    <span class="badge" style="background:#7c3aed">미국 SEC 공시 (Global)</span>
+                    <span>US SEC EDGAR (Form 4)</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="posts/sec-form4-2080c1bdf739.html">[US SEC Form 4] 4 - Heyburn William A. (0001859732) (Reporting)</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">Official U.S. SEC EDGAR Form 4 filing: 4 - Heyburn William A. (0001859732) (Reporting). 미국 증권거래위원회(SEC) 공식 전자공시(Form 4) 접수 건입니다.</p>
+                </article>
+                
+                <article class="card post-card" data-topic="global_sec">
+                  <div class="meta">
+                    <span class="badge" style="background:#7c3aed">미국 SEC 공시 (Global)</span>
+                    <span>US SEC EDGAR (Form 4)</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="posts/sec-form4-8c941cd87d19.html">[US SEC Form 4] 4 - Tomkiel Melissa M. (0001859484) (Reporting)</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">Official U.S. SEC EDGAR Form 4 filing: 4 - Tomkiel Melissa M. (0001859484) (Reporting). 미국 증권거래위원회(SEC) 공식 전자공시(Form 4) 접수 건입니다.</p>
+                </article>
+                
+                <article class="card post-card" data-topic="global_sec">
+                  <div class="meta">
+                    <span class="badge" style="background:#7c3aed">미국 SEC 공시 (Global)</span>
+                    <span>US SEC EDGAR (Form 4)</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="posts/sec-form4-ec3f2eefbf59.html">[US SEC Form 4] 4 - Japan Post Holdings Co., Ltd. (0001783464) (Reporting)</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">Official U.S. SEC EDGAR Form 4 filing: 4 - Japan Post Holdings Co., Ltd. (0001783464) (Reporting). 미국 증권거래위원회(SEC) 공식 전자공시(Form 4) 접수 건입니다.</p>
+                </article>
+                
                 <article class="card post-card" data-topic="trend_sourcing">
                   <div class="meta">
                     <span class="badge" style="background:#b45309">해외 히트상품 · 소싱</span>

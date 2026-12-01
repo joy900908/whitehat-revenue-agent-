@@ -92,6 +92,18 @@
       "estimated_epc_krw": 300,
       "is_affiliate": true,
       "enabled": true
+    },
+    {
+      "id": "global_tradingview_usd",
+      "topic": "global_sec",
+      "keywords": ["sec", "form", "8-k", "insider", "us_stock", "trading", "global", "filing", "earnings"],
+      "type": "affiliate",
+      "title": "TradingView — Global Stock Charting & SEC Financial Screener (Partner Offer)",
+      "description": "Analyze US stocks, insider filing reactions, and global markets with real-time charts. Partner link includes new-plan discount eligibility.",
+      "url": "https://www.tradingview.com/?aff_id=1176586",
+      "estimated_epc_krw": 950,
+      "is_affiliate": true,
+      "enabled": true
     }
   ]
 }

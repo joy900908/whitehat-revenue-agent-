@@ -64,6 +64,7 @@ class AICurator:
             "gov_support": "공식 원문 공고에서 지원 자격과 제출 서류, 마감 일시를 먼저 확인해 보세요.",
             "finance_realty": "단순 공시·공고 사실 요약이므로, 원문 공시 세부 수치와 조건을 직접 확인하시기 바랍니다.",
             "trend_sourcing": "국내 검색량 추이와 지식재산권·인증 요건을 확인한 뒤 소량 테스트 여부를 검토해 보세요.",
+            "global_sec": "Review the official SEC EDGAR filing link to verify exact share count, transaction code (P/S), and filing date.",
         }
         return CuratedItem(
             raw=raw,

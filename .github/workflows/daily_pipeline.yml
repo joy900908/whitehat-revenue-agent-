@@ -31,6 +31,8 @@ jobs:
           SITE_TITLE: ${{ secrets.SITE_TITLE }}
           SITE_BASE_URL: ${{ secrets.SITE_BASE_URL }}
           ADSENSE_CLIENT_ID: ${{ secrets.ADSENSE_CLIENT_ID }}
+          GSC_VERIFICATION_TOKEN: ${{ secrets.GSC_VERIFICATION_TOKEN }}
+          NAVER_VERIFICATION_TOKEN: ${{ secrets.NAVER_VERIFICATION_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}

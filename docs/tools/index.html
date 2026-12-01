@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>무료 실무 계산기 모음 | 데일리 실용 인사이트 허브</title>
+  <meta name="description" content="해외소싱 마진 계산기, 배당금·공모주 세후 실수령액 계산기, 정부지원금 자부담 계산기를 무료로 이용해 보세요." />
+  <meta name="google-site-verification" content="RVzOJADleIQoAoMsspRgadfYIdIbjWHaXxbgBZZ8djo" />
+  
+  <style>
+        :root {
+          --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569;
+          --border: #e2e8f0; --accent: #2563eb; --soft: #eff6ff;
+        }
+        * { box-sizing: border-box; }
+        body {
+          margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif;
+          background: var(--bg); color: var(--text); line-height: 1.65;
+        }
+        .container { max-width: 880px; margin: 0 auto; padding: 24px 18px 60px; }
+        header {
+          border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 24px;
+          display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px;
+        }
+        header h1 { margin: 0; font-size: 1.45rem; }
+        header h1 a { color: inherit; text-decoration: none; }
+        .subtitle { color: var(--muted); font-size: 0.92rem; margin: 4px 0 0; }
+        .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .top-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+        .nav-link {
+          text-decoration: none; font-size: 0.88rem; font-weight: 600;
+          padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+          background: var(--card); color: var(--text);
+        }
+        .nav-link.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .filter-btn {
+          border: 1px solid var(--border); background: var(--card); color: var(--text);
+          padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: 0.88rem;
+        }
+        .filter-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+        .card {
+          background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+          padding: 20px 22px; margin-bottom: 16px; transition: box-shadow 0.15s ease;
+        }
+        .card:hover { box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06); }
+        .badge {
+          display: inline-block; font-size: 0.78rem; font-weight: 600; color: #fff;
+          padding: 3px 10px; border-radius: 999px; margin-right: 8px;
+        }
+        .meta { color: var(--muted); font-size: 0.84rem; margin-bottom: 8px; }
+        .card h2 { margin: 6px 0 10px; font-size: 1.15rem; }
+        .card h2 a { color: var(--text); text-decoration: none; }
+        .card h2 a:hover { color: var(--accent); }
+        .facts-table {
+          width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92rem;
+        }
+        .facts-table th, .facts-table td {
+          border: 1px solid var(--border); padding: 9px 12px; text-align: left;
+        }
+        .facts-table th { background: #f1f5f9; width: 28%; color: #334155; }
+        .bullets { padding-left: 20px; margin: 12px 0; }
+        .bullets li { margin-bottom: 6px; }
+        .tip-box {
+          background: var(--soft); border-left: 4px solid var(--accent);
+          padding: 12px 14px; border-radius: 8px; margin: 16px 0; font-size: 0.94rem;
+        }
+        .source-btn {
+          display: inline-block; margin-top: 8px; padding: 9px 16px; border-radius: 8px;
+          background: var(--text); color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 600;
+        }
+        .offer-box {
+          margin-top: 24px; padding: 16px 18px; border-radius: 12px;
+          border: 1px dashed #94a3b8; background: #f8fafc;
+        }
+        .offer-label { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+        .offer-box h3 { margin: 4px 0 6px; font-size: 1.02rem; }
+        .offer-box p { margin: 0 0 10px; font-size: 0.9rem; color: var(--muted); }
+        .offer-link { color: var(--accent); font-weight: 600; text-decoration: none; font-size: 0.92rem; }
+        .disclosure {
+          margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border);
+          font-size: 0.8rem; color: #64748b;
+        }
+        .ad-slot { margin: 20px 0; min-height: 24px; }
+        footer {
+          margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border);
+          color: var(--muted); font-size: 0.82rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+        }
+        
+        .top-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .nav-link {
+          text-decoration: none; font-size: 0.88rem; font-weight: 600;
+          padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+          background: var(--card); color: var(--text);
+        }
+        .nav-link.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
+        .field label { display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 5px; }
+        .field input, .field select {
+          width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px;
+          font-size: 0.95rem; background: #fff;
+        }
+        .result-box {
+          display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;
+          background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 16px; margin-top: 16px;
+        }
+        .metric-label { font-size: 0.8rem; color: #475569; }
+        .metric-val { font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-top: 2px; }
+        .metric-val.positive { color: #0f766e; }
+        .metric-val.negative { color: #dc2626; }
+        .compare-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        .compare-table th, .compare-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+        .compare-table th { background: #f1f5f9; }
+        </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1><a href="../index.html">데일리 실용 인사이트 허브</a></h1>
+        <p class="subtitle">공식 출처 기반 화이트햇 데일리 브리핑 · 무료 실무 계산기 · 핵심 비교 가이드</p>
+      </div>
+    </header>
+    <nav class="top-nav"><a class="nav-link" href="../index.html">데일리 브리핑</a><a class="nav-link active" href="../tools/index.html">무료 실무 계산기</a><a class="nav-link" href="../guides/index.html">핵심 비교 가이드</a><a class="nav-link" href="../en/index.html">Global (US SEC)</a></nav>
+    
+        <section class="card">
+          <h2>무료 실무 계산기 3종</h2>
+          <p style="color:#475569;">회원가입 없이 브라우저에서 바로 계산해 볼 수 있는 실무 도구입니다.</p>
+        </section>
+        <div class="card">
+          <span class="badge" style="background:#b45309;">해외소싱 · 셀러</span>
+          <h2><a href="margin-calculator.html">해외소싱 · 스마트스토어 순이익 / 마진율 계산기</a></h2>
+          <p style="color:#475569;margin:0;">환율, 관부가세, 해외배송비, 마켓 수수료를 반영한 실수령 순이익과 ROI를 즉시 계산합니다.</p>
+        </div>
+        <div class="card">
+          <span class="badge" style="background:#1d4ed8;">주식 · 공모주</span>
+          <h2><a href="dividend-ipo-calculator.html">배당금 · 공모주 세후 실수령액 계산기</a></h2>
+          <p style="color:#475569;margin:0;">배당소득세(15.4%) 공제 후 실수령 배당금과 공모주 청약 매도 시 순수익·수익률을 계산합니다.</p>
+        </div>
+        <div class="card">
+          <span class="badge" style="background:#0f766e;">정부지원사업</span>
+          <h2><a href="gov-grant-calculator.html">정부지원금 자부담 · 사업비 배분 계산기</a></h2>
+          <p style="color:#475569;margin:0;">정부지원금, 현금·현물 자부담 비율, 부가세 예비비까지 실제 필요한 초기 자금을 자동 계산합니다.</p>
+        </div>
+        
+        
+    <footer>
+      <span>&copy; 2026 데일리 실용 인사이트 허브</span>
+      <span><a href="../rss.xml">RSS</a> · <a href="../sitemap.xml">Sitemap</a></span>
+    </footer>
+  </div>
+  
+</body>
+</html>

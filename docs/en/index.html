@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global US SEC Insider Filings &amp; Product Radar | 데일리 실용 인사이트 허브</title>
+  <meta name="description" content="Daily factual summaries of official U.S. SEC Form 4 insider filings, 8-K corporate reports, and trending global products." />
+  <meta name="google-site-verification" content="RVzOJADleIQoAoMsspRgadfYIdIbjWHaXxbgBZZ8djo" />
+  
+  <style>
+        :root {
+          --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569;
+          --border: #e2e8f0; --accent: #2563eb; --soft: #eff6ff;
+        }
+        * { box-sizing: border-box; }
+        body {
+          margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif;
+          background: var(--bg); color: var(--text); line-height: 1.65;
+        }
+        .container { max-width: 880px; margin: 0 auto; padding: 24px 18px 60px; }
+        header {
+          border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 24px;
+          display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px;
+        }
+        header h1 { margin: 0; font-size: 1.45rem; }
+        header h1 a { color: inherit; text-decoration: none; }
+        .subtitle { color: var(--muted); font-size: 0.92rem; margin: 4px 0 0; }
+        .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .top-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+        .nav-link {
+          text-decoration: none; font-size: 0.88rem; font-weight: 600;
+          padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+          background: var(--card); color: var(--text);
+        }
+        .nav-link.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .filter-btn {
+          border: 1px solid var(--border); background: var(--card); color: var(--text);
+          padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: 0.88rem;
+        }
+        .filter-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+        .card {
+          background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+          padding: 20px 22px; margin-bottom: 16px; transition: box-shadow 0.15s ease;
+        }
+        .card:hover { box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06); }
+        .badge {
+          display: inline-block; font-size: 0.78rem; font-weight: 600; color: #fff;
+          padding: 3px 10px; border-radius: 999px; margin-right: 8px;
+        }
+        .meta { color: var(--muted); font-size: 0.84rem; margin-bottom: 8px; }
+        .card h2 { margin: 6px 0 10px; font-size: 1.15rem; }
+        .card h2 a { color: var(--text); text-decoration: none; }
+        .card h2 a:hover { color: var(--accent); }
+        .facts-table {
+          width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92rem;
+        }
+        .facts-table th, .facts-table td {
+          border: 1px solid var(--border); padding: 9px 12px; text-align: left;
+        }
+        .facts-table th { background: #f1f5f9; width: 28%; color: #334155; }
+        .bullets { padding-left: 20px; margin: 12px 0; }
+        .bullets li { margin-bottom: 6px; }
+        .tip-box {
+          background: var(--soft); border-left: 4px solid var(--accent);
+          padding: 12px 14px; border-radius: 8px; margin: 16px 0; font-size: 0.94rem;
+        }
+        .source-btn {
+          display: inline-block; margin-top: 8px; padding: 9px 16px; border-radius: 8px;
+          background: var(--text); color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 600;
+        }
+        .offer-box {
+          margin-top: 24px; padding: 16px 18px; border-radius: 12px;
+          border: 1px dashed #94a3b8; background: #f8fafc;
+        }
+        .offer-label { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+        .offer-box h3 { margin: 4px 0 6px; font-size: 1.02rem; }
+        .offer-box p { margin: 0 0 10px; font-size: 0.9rem; color: var(--muted); }
+        .offer-link { color: var(--accent); font-weight: 600; text-decoration: none; font-size: 0.92rem; }
+        .disclosure {
+          margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border);
+          font-size: 0.8rem; color: #64748b;
+        }
+        .ad-slot { margin: 20px 0; min-height: 24px; }
+        footer {
+          margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border);
+          color: var(--muted); font-size: 0.82rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+        }
+        </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1><a href="index.html">Global US SEC &amp; Product Radar</a></h1>
+        <p class="subtitle">Official U.S. SEC EDGAR Filings (Form 4 / 8-K) &amp; Global Product Trends — Factual White-Hat Briefings</p>
+      </div>
+      <a href="../index.html" style="font-size:0.9rem;color:#2563eb;text-decoration:none;">한국어 메인 &rarr;</a>
+    </header>
+
+    <nav class="top-nav">
+      <a class="nav-link" href="../index.html">한국어 브리핑</a>
+      <a class="nav-link" href="../tools/index.html">Free Calculators</a>
+      <a class="nav-link" href="../guides/index.html">Guides</a>
+      <a class="nav-link active" href="index.html">Global (US SEC)</a>
+    </nav>
+
+    <aside class="offer-box" style="margin-top:0;margin-bottom:20px;">
+      <div class="offer-label">Official Partner Tool</div>
+      <h3>Chart US Stocks &amp; Track SEC Filing Reactions on TradingView</h3>
+      <p>Analyze global equities, financial metrics, and real-time market charts. Partner link includes new-plan discount eligibility.</p>
+      <a class="offer-link" href="https://www.tradingview.com/?aff_id=1176586" target="_blank" rel="noopener noreferrer nofollow">
+        Explore TradingView Official Partner &rarr;
+      </a>
+    </aside>
+
+    
+    <main>
+      
+                <article class="card">
+                  <div class="meta">
+                    <span class="badge" style="background:#7c3aed">US SEC Filing</span>
+                    <span>US SEC EDGAR (Form 4)</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="../posts/sec-form4-2080c1bdf739.html">[US SEC Form 4] 4 - Heyburn William A. (0001859732) (Reporting)</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">Official U.S. SEC EDGAR Form 4 filing: 4 - Heyburn William A. (0001859732) (Reporting). 미국 증권거래위원회(SEC) 공식 전자공시(Form 4) 접수 건입니다.</p>
+                </article>
+                
+                <article class="card">
+                  <div class="meta">
+                    <span class="badge" style="background:#7c3aed">US SEC Filing</span>
+                    <span>US SEC EDGAR (Form 4)</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="../posts/sec-form4-8c941cd87d19.html">[US SEC Form 4] 4 - Tomkiel Melissa M. (0001859484) (Reporting)</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">Official U.S. SEC EDGAR Form 4 filing: 4 - Tomkiel Melissa M. (0001859484) (Reporting). 미국 증권거래위원회(SEC) 공식 전자공시(Form 4) 접수 건입니다.</p>
+                </article>
+                
+                <article class="card">
+                  <div class="meta">
+                    <span class="badge" style="background:#7c3aed">US SEC Filing</span>
+                    <span>US SEC EDGAR (Form 4)</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="../posts/sec-form4-ec3f2eefbf59.html">[US SEC Form 4] 4 - Japan Post Holdings Co., Ltd. (0001783464) (Reporting)</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">Official U.S. SEC EDGAR Form 4 filing: 4 - Japan Post Holdings Co., Ltd. (0001783464) (Reporting). 미국 증권거래위원회(SEC) 공식 전자공시(Form 4) 접수 건입니다.</p>
+                </article>
+                
+                <article class="card">
+                  <div class="meta">
+                    <span class="badge" style="background:#b45309">Global Product</span>
+                    <span>Google Trends 공식 RSS + 네이버 데이터랩</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="../posts/trend-demo-2026-12-01-2.html">초경량 접이식 여행용 멀티 파우치·압축 패킹 큐브 (해외 여행 시즌 선행 키워드)</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">미국·유럽 연말·신년 여행 시즌을 앞두고 기내 수하물 무게 제한을 줄여주는 초경량 압축 패킹 큐브 검색량이 전년 대비 증가세를 보이고 있습니다.</p>
+                </article>
+                
+                <article class="card">
+                  <div class="meta">
+                    <span class="badge" style="background:#b45309">Global Product</span>
+                    <span>해외 신제품 피드 + 네이버 데이터랩 교차분석</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="../posts/trend-demo-2026-12-01-1.html">모듈형 자석 케이블 정리 트레이, 해외 관심↑ 국내 초기 상승</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">북미·일본 재택근무 및 데스크테리어 커뮤니티에서 모듈형 자석 케이블 정리 액세서리 관심도 높음.</p>
+                </article>
+                
+                <article class="card">
+                  <div class="meta">
+                    <span class="badge" style="background:#b45309">Global Product</span>
+                    <span>Product Hunt 공식 피드</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="../posts/ph-5d8d2eb023f6.html">[해외 신제품/툴] Responsly AI</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">글로벌 Product Hunt 신규 주목 프로젝트: Responsly AI</p>
+                </article>
+                
+                <article class="card">
+                  <div class="meta">
+                    <span class="badge" style="background:#b45309">Global Product</span>
+                    <span>Product Hunt 공식 피드</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="../posts/ph-124809442a07.html">[해외 신제품/툴] Hexby.ai</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">글로벌 Product Hunt 신규 주목 프로젝트: Hexby.ai</p>
+                </article>
+                
+                <article class="card">
+                  <div class="meta">
+                    <span class="badge" style="background:#b45309">Global Product</span>
+                    <span>Product Hunt 공식 피드</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="../posts/ph-ca914e9fc255.html">[해외 신제품/툴] RecPix</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">글로벌 Product Hunt 신규 주목 프로젝트: RecPix</p>
+                </article>
+                
+                <article class="card">
+                  <div class="meta">
+                    <span class="badge" style="background:#b45309">Global Product</span>
+                    <span>Product Hunt 공식 피드</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="../posts/ph-a3e345f5f371.html">[해외 신제품/툴] slsh.it</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">글로벌 Product Hunt 신규 주목 프로젝트: slsh.it</p>
+                </article>
+                
+                <article class="card">
+                  <div class="meta">
+                    <span class="badge" style="background:#b45309">Global Product</span>
+                    <span>Product Hunt 공식 피드</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="../posts/ph-b8f9647411d6.html">[해외 신제품/툴] One</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">글로벌 Product Hunt 신규 주목 프로젝트: One</p>
+                </article>
+                
+                <article class="card">
+                  <div class="meta">
+                    <span class="badge" style="background:#b45309">Global Product</span>
+                    <span>Product Hunt 공식 피드</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="../posts/ph-9490f8e1df6c.html">[해외 신제품/툴] Obvious</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">글로벌 Product Hunt 신규 주목 프로젝트: Obvious</p>
+                </article>
+                
+                <article class="card">
+                  <div class="meta">
+                    <span class="badge" style="background:#b45309">Global Product</span>
+                    <span>Product Hunt 공식 피드</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="../posts/ph-719e4f00fb87.html">[해외 신제품/툴] PromptFix 2.1</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">글로벌 Product Hunt 신규 주목 프로젝트: PromptFix 2.1</p>
+                </article>
+                
+                <article class="card">
+                  <div class="meta">
+                    <span class="badge" style="background:#b45309">Global Product</span>
+                    <span>Product Hunt 공식 피드</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="../posts/ph-056225a005e3.html">[해외 신제품/툴] returnmd</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">글로벌 Product Hunt 신규 주목 프로젝트: returnmd</p>
+                </article>
+                
+                <article class="card">
+                  <div class="meta">
+                    <span class="badge" style="background:#b45309">Global Product</span>
+                    <span>Product Hunt 공식 피드</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="../posts/ph-5f4852db315e.html">[해외 신제품/툴] Rho Incorporation</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">글로벌 Product Hunt 신규 주목 프로젝트: Rho Incorporation</p>
+                </article>
+                
+                <article class="card">
+                  <div class="meta">
+                    <span class="badge" style="background:#b45309">Global Product</span>
+                    <span>Product Hunt 공식 피드</span> · <span>2026-12-01</span>
+                  </div>
+                  <h2><a href="../posts/ph-b35afeacc186.html">[해외 신제품/툴] Apple Music Replay ’26</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">글로벌 Product Hunt 신규 주목 프로젝트: Apple Music Replay ’26</p>
+                </article>
+                
+    </main>
+
+    <div class="disclosure">
+      <p>Disclaimer: Factual summaries of official public filings (U.S. SEC EDGAR) and public product feeds only. Not investment advice. Partner links may earn a commission at no extra cost to you.</p>
+    </div>
+
+    <footer>
+      <span>&copy; 2026 데일리 실용 인사이트 허브</span>
+      <span><a href="../rss.xml">RSS</a> · <a href="../sitemap.xml">Sitemap</a></span>
+    </footer>
+  </div>
+</body>
+</html>

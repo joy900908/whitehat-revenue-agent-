@@ -13,6 +13,7 @@ if str(ROOT_DIR) not in sys.path:
 
 from src.ai_curator import AICurator
 from src.collectors.finance_realty import collect_finance_realty
+from src.collectors.global_sec import collect_global_sec
 from src.collectors.gov_support import collect_gov_support
 from src.collectors.trend_sourcing import collect_trend_sourcing
 from src.guardrails import WhiteHatGuardrails
@@ -28,6 +29,7 @@ COLLECTOR_MAP = {
     "gov_support": collect_gov_support,
     "finance_realty": collect_finance_realty,
     "trend_sourcing": collect_trend_sourcing,
+    "global_sec": collect_global_sec,
 }
 
 
@@ -252,7 +254,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="White-Hat Autonomous Revenue Curation Agent")
     parser.add_argument(
         "--topic",
-        choices=["all", "gov_support", "finance_realty", "trend_sourcing"],
+        choices=["all", "gov_support", "finance_realty", "trend_sourcing", "global_sec"],
         default="all",
         help="실행할 주제 선택 (기본값: all)",
     )
@@ -275,7 +277,7 @@ def main() -> None:
         return
 
     topics = (
-        ["gov_support", "finance_realty", "trend_sourcing"]
+        ["gov_support", "finance_realty", "trend_sourcing", "global_sec"]
         if args.topic == "all"
         else [args.topic]
     )

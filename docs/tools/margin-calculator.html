@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>해외소싱 · 스마트스토어 마진율 계산기 | 데일리 실용 인사이트 허브</title>
+  <meta name="description" content="해외 도매가, 환율, 관부가세, 배송비, 마켓 수수료를 반영한 순이익 및 마진율 무료 계산기입니다." />
+  <meta name="google-site-verification" content="RVzOJADleIQoAoMsspRgadfYIdIbjWHaXxbgBZZ8djo" />
+  
+  <style>
+        :root {
+          --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569;
+          --border: #e2e8f0; --accent: #2563eb; --soft: #eff6ff;
+        }
+        * { box-sizing: border-box; }
+        body {
+          margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif;
+          background: var(--bg); color: var(--text); line-height: 1.65;
+        }
+        .container { max-width: 880px; margin: 0 auto; padding: 24px 18px 60px; }
+        header {
+          border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 24px;
+          display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px;
+        }
+        header h1 { margin: 0; font-size: 1.45rem; }
+        header h1 a { color: inherit; text-decoration: none; }
+        .subtitle { color: var(--muted); font-size: 0.92rem; margin: 4px 0 0; }
+        .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .top-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+        .nav-link {
+          text-decoration: none; font-size: 0.88rem; font-weight: 600;
+          padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+          background: var(--card); color: var(--text);
+        }
+        .nav-link.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .filter-btn {
+          border: 1px solid var(--border); background: var(--card); color: var(--text);
+          padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: 0.88rem;
+        }
+        .filter-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+        .card {
+          background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+          padding: 20px 22px; margin-bottom: 16px; transition: box-shadow 0.15s ease;
+        }
+        .card:hover { box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06); }
+        .badge {
+          display: inline-block; font-size: 0.78rem; font-weight: 600; color: #fff;
+          padding: 3px 10px; border-radius: 999px; margin-right: 8px;
+        }
+        .meta { color: var(--muted); font-size: 0.84rem; margin-bottom: 8px; }
+        .card h2 { margin: 6px 0 10px; font-size: 1.15rem; }
+        .card h2 a { color: var(--text); text-decoration: none; }
+        .card h2 a:hover { color: var(--accent); }
+        .facts-table {
+          width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92rem;
+        }
+        .facts-table th, .facts-table td {
+          border: 1px solid var(--border); padding: 9px 12px; text-align: left;
+        }
+        .facts-table th { background: #f1f5f9; width: 28%; color: #334155; }
+        .bullets { padding-left: 20px; margin: 12px 0; }
+        .bullets li { margin-bottom: 6px; }
+        .tip-box {
+          background: var(--soft); border-left: 4px solid var(--accent);
+          padding: 12px 14px; border-radius: 8px; margin: 16px 0; font-size: 0.94rem;
+        }
+        .source-btn {
+          display: inline-block; margin-top: 8px; padding: 9px 16px; border-radius: 8px;
+          background: var(--text); color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 600;
+        }
+        .offer-box {
+          margin-top: 24px; padding: 16px 18px; border-radius: 12px;
+          border: 1px dashed #94a3b8; background: #f8fafc;
+        }
+        .offer-label { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+        .offer-box h3 { margin: 4px 0 6px; font-size: 1.02rem; }
+        .offer-box p { margin: 0 0 10px; font-size: 0.9rem; color: var(--muted); }
+        .offer-link { color: var(--accent); font-weight: 600; text-decoration: none; font-size: 0.92rem; }
+        .disclosure {
+          margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border);
+          font-size: 0.8rem; color: #64748b;
+        }
+        .ad-slot { margin: 20px 0; min-height: 24px; }
+        footer {
+          margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border);
+          color: var(--muted); font-size: 0.82rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+        }
+        
+        .top-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .nav-link {
+          text-decoration: none; font-size: 0.88rem; font-weight: 600;
+          padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+          background: var(--card); color: var(--text);
+        }
+        .nav-link.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
+        .field label { display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 5px; }
+        .field input, .field select {
+          width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px;
+          font-size: 0.95rem; background: #fff;
+        }
+        .result-box {
+          display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;
+          background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 16px; margin-top: 16px;
+        }
+        .metric-label { font-size: 0.8rem; color: #475569; }
+        .metric-val { font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-top: 2px; }
+        .metric-val.positive { color: #0f766e; }
+        .metric-val.negative { color: #dc2626; }
+        .compare-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        .compare-table th, .compare-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+        .compare-table th { background: #f1f5f9; }
+        </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1><a href="../index.html">데일리 실용 인사이트 허브</a></h1>
+        <p class="subtitle">공식 출처 기반 화이트햇 데일리 브리핑 · 무료 실무 계산기 · 핵심 비교 가이드</p>
+      </div>
+    </header>
+    <nav class="top-nav"><a class="nav-link" href="../index.html">데일리 브리핑</a><a class="nav-link active" href="../tools/index.html">무료 실무 계산기</a><a class="nav-link" href="../guides/index.html">핵심 비교 가이드</a><a class="nav-link" href="../en/index.html">Global (US SEC)</a></nav>
+    
+        <article class="card">
+          <span class="badge" style="background:#b45309;">해외소싱 · 이커머스</span>
+          <h2 style="font-size:1.35rem;">해외소싱 · 스마트스토어 순이익 &amp; 마진율 계산기</h2>
+          <p style="color:#475569;">알리익스프레스·알리바바 도매가와 환율, 관부가세, 수수료를 입력하면 개당 순이익이 자동 계산됩니다.</p>
+          <div class="calc-grid">
+            <div class="field"><label>해외 도매가 (외화 기준)</label><input id="m_cost" type="number" value="8" step="0.1" oninput="calcMargin()"></div>
+            <div class="field"><label>적용 환율 (원 / 1외화)</label><input id="m_fx" type="number" value="1400" step="10" oninput="calcMargin()"></div>
+            <div class="field"><label>해외·배대지 배송비 (원)</label><input id="m_ship_intl" type="number" value="3500" step="100" oninput="calcMargin()"></div>
+            <div class="field"><label>관부가세율 (%)</label><input id="m_tax" type="number" value="18" step="1" oninput="calcMargin()"></div>
+            <div class="field"><label>국내 택배·포장비 (원)</label><input id="m_ship_dom" type="number" value="3000" step="100" oninput="calcMargin()"></div>
+            <div class="field"><label>마켓 판매 수수료 (%)</label><input id="m_fee" type="number" value="6" step="0.5" oninput="calcMargin()"></div>
+            <div class="field"><label>예상 판매가 (원)</label><input id="m_price" type="number" value="29900" step="500" oninput="calcMargin()"></div>
+          </div>
+          <div class="result-box">
+            <div><div class="metric-label">개당 총 원가 (수수료 포함)</div><div class="metric-val" id="r_total_cost">-</div></div>
+            <div><div class="metric-label">개당 예상 순이익</div><div class="metric-val positive" id="r_profit">-</div></div>
+            <div><div class="metric-label">순이익 마진율</div><div class="metric-val" id="r_margin">-</div></div>
+            <div><div class="metric-label">투자 대비 수익률 (ROI)</div><div class="metric-val" id="r_roi">-</div></div>
+          </div>
+          
+          <aside class="offer-box">
+            <div class="offer-label">제휴 추천 도구 (실무 소싱 비교)</div>
+            <h3>알리바바닷컴 B2B 도매 단가 &amp; 알리익스프레스 소량 테스트 비교</h3>
+            <p>계산하신 원가 기준에 맞는 제조사 도매가와 소량 직구 시세를 바로 확인해 보세요.</p>
+            <a class="offer-link" href="https://bitl.bz/nJrRdT" target="_blank" rel="noopener noreferrer nofollow">알리바바닷컴 B2B 도매 보기 &rarr;</a>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <a class="offer-link" href="https://bitl.bz/SyA88z" target="_blank" rel="noopener noreferrer nofollow">알리익스프레스 직구 시세 보기 &rarr;</a>
+          </aside>
+          <div class="disclosure"><p>※ 안내: 본 페이지의 추천 링크는 제휴 마케팅 활동의 일환으로, 이용 시 운영자에게 소정의 수수료가 제공될 수 있으며 이용자에게 추가 비용은 발생하지 않습니다.</p></div>
+        </article>
+        
+    <footer>
+      <span>&copy; 2026 데일리 실용 인사이트 허브</span>
+      <span><a href="../rss.xml">RSS</a> · <a href="../sitemap.xml">Sitemap</a></span>
+    </footer>
+  </div>
+  
+        <script>
+        function calcMargin() {
+          const cost = parseFloat(document.getElementById('m_cost').value) || 0;
+          const fx = parseFloat(document.getElementById('m_fx').value) || 0;
+          const shipIntl = parseFloat(document.getElementById('m_ship_intl').value) || 0;
+          const taxPct = (parseFloat(document.getElementById('m_tax').value) || 0) / 100;
+          const shipDom = parseFloat(document.getElementById('m_ship_dom').value) || 0;
+          const feePct = (parseFloat(document.getElementById('m_fee').value) || 0) / 100;
+          const price = parseFloat(document.getElementById('m_price').value) || 0;
+
+          const baseKrw = cost * fx;
+          const customs = (baseKrw + shipIntl) * taxPct;
+          const marketFee = price * feePct;
+          const totalCost = baseKrw + shipIntl + customs + shipDom + marketFee;
+          const profit = price - totalCost;
+          const margin = price > 0 ? (profit / price) * 100 : 0;
+          const roi = (totalCost - marketFee) > 0 ? (profit / (totalCost - marketFee)) * 100 : 0;
+
+          document.getElementById('r_total_cost').textContent = Math.round(totalCost).toLocaleString() + '원';
+          const pEl = document.getElementById('r_profit');
+          pEl.textContent = Math.round(profit).toLocaleString() + '원';
+          pEl.className = 'metric-val ' + (profit >= 0 ? 'positive' : 'negative');
+          document.getElementById('r_margin').textContent = margin.toFixed(1) + '%';
+          document.getElementById('r_roi').textContent = roi.toFixed(1) + '%';
+        }
+        calcMargin();
+        </script>
+        
+</body>
+</html>

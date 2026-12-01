@@ -6,12 +6,14 @@ import re
 from pathlib import Path
 from typing import Any
 
+from src.publishers.tools_guides_builder import ToolsAndGuidesBuilder
 from src.storage import now_kst
 
 TOPIC_LABELS = {
     "gov_support": ("정부지원금 · 입찰", "#0f766e"),
     "finance_realty": ("DART 공시 · 청약", "#1d4ed8"),
     "trend_sourcing": ("해외 히트상품 · 소싱", "#b45309"),
+    "global_sec": ("미국 SEC 공시 (Global)", "#7c3aed"),
 }
 
 
@@ -39,11 +41,19 @@ class WebArchiveBuilder:
         self.gsc_verification = os.getenv(
             "GSC_VERIFICATION_TOKEN", "RVzOJADleIQoAoMsspRgadfYIdIbjWHaXxbgBZZ8djo"
         ).strip()
+        self.naver_verification = os.getenv("NAVER_VERIFICATION_TOKEN", "").strip()
 
     def _gsc_head(self) -> str:
-        if not self.gsc_verification:
-            return ""
-        return f'<meta name="google-site-verification" content="{html.escape(self.gsc_verification)}" />'
+        tags: list[str] = []
+        if self.gsc_verification:
+            tags.append(
+                f'<meta name="google-site-verification" content="{html.escape(self.gsc_verification)}" />'
+            )
+        if self.naver_verification:
+            tags.append(
+                f'<meta name="naver-site-verification" content="{html.escape(self.naver_verification)}" />'
+            )
+        return "\n  ".join(tags)
 
     def _adsense_head(self) -> str:
         if not self.adsense_id:
@@ -89,6 +99,13 @@ class WebArchiveBuilder:
         header h1 a { color: inherit; text-decoration: none; }
         .subtitle { color: var(--muted); font-size: 0.92rem; margin: 4px 0 0; }
         .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .top-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+        .nav-link {
+          text-decoration: none; font-size: 0.88rem; font-weight: 600;
+          padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+          background: var(--card); color: var(--text);
+        }
+        .nav-link.active { background: var(--accent); color: #fff; border-color: var(--accent); }
         .filter-btn {
           border: 1px solid var(--border); background: var(--card); color: var(--text);
           padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: 0.88rem;
@@ -304,11 +321,19 @@ class WebArchiveBuilder:
       <span style="font-size:0.84rem;color:#64748b;">최근 업데이트: {now_kst().strftime('%Y-%m-%d %H:%M KST')}</span>
     </header>
 
+    <nav class="top-nav">
+      <a class="nav-link active" href="index.html">데일리 브리핑</a>
+      <a class="nav-link" href="tools/index.html">무료 실무 계산기 (3종)</a>
+      <a class="nav-link" href="guides/index.html">핵심 비교 가이드</a>
+      <a class="nav-link" href="en/index.html">Global (US SEC)</a>
+    </nav>
+
     <div class="filters">
       <button class="filter-btn active" onclick="filterTopic('all', this)">전체 ({len(records)})</button>
       <button class="filter-btn" onclick="filterTopic('gov_support', this)">정부지원금 · 입찰</button>
       <button class="filter-btn" onclick="filterTopic('finance_realty', this)">DART 공시 · 청약</button>
       <button class="filter-btn" onclick="filterTopic('trend_sourcing', this)">해외 히트상품 · 소싱</button>
+      <button class="filter-btn" onclick="filterTopic('global_sec', this)">미국 SEC 공시</button>
     </div>
 
     {self._adsense_slot()}
@@ -335,6 +360,22 @@ class WebArchiveBuilder:
 """
         (self.docs_dir / "index.html").write_text(index_html, encoding="utf-8")
 
+        # 무료 실무 계산기 3종 + 에버그린 가이드 3종 자동 빌드 및 sitemap 등록
+        tg_builder = ToolsAndGuidesBuilder(
+            docs_dir=self.docs_dir,
+            site_title=self.site_title,
+            base_url=self.base_url,
+            base_css=self._base_css(),
+            head_meta_html=f"{self._gsc_head()}\n  {self._adsense_head()}",
+            adsense_slot_html=self._adsense_slot(),
+        )
+        extra_urls = tg_builder.build_all()
+        sitemap_urls.extend(extra_urls)
+
+        # 글로벌 영문 허브 (/en/index.html) 자동 빌드 (US SEC Form 4 / 8-K + Global Products)
+        en_url = self._build_global_en_hub(records)
+        sitemap_urls.append(en_url)
+
         sitemap_xml = (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -357,4 +398,87 @@ class WebArchiveBuilder:
         return {
             "index_path": str(self.docs_dir / "index.html"),
             "posts_built": len(records),
+            "tools_and_guides_built": len(extra_urls),
+            "global_en_path": str(self.docs_dir / "en" / "index.html"),
         }
+
+    def _build_global_en_hub(self, records: list[dict[str, Any]]) -> str:
+        en_dir = self.docs_dir / "en"
+        en_dir.mkdir(parents=True, exist_ok=True)
+        global_recs = [r for r in records if r["topic"] in ("global_sec", "trend_sourcing")]
+
+        cards: list[str] = []
+        for rec in global_recs[:30]:
+            p = rec["payload"]
+            badge = "US SEC Filing" if rec["topic"] == "global_sec" else "Global Product"
+            color = "#7c3aed" if rec["topic"] == "global_sec" else "#b45309"
+            summary = html.escape((p.get("summary_bullets") or [""])[0][:160])
+            cards.append(
+                f"""
+                <article class="card">
+                  <div class="meta">
+                    <span class="badge" style="background:{color}">{badge}</span>
+                    <span>{html.escape(p['source_name'])}</span> · <span>{html.escape(rec['published_date'])}</span>
+                  </div>
+                  <h2><a href="../posts/{rec['web_slug']}.html">{html.escape(p['headline'])}</a></h2>
+                  <p style="margin:0;color:#475569;font-size:0.93rem;">{summary}</p>
+                </article>
+                """
+            )
+
+        en_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global US SEC Insider Filings &amp; Product Radar | {html.escape(self.site_title)}</title>
+  <meta name="description" content="Daily factual summaries of official U.S. SEC Form 4 insider filings, 8-K corporate reports, and trending global products." />
+  {self._gsc_head()}
+  {self._adsense_head()}
+  <style>{self._base_css()}</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1><a href="index.html">Global US SEC &amp; Product Radar</a></h1>
+        <p class="subtitle">Official U.S. SEC EDGAR Filings (Form 4 / 8-K) &amp; Global Product Trends — Factual White-Hat Briefings</p>
+      </div>
+      <a href="../index.html" style="font-size:0.9rem;color:#2563eb;text-decoration:none;">한국어 메인 &rarr;</a>
+    </header>
+
+    <nav class="top-nav">
+      <a class="nav-link" href="../index.html">한국어 브리핑</a>
+      <a class="nav-link" href="../tools/index.html">Free Calculators</a>
+      <a class="nav-link" href="../guides/index.html">Guides</a>
+      <a class="nav-link active" href="index.html">Global (US SEC)</a>
+    </nav>
+
+    <aside class="offer-box" style="margin-top:0;margin-bottom:20px;">
+      <div class="offer-label">Official Partner Tool</div>
+      <h3>Chart US Stocks &amp; Track SEC Filing Reactions on TradingView</h3>
+      <p>Analyze global equities, financial metrics, and real-time market charts. Partner link includes new-plan discount eligibility.</p>
+      <a class="offer-link" href="https://www.tradingview.com/?aff_id=1176586" target="_blank" rel="noopener noreferrer nofollow">
+        Explore TradingView Official Partner &rarr;
+      </a>
+    </aside>
+
+    {self._adsense_slot()}
+    <main>
+      {''.join(cards) or '<div class="card">No global filings yet. Updated daily automatically.</div>'}
+    </main>
+
+    <div class="disclosure">
+      <p>Disclaimer: Factual summaries of official public filings (U.S. SEC EDGAR) and public product feeds only. Not investment advice. Partner links may earn a commission at no extra cost to you.</p>
+    </div>
+
+    <footer>
+      <span>&copy; {now_kst().year} {html.escape(self.site_title)}</span>
+      <span><a href="../rss.xml">RSS</a> · <a href="../sitemap.xml">Sitemap</a></span>
+    </footer>
+  </div>
+</body>
+</html>
+"""
+        (en_dir / "index.html").write_text(en_html, encoding="utf-8")
+        return f"{self.base_url}/en/index.html"
