@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   send-monthly-email:
@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Send monthly revenue & AI improvement email
+      - name: Run monthly revenue auto-boost & send email report
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
@@ -33,3 +33,11 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DISCORD_ADMIN_WEBHOOK_URL: ${{ secrets.DISCORD_ADMIN_WEBHOOK_URL }}
         run: python src/pipeline.py --monthly-report
+
+      - name: Commit auto-tuned monetization & rebuilt site
+        run: |
+          git config user.name "whitehat-revenue-agent[bot]"
+          git config user.email "bot@users.noreply.github.com"
+          git add config/ data/ docs/
+          git diff --staged --quiet || git commit -m "chore: monthly AI auto-boost revenue tuning & site rebuild"
+          git push

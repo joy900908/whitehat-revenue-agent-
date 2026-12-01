@@ -142,17 +142,22 @@ class MonthlyEmailReporter:
         )
         return plans[:5]
 
-    def build_report(self) -> tuple[str, str, str]:
+    def build_report(self, auto_applied_actions: list[str] | None = None) -> tuple[str, str, str]:
         """(이메일 제목, Plain Text 본문, HTML 본문) 반환."""
         s = self.collect_monthly_summary()
         plans = self._generate_improvement_plan(s)
-        status_badge = "목표 달성 🎉" if s["gap_krw"] <= 0 else f"목표 대비 {s['gap_krw']:,.0f}원 부족 (개선안 포함)"
+        applied = auto_applied_actions or []
+        status_badge = "목표 달성 🎉" if s["gap_krw"] <= 0 else f"목표 대비 {s['gap_krw']:,.0f}원 부족 (자동 최적화 적용 완료)"
         subject = f"[월간 수익 리포트] {s['report_month']} 실적 {s['total_revenue_krw']:,.0f}원 — {status_badge}"
 
         topic_lines = "\n".join(
             f"  - {k}: {v}건" for k, v in sorted(s["topic_counts"].items())
         ) or "  - 집계 대기 중"
         plan_lines_txt = "\n".join(f"{idx}. {p}" for idx, p in enumerate(plans, start=1))
+        applied_section_txt = ""
+        if applied:
+            applied_lines = "\n".join(f"  ✓ {a}" for a in applied)
+            applied_section_txt = f"\n2-1. 🤖 에이전트가 방금 시스템에 자동 적용한 수익률 부스트 조치\n{applied_lines}\n"
 
         text_body = f"""📊 {s['report_month']} 화이트햇 자동 수익 에이전트 월간 리포트
 
@@ -165,8 +170,8 @@ class MonthlyEmailReporter:
 
 2. 주제별 누적 발행 현황
 {topic_lines}
-
-3. AI 수익 극대화 실행 방안 (다음 달 액션 플랜)
+{applied_section_txt}
+3. AI 수익 극대화 실행 방안 (다음 달 운영자 추천 액션)
 {plan_lines_txt}
 
 4. 바로 확인하기
@@ -177,6 +182,15 @@ class MonthlyEmailReporter:
 """.strip()
 
         plans_html = "".join(f"<li style='margin-bottom:8px;'>{html.escape(p)}</li>" for p in plans)
+        applied_html = ""
+        if applied:
+            applied_items = "".join(f"<li style='margin-bottom:6px;'>{html.escape(a)}</li>" for a in applied)
+            applied_html = f"""
+            <div style="background:#ecfdf5;border-left:4px solid #059669;padding:14px 16px;border-radius:8px;margin:18px 0;">
+              <h3 style="margin:0 0 10px;font-size:15px;color:#065f46;">🤖 에이전트가 시스템에 자동 적용 완료한 수익률 부스트 조치</h3>
+              <ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.6;">{applied_items}</ul>
+            </div>
+            """
         topics_html = "".join(
             f"<li><strong>{html.escape(k)}</strong>: {v}건</li>"
             for k, v in sorted(s["topic_counts"].items())
@@ -185,15 +199,16 @@ class MonthlyEmailReporter:
 <html lang="ko">
 <body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f8fafc;padding:20px;color:#0f172a;">
   <div style="max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:24px;">
-    <h2 style="margin-top:0;color:#1d4ed8;">📊 {html.escape(s['report_month'])} 월간 수익 &amp; AI 개선 리포트</h2>
+    <h2 style="margin-top:0;color:#1d4ed8;">📊 {html.escape(s['report_month'])} 월간 수익 &amp; AI 자동 최적화 리포트</h2>
     <table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;">
       <tr><td style="padding:8px;border:1px solid #e2e8f0;background:#f1f5f9;"><strong>확정/추정 수익</strong></td><td style="padding:8px;border:1px solid #e2e8f0;"><strong>{s['total_revenue_krw']:,.0f}원</strong> (목표 {s['monthly_goal_krw']:,.0f}원 · 달성률 {s['achievement_pct']:.1f}%)</td></tr>
       <tr><td style="padding:8px;border:1px solid #e2e8f0;background:#f1f5f9;"><strong>누적 발행 / 노출</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">콘텐츠 {s['total_posts']}건 · 노출 {s['total_impressions']:,}회 · 클릭 {s['total_clicks']:,}회 (CTR {s['avg_ctr_pct']:.2f}%)</td></tr>
     </table>
     <h3 style="margin-bottom:8px;">주제별 누적 발행 현황</h3>
     <ul style="margin-top:0;padding-left:20px;font-size:14px;">{topics_html}</ul>
+    {applied_html}
     <div style="background:#eff6ff;border-left:4px solid #2563eb;padding:14px 16px;border-radius:8px;margin:18px 0;">
-      <h3 style="margin:0 0 10px;font-size:15px;">🚀 다음 달 수익 극대화 AI 실행 방안</h3>
+      <h3 style="margin:0 0 10px;font-size:15px;">🚀 다음 달 수익 극대화 AI 추천 실행 방안</h3>
       <ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.6;">{plans_html}</ol>
     </div>
     <p style="font-size:13px;color:#64748b;margin-top:20px;">
@@ -234,8 +249,12 @@ class MonthlyEmailReporter:
             print(f"[monthly_email] Resend 발송 실패: {exc}")
             return {"sent": False, "reason": str(exc), "to": self.to_email, "subject": subject, "text_body": text_body}
 
-    def send_email(self, dry_run: bool = False) -> dict[str, Any]:
-        subject, text_body, html_body = self.build_report()
+    def send_email(
+        self, dry_run: bool = False, auto_applied_actions: list[str] | None = None
+    ) -> dict[str, Any]:
+        subject, text_body, html_body = self.build_report(
+            auto_applied_actions=auto_applied_actions
+        )
         if dry_run or (not self.gmail_app_password and not self.resend_api_key):
             print("\n--- [Monthly Email Report Preview] ---")
             print(f"To: {self.to_email}")

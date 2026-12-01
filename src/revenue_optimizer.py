@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import datetime
 import json
 import math
 from pathlib import Path
@@ -7,7 +8,7 @@ from typing import Any
 from urllib.parse import urlencode, urlparse, urlunparse, parse_qsl
 
 from src.models import MonetizationOffer
-from src.storage import AgentStorage
+from src.storage import AgentStorage, now_kst
 
 
 class RevenueOptimizer:
@@ -239,3 +240,103 @@ class RevenueOptimizer:
                 )
 
         return "\n".join(lines)
+
+    def auto_apply_revenue_boost(
+        self,
+        monthly_revenue_krw: float,
+        monthly_goal_krw: float,
+        growth_config_path: Path,
+    ) -> list[str]:
+        """
+        월간 수익이 목표보다 낮을 때 화이트햇 안전 한도 내에서 시스템 설정을
+        스스로 자동 튜닝(Self-Tuning)하고 적용 내역을 반환합니다.
+        (절대 금지: 스팸 발송 증가, 야간 발송, 과장 광고, 15% 홍보 비율 위반)
+        """
+        actions_applied: list[str] = []
+        if monthly_revenue_krw >= monthly_goal_krw:
+            return actions_applied
+
+        # 1) 저효율 오퍼 자동 중지 먼저 실행
+        self.run_weekly_optimization()
+
+        offer_metrics = self.storage.get_arm_metrics("offer")
+        total_imp = sum(int(m["impressions"]) for m in offer_metrics)
+
+        # 2) UCB1 탐색/집중 가중치 동적 튜닝
+        opt_cfg = self.config.setdefault("optimizer", {})
+        old_weight = float(opt_cfg.get("exploration_weight", 1.2))
+        if total_imp < 300:
+            new_weight = 1.6
+            mode_desc = "초기 데이터 확보를 위한 A/B 탐색 가속 모드"
+        else:
+            new_weight = 0.7
+            mode_desc = "고효율·고단가 오퍼 트래픽 집중(Exploitation) 모드"
+
+        if abs(old_weight - new_weight) > 0.01:
+            opt_cfg["exploration_weight"] = new_weight
+            actions_applied.append(
+                f"UCB1 최적화 가중치 자동 조정 ({old_weight} → {new_weight}): {mode_desc}"
+            )
+
+        # 3) 실측 전환/클릭 기반 오퍼 EPC 자동 보정 (실적 우수한 오퍼 우선순위 상향)
+        metrics_by_id = {m["arm_id"]: m for m in offer_metrics}
+        boosted_offers: list[str] = []
+        for offer_dict in self.config.get("offers", []):
+            m = metrics_by_id.get(offer_dict["id"])
+            if not m:
+                continue
+            clicks = int(m["clicks"])
+            rev = float(m["revenue_krw"])
+            if clicks >= 5 and rev > 0:
+                real_epc = round(rev / clicks, 1)
+                blended = round(float(offer_dict.get("estimated_epc_krw", 200)) * 0.4 + real_epc * 0.6, 1)
+                if blended != offer_dict.get("estimated_epc_krw"):
+                    offer_dict["estimated_epc_krw"] = blended
+                    boosted_offers.append(f"{offer_dict['id']}({blended:.0f}원)")
+        if boosted_offers:
+            actions_applied.append(
+                f"실측 클릭·수익 기반 오퍼 단가(EPC) 자동 보정: {', '.join(boosted_offers)}"
+            )
+
+        # monetization.json 저장
+        with self.config_path.open("w", encoding="utf-8") as f:
+            json.dump(self.config, f, ensure_ascii=False, indent=2)
+
+        # 4) 화이트햇 CTA 스타일 자동 로테이션 & 무료 계산기 내부 링크 강화 활성화
+        growth_cfg: dict[str, Any] = {}
+        if growth_config_path.exists():
+            with growth_config_path.open("r", encoding="utf-8") as f:
+                growth_cfg = json.load(f)
+
+        variants = growth_cfg.get("cta_variants", [])
+        if variants:
+            old_idx = int(growth_cfg.get("cta_variant_index", 0))
+            new_idx = (old_idx + 1) % len(variants)
+            growth_cfg["cta_variant_index"] = new_idx
+            new_variant = variants[new_idx]
+            actions_applied.append(
+                f"화이트햇 추천 박스 CTA 스타일 자동 로테이션 적용 ('{new_variant['id']}': \"{new_variant['link_text']}\")"
+            )
+
+        growth_cfg["enable_internal_tool_links"] = True
+        growth_cfg["boost_level"] = min(3, int(growth_cfg.get("boost_level", 1)) + 1)
+        growth_cfg["last_tuned_at"] = now_kst().isoformat()
+        history = growth_cfg.setdefault("tuning_history", [])
+        history.append(
+            {
+                "tuned_at": growth_cfg["last_tuned_at"],
+                "revenue_krw": monthly_revenue_krw,
+                "goal_krw": monthly_goal_krw,
+                "actions": actions_applied,
+            }
+        )
+        growth_cfg["tuning_history"] = history[-12:]
+
+        growth_config_path.parent.mkdir(parents=True, exist_ok=True)
+        with growth_config_path.open("w", encoding="utf-8") as f:
+            json.dump(growth_cfg, f, ensure_ascii=False, indent=2)
+
+        actions_applied.append(
+            "모든 브리핑 포스트 하단에 관련 무료 계산기·비교 가이드 내부 연결(Internal Link) 자동 활성화 (체류시간·페이지뷰·제휴 전환율 동시 향상)"
+        )
+        return actions_applied

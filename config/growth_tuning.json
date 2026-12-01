@@ -1,0 +1,24 @@
+{
+  "boost_level": 1,
+  "enable_internal_tool_links": true,
+  "cta_variant_index": 0,
+  "cta_variants": [
+    {
+      "id": "soft_guide",
+      "label_affiliate": "제휴 참고 도구 (본문 관련 1건 엄선)",
+      "link_text": "공식 페이지에서 자세히 확인하기"
+    },
+    {
+      "id": "benefit_highlight",
+      "label_affiliate": "실무 활용 추천 (무료 확인 가능)",
+      "link_text": "혜택 및 상세 조건 바로 보기"
+    },
+    {
+      "id": "comparison_action",
+      "label_affiliate": "독자 실무 연계 도구 (1건 선별)",
+      "link_text": "시세·조건 직접 비교해 보기"
+    }
+  ],
+  "last_tuned_at": null,
+  "tuning_history": []
+}

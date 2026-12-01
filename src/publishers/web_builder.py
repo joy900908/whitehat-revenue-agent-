@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import html
+import json
 import os
 import re
 from pathlib import Path
@@ -8,6 +9,33 @@ from typing import Any
 
 from src.publishers.tools_guides_builder import ToolsAndGuidesBuilder
 from src.storage import now_kst
+
+TOPIC_INTERNAL_LINKS = {
+    "gov_support": (
+        "../tools/gov-grant-calculator.html",
+        "정부지원금 자부담·사업비 배분 무료 계산기",
+        "../guides/gov-support-checklist.html",
+        "정부지원사업 신청 전 필수 체크리스트",
+    ),
+    "finance_realty": (
+        "../tools/dividend-ipo-calculator.html",
+        "배당금·공모주 세후 실수령액 무료 계산기",
+        "../guides/dart-disclosure-guide.html",
+        "DART·미국 SEC 공시 핵심 확인 지표 가이드",
+    ),
+    "trend_sourcing": (
+        "../tools/margin-calculator.html",
+        "해외소싱·스마트스토어 순이익 마진 계산기",
+        "../guides/sourcing-comparison-guide.html",
+        "알리익스프레스 vs 알리바바닷컴 비교 가이드",
+    ),
+    "global_sec": (
+        "../tools/dividend-ipo-calculator.html",
+        "배당금·공모주 세후 실수령액 무료 계산기",
+        "../guides/dart-disclosure-guide.html",
+        "DART·미국 SEC Form 4 핵심 확인 지표 가이드",
+    ),
+}
 
 TOPIC_LABELS = {
     "gov_support": ("정부지원금 · 입찰", "#0f766e"),
@@ -44,6 +72,17 @@ class WebArchiveBuilder:
         self.naver_verification = os.getenv(
             "NAVER_VERIFICATION_TOKEN", "fc78ed4bfe776e6cde2ca5a95e7c22214b5ee999"
         ).strip()
+        self.growth_cfg = self._load_growth_config()
+
+    def _load_growth_config(self) -> dict[str, Any]:
+        cfg_path = self.docs_dir.parent / "config" / "growth_tuning.json"
+        if not cfg_path.exists():
+            return {"enable_internal_tool_links": True, "cta_variant_index": 0, "cta_variants": []}
+        try:
+            with cfg_path.open("r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            return {"enable_internal_tool_links": True, "cta_variant_index": 0, "cta_variants": []}
 
     def _gsc_head(self) -> str:
         tags: list[str] = []
@@ -183,16 +222,35 @@ class WebArchiveBuilder:
         offer_html = ""
         offer = p.get("offer")
         if offer:
-            offer_badge = "제휴 추천 도구" if offer.get("is_affiliate") else "실무 참고 자료"
+            variants = self.growth_cfg.get("cta_variants", [])
+            v_idx = int(self.growth_cfg.get("cta_variant_index", 0))
+            active_v = variants[v_idx % len(variants)] if variants else {}
+            offer_badge = (
+                active_v.get("label_affiliate", "제휴 추천 도구 (본문 관련 1건 엄선)")
+                if offer.get("is_affiliate")
+                else "실무 참고 자료"
+            )
+            link_cta = active_v.get("link_text", "자세히 살펴보기")
             offer_html = f"""
             <aside class="offer-box">
-              <div class="offer-label">{offer_badge} (본문 관련 1건 엄선)</div>
+              <div class="offer-label">{html.escape(offer_badge)}</div>
               <h3>{html.escape(offer['title'])}</h3>
               <p>{html.escape(offer['description'])}</p>
               <a class="offer-link" href="{html.escape(offer['tracked_url'])}" target="_blank" rel="noopener noreferrer nofollow">
-                자세히 살펴보기 &rarr;
+                {html.escape(link_cta)} &rarr;
               </a>
             </aside>
+            """
+
+        internal_links_html = ""
+        if self.growth_cfg.get("enable_internal_tool_links", True) and topic in TOPIC_INTERNAL_LINKS:
+            t_href, t_label, g_href, g_label = TOPIC_INTERNAL_LINKS[topic]
+            internal_links_html = f"""
+            <div class="tip-box" style="background:#f8fafc;border-left-color:#0f766e;">
+              <strong>함께 쓰면 좋은 무료 도구 · 가이드:</strong><br/>
+              · <a href="{t_href}" style="color:#0f766e;font-weight:600;text-decoration:none;">{html.escape(t_label)} &rarr;</a><br/>
+              · <a href="{g_href}" style="color:#1d4ed8;font-weight:600;text-decoration:none;">{html.escape(g_label)} &rarr;</a>
+            </div>
             """
 
         disclosures_html = "".join(
@@ -241,6 +299,7 @@ class WebArchiveBuilder:
         공식 원문 바로 확인하기 &rarr;
       </a>
 
+      {internal_links_html}
       {self._adsense_slot()}
       {offer_html}
 

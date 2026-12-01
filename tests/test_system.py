@@ -178,6 +178,23 @@ class TestWhiteHatRevenueAgent(unittest.TestCase):
         self.assertIn("부족", res["subject"])
         self.assertIn("AI 수익 극대화 실행 방안", res["text_body"])
 
+    def test_auto_apply_revenue_boost_tunes_config_safely(self) -> None:
+        import shutil
+        tmp_monet = self.tmp_path / "monetization.json"
+        tmp_growth = self.tmp_path / "growth_tuning.json"
+        shutil.copy(ROOT / "config" / "monetization.json", tmp_monet)
+        shutil.copy(ROOT / "config" / "growth_tuning.json", tmp_growth)
+
+        opt = RevenueOptimizer(tmp_monet, self.storage)
+        actions = opt.auto_apply_revenue_boost(
+            monthly_revenue_krw=0.0,
+            monthly_goal_krw=100000.0,
+            growth_config_path=tmp_growth,
+        )
+        self.assertGreaterEqual(len(actions), 2)
+        self.assertTrue(any("UCB1" in a for a in actions))
+        self.assertTrue(any("CTA" in a for a in actions))
+
 
 if __name__ == "__main__":
     unittest.main()

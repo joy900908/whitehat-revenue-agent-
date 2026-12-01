@@ -251,12 +251,32 @@ def run_weekly_optimizer(dry_run: bool = False, db_path: Path | None = None) -> 
     return report
 
 
-def run_monthly_email_report(dry_run: bool = False, db_path: Path | None = None) -> dict[str, Any]:
+def run_monthly_email_report(
+    dry_run: bool = False,
+    db_path: Path | None = None,
+    docs_dir: Path | None = None,
+    apply_auto_boost: bool = True,
+) -> dict[str, Any]:
     storage = AgentStorage(db_path or (ROOT_DIR / "data" / "agent.db"))
     optimizer = RevenueOptimizer(ROOT_DIR / "config" / "monetization.json", storage)
     optimizer.import_external_metrics(ROOT_DIR / "data" / "metrics_import.json")
     reporter = MonthlyEmailReporter(storage)
-    result = reporter.send_email(dry_run=dry_run)
+    summary = reporter.collect_monthly_summary()
+
+    auto_actions: list[str] = []
+    if apply_auto_boost and not dry_run and summary["total_revenue_krw"] < summary["monthly_goal_krw"]:
+        auto_actions = optimizer.auto_apply_revenue_boost(
+            monthly_revenue_krw=summary["total_revenue_krw"],
+            monthly_goal_krw=summary["monthly_goal_krw"],
+            growth_config_path=ROOT_DIR / "config" / "growth_tuning.json",
+        )
+        # 변경된 CTA·내부 링크 전략을 즉시 웹사이트에 재빌드 반영
+        WebArchiveBuilder(docs_dir or (ROOT_DIR / "docs")).build_site(
+            storage.get_all_published_items(limit=120)
+        )
+
+    result = reporter.send_email(dry_run=dry_run, auto_applied_actions=auto_actions)
+    result["auto_applied_actions"] = auto_actions
     # 디스코드에도 월간 리포트 요약 백업 알림 발송
     DiscordPublisher().send_admin_report(result["text_body"], dry_run=dry_run)
     return result
