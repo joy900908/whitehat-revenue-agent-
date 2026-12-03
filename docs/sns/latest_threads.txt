@@ -1,11 +1,11 @@
-[2026-12-03 오늘의 실용 브리핑]
+[2026-12-04 오늘의 실용 브리핑]
 
-[미국 SEC] 린턴 폴 올더맨 Form 4 공식 공시
+미국 SEC EDGAR: Paul Bigbee 관련 Form 4 공시 접수
 
-· 접수 문서: 미국 증권거래위원회(SEC) 공식 전자공시 Form 4
-· 보고자: Linton Paul Alderman (고유번호 0001617579)
+· 접수 문서: 미국 증권거래위원회(SEC) 공식 Form 4
+· 보고자: BIGBEE PAUL (고유번호: 0001816200)
 
 공식 원문과 상세 조건 정리:
-/posts/sec-form4-7e4d5876ec83.html
+/posts/sec-form4-951e7286581a.html
 
 #데일리브리핑 #실용정보 #공식출처요약

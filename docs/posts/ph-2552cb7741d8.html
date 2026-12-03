@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Hunt 신규 주목 프로젝트: Capstacker | </title>
+  <meta name="description" content="출처: Product Hunt 공식 Atom 피드 국내검색동향: 네이버 API 미설정 (해외 공식 피드 단독 분석) 수집일자: 2026-12-04" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+        :root {
+          --bg: #f8fafc;
+          --surface: #ffffff;
+          --surface-2: #f1f5f9;
+          --text: #0f172a;
+          --muted: #475569;
+          --border: #e2e8f0;
+          --accent: #2563eb;
+          --accent-dark: #1d4ed8;
+          --soft: #eff6ff;
+          --hero-bg: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+          --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+          --shadow-hover: 0 14px 32px rgba(15, 23, 42, 0.10);
+          --nav-bg: rgba(255, 255, 255, 0.82);
+        }
+        [data-mode="dark"] {
+          --bg: #0b1120;
+          --surface: #111827;
+          --surface-2: #1e293b;
+          --text: #f1f5f9;
+          --muted: #94a3b8;
+          --border: #1f2937;
+          --soft: rgba(37, 99, 235, 0.14);
+          --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+          --shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.5);
+          --nav-bg: rgba(11, 17, 32, 0.82);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+          margin: 0;
+          font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+          background: var(--bg);
+          color: var(--text);
+          line-height: 1.68;
+          -webkit-font-smoothing: antialiased;
+        }
+        #read-progress {
+          position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+          background: linear-gradient(90deg, var(--accent), #10b981);
+          z-index: 999; transition: width 0.08s linear;
+        }
+        .sticky-header {
+          position: sticky; top: 0; z-index: 100;
+          background: var(--nav-bg);
+          backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+          border-bottom: 1px solid var(--border);
+        }
+        .header-inner {
+          max-width: 1060px; margin: 0 auto; padding: 12px 20px;
+          display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+        }
+        .brand {
+          display: flex; align-items: center; gap: 10px;
+          font-weight: 800; font-size: 1.08rem; color: var(--text); text-decoration: none;
+          letter-spacing: -0.02em;
+        }
+        .brand-icon {
+          width: 32px; height: 32px; border-radius: 9px;
+          background: var(--hero-bg); color: #fff;
+          display: inline-flex; align-items: center; justify-content: center;
+          font-size: 0.95rem; font-weight: 900; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+        .top-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .nav-link {
+          text-decoration: none; font-size: 0.87rem; font-weight: 600;
+          padding: 7px 13px; border-radius: 999px; color: var(--muted);
+          transition: all 0.15s ease;
+        }
+        .nav-link:hover { color: var(--text); background: var(--surface-2); }
+        .nav-link.active { color: #fff; background: var(--accent); }
+        .theme-btn {
+          border: 1px solid var(--border); background: var(--surface); color: var(--text);
+          padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.82rem; font-weight: 600;
+        }
+        .container { max-width: 1060px; margin: 0 auto; padding: 28px 20px 72px; }
+        .container.narrow { max-width: 820px; }
+        .hero {
+          background: var(--hero-bg); color: #fff; border-radius: 22px;
+          padding: 36px 32px; margin-bottom: 26px; position: relative; overflow: hidden;
+          box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+        }
+        .hero::after {
+          content: ""; position: absolute; right: -60px; top: -60px;
+          width: 260px; height: 260px; border-radius: 50%;
+          background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, transparent 70%);
+          pointer-events: none;
+        }
+        .hero-pill {
+          display: inline-flex; align-items: center; gap: 6px;
+          background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24);
+          padding: 5px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+          margin-bottom: 14px;
+        }
+        .hero h1 { margin: 0 0 10px; font-size: clamp(1.55rem, 3vw, 2.15rem); line-height: 1.25; letter-spacing: -0.025em; }
+        .hero p { margin: 0 0 22px; color: rgba(255,255,255,0.86); max-width: 680px; font-size: 0.98rem; }
+        .hero-search-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .search-input {
+          flex: 1; min-width: 240px; padding: 12px 16px; border-radius: 12px;
+          border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.95);
+          color: #0f172a; font-size: 0.95rem; outline: none;
+        }
+        .hero-stats {
+          display: flex; flex-wrap: wrap; gap: 18px; margin-top: 20px; padding-top: 16px;
+          border-top: 1px solid rgba(255,255,255,0.16); font-size: 0.84rem; color: rgba(255,255,255,0.85);
+        }
+        .hero-stats strong { color: #fff; font-size: 0.95rem; }
+        .quick-tools {
+          display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+          gap: 14px; margin-bottom: 26px;
+        }
+        .quick-card {
+          background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+          padding: 16px 18px; text-decoration: none; color: inherit;
+          display: flex; align-items: flex-start; gap: 12px;
+          box-shadow: var(--shadow); transition: transform 0.16s ease, border-color 0.16s ease;
+        }
+        .quick-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+        .quick-icon {
+          width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0;
+          display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
+          background: var(--soft); color: var(--accent);
+        }
+        .quick-card h3 { margin: 0 0 3px; font-size: 0.96rem; color: var(--text); }
+        .quick-card p { margin: 0; font-size: 0.82rem; color: var(--muted); }
+        .section-bar {
+          display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+          gap: 12px; margin-bottom: 16px;
+        }
+        .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+        .filter-btn {
+          border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+          padding: 7px 15px; border-radius: 999px; cursor: pointer; font-size: 0.86rem; font-weight: 600;
+          transition: all 0.15s ease;
+        }
+        .filter-btn:hover { color: var(--text); border-color: var(--accent); }
+        .filter-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+        .post-grid {
+          display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px;
+        }
+        .card {
+          background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+          padding: 22px 24px; box-shadow: var(--shadow);
+          transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+        .post-card { display: flex; flex-direction: column; justify-content: space-between; }
+        .post-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--accent); }
+        .badge {
+          display: inline-block; font-size: 0.75rem; font-weight: 700; color: #fff;
+          padding: 4px 10px; border-radius: 999px; letter-spacing: -0.01em;
+        }
+        .meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 0.81rem; margin-bottom: 10px; }
+        .card h2 { margin: 4px 0 10px; font-size: 1.1rem; line-height: 1.4; letter-spacing: -0.015em; }
+        .card h2 a { color: var(--text); text-decoration: none; }
+        .card h2 a:hover { color: var(--accent); }
+        .card-excerpt { margin: 0 0 14px; color: var(--muted); font-size: 0.9rem; }
+        .card-footer {
+          display: flex; align-items: center; justify-content: space-between;
+          padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--muted);
+        }
+        .read-more { color: var(--accent); font-weight: 700; text-decoration: none; }
+        .facts-grid {
+          display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+          gap: 10px; margin: 18px 0;
+        }
+        .fact-item {
+          background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px;
+        }
+        .fact-k { font-size: 0.76rem; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+        .fact-v { font-size: 0.93rem; font-weight: 600; color: var(--text); }
+        .bullets { padding-left: 20px; margin: 14px 0; }
+        .bullets li { margin-bottom: 8px; font-size: 0.97rem; }
+        .tip-box {
+          background: var(--soft); border-left: 4px solid var(--accent);
+          padding: 14px 16px; border-radius: 10px; margin: 18px 0; font-size: 0.93rem;
+        }
+        .action-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+        .source-btn {
+          display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; border-radius: 10px;
+          background: var(--accent); color: #fff; text-decoration: none; font-size: 0.92rem; font-weight: 700;
+          transition: background 0.15s ease;
+        }
+        .source-btn:hover { background: var(--accent-dark); }
+        .ghost-btn {
+          border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+          padding: 10px 15px; border-radius: 10px; cursor: pointer; font-size: 0.86rem; font-weight: 600;
+        }
+        .offer-box {
+          margin-top: 24px; padding: 20px 22px; border-radius: 16px;
+          border: 1px solid var(--accent); background: linear-gradient(180deg, var(--soft) 0%, var(--surface) 100%);
+        }
+        .offer-label {
+          display: inline-block; font-size: 0.72rem; font-weight: 800; color: var(--accent);
+          letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px;
+        }
+        .offer-box h3 { margin: 0 0 6px; font-size: 1.06rem; color: var(--text); }
+        .offer-box p { margin: 0 0 12px; font-size: 0.9rem; color: var(--muted); }
+        .offer-link {
+          display: inline-flex; align-items: center; gap: 6px;
+          background: var(--text); color: var(--bg); padding: 9px 16px; border-radius: 9px;
+          font-weight: 700; text-decoration: none; font-size: 0.88rem;
+        }
+        .vote-box {
+          margin-top: 22px; padding: 16px 18px; border-radius: 12px;
+          background: var(--surface-2); border: 1px solid var(--border);
+          display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+        }
+        .vote-btns { display: flex; gap: 8px; }
+        .vote-btn {
+          border: 1px solid var(--border); background: var(--surface); color: var(--text);
+          padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: 0.84rem; font-weight: 600;
+        }
+        .vote-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .disclosure {
+          margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border);
+          font-size: 0.79rem; color: var(--muted);
+        }
+        .ad-slot { margin: 22px 0; min-height: 24px; }
+        footer {
+          margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+          color: var(--muted); font-size: 0.83rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+        }
+        footer a { color: var(--muted); text-decoration: none; }
+        footer a:hover { color: var(--accent); }
+        @media (max-width: 640px) {
+          .hero { padding: 26px 20px; }
+          .post-grid { grid-template-columns: 1fr; }
+        }
+        </style>
+  
+</head>
+<body>
+  <div id="read-progress"></div>
+  
+        <header class="sticky-header">
+          <div class="header-inner">
+            <a class="brand" href="../index.html">
+              <span class="brand-icon">DI</span>
+              <span></span>
+            </a>
+            <nav class="top-nav">
+              <a class="nav-link active" href="../index.html">데일리 브리핑</a><a class="nav-link " href="../tools/index.html">무료 계산기</a><a class="nav-link " href="../guides/index.html">비교 가이드</a><a class="nav-link " href="../en/index.html">Global SEC</a>
+              <button id="theme-toggle-btn" class="theme-btn" type="button" onclick="toggleThemeMode()">🌙 다크</button>
+            </nav>
+          </div>
+        </header>
+        
+  <div class="container narrow">
+    <div style="margin-bottom:14px;">
+      <a href="../index.html" style="font-size:0.88rem;color:var(--muted);text-decoration:none;font-weight:600;">&larr; 전체 브리핑 목록으로</a>
+    </div>
+
+    <article class="card">
+      <div class="meta">
+        <span class="badge" style="background:#b45309">해외 히트상품 · 소싱</span>
+        <span>출처: Product Hunt 공식 피드</span> · <span>2026-12-04</span> · <span>약 1분 요약</span>
+      </div>
+      <h1 style="font-size:clamp(1.3rem,2.6vw,1.65rem);margin:6px 0 16px;line-height:1.35;letter-spacing:-0.02em;">Product Hunt 신규 주목 프로젝트: Capstacker</h1>
+
+      <ul class="bullets"><li>출처: Product Hunt 공식 Atom 피드</li><li>국내검색동향: 네이버 API 미설정 (해외 공식 피드 단독 분석)</li><li>수집일자: 2026-12-04</li></ul>
+
+      <div class="facts-grid"><div class="fact-item"><div class="fact-k">출처피드</div><div class="fact-v">Product Hunt 공식 Atom 피드</div></div><div class="fact-item"><div class="fact-k">국내검색동향</div><div class="fact-v">네이버 API 미설정 (해외 공식 피드 단독 분석)</div></div><div class="fact-item"><div class="fact-k">수집일자</div><div class="fact-v">2026-12-04</div></div></div>
+
+      <div class="tip-box">
+        <strong>실무 체크포인트:</strong> Product Hunt 공식 피드를 통해 Capstacker 프로젝트의 상세 기능을 직접 확인하시기 바랍니다.
+      </div>
+
+      <div class="action-row">
+        <a class="source-btn" href="https://www.producthunt.com/products/capstacker" target="_blank" rel="noopener noreferrer" onclick="trackEvent('source_click', {topic:'trend_sourcing'})">
+          공식 원문 바로 확인하기 &rarr;
+        </a>
+        <button type="button" class="ghost-btn" onclick="copyCurrentLink(this)">🔗 링크 복사</button>
+      </div>
+
+      
+            <div class="tip-box" style="border-left-color:#059669;">
+              <strong>함께 쓰면 좋은 무료 실무 도구 · 가이드</strong><br/>
+              <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:14px;">
+                <a href="../tools/margin-calculator.html" onclick="trackEvent('tool_open', {from:'post', tool:'../tools/margin-calculator.html'})" style="color:var(--accent);font-weight:700;text-decoration:none;">🧮 해외소싱 · 스마트스토어 순이익 마진 계산기 &rarr;</a>
+                <a href="../guides/sourcing-comparison-guide.html" style="color:#059669;font-weight:700;text-decoration:none;">📘 알리익스프레스 vs 알리바바닷컴 비교 가이드 &rarr;</a>
+              </div>
+            </div>
+            
+      
+      
+            <aside class="offer-box">
+              <div class="offer-label">EDITOR&#x27;S PICK · 본문 연계 공식 파트너</div>
+              <h3>오늘의 해외 히트상품·직구 실판매가 바로 확인 (알리익스프레스 공식 제휴)</h3>
+              <p>글로벌 최신 트렌드 아이템의 현지 판매 가격과 실구매자 리뷰 동향을 바로 확인할 수 있습니다.</p>
+              <a class="offer-link" href="https://bitl.bz/SyA88z" target="_blank" rel="noopener noreferrer nofollow"
+                 onclick="trackEvent('affiliate_click', {offer_id:'trend_aliexpress_mall', topic:'trend_sourcing'})">
+                공식 페이지에서 자세히 확인하기 &rarr;
+              </a>
+            </aside>
+            
+
+      <div class="vote-box" id="vote-feedback">
+        <span style="font-size:0.88rem;font-weight:600;">이 브리핑이 실무에 도움이 되셨나요?</span>
+        <div class="vote-btns">
+          <button type="button" class="vote-btn" onclick="voteHelpful('ph-2552cb7741d8', 'up', this)">👍 유익해요</button>
+          <button type="button" class="vote-btn" onclick="voteHelpful('ph-2552cb7741d8', 'more', this)">💡 더 깊은 분석 원해요</button>
+        </div>
+      </div>
+
+      <div class="disclosure">
+        <p>※ 안내: 해외 트렌드 및 검색 추이 요약 정보이며, 실제 수입·판매 시 지식재산권·KC인증·수입 요건 등을 반드시 별도 확인하시기 바랍니다.</p><p>※ 안내: 본 추천 링크는 제휴 마케팅 활동의 일환으로, 이용 시 운영자에게 소정의 수수료가 제공될 수 있으며 이용자에게 추가 비용은 발생하지 않습니다.</p>
+      </div>
+    </article>
+
+    <footer>
+      <span>&copy; 2026  · White-Hat Verified</span>
+      <span><a href="../rss.xml">RSS</a> · <a href="../sitemap.xml">Sitemap</a></span>
+    </footer>
+  </div>
+  
+        <script>
+        (function() {
+          const saved = localStorage.getItem('wh_theme_mode');
+          if (saved === 'dark') document.documentElement.setAttribute('data-mode', 'dark');
+        })();
+        function toggleThemeMode() {
+          const isDark = document.documentElement.getAttribute('data-mode') === 'dark';
+          document.documentElement.setAttribute('data-mode', isDark ? 'light' : 'dark');
+          localStorage.setItem('wh_theme_mode', isDark ? 'light' : 'dark');
+          const btn = document.getElementById('theme-toggle-btn');
+          if (btn) btn.textContent = isDark ? '🌙 다크' : '☀️ 라이트';
+        }
+        function trackEvent(eventName, params) {
+          try {
+            if (typeof gtag === 'function') gtag('event', eventName, params || {});
+            const key = 'wh_ux_events';
+            const logs = JSON.parse(localStorage.getItem(key) || '[]');
+            logs.push({ event: eventName, params: params || {}, ts: Date.now() });
+            localStorage.setItem(key, JSON.stringify(logs.slice(-50)));
+          } catch (e) {}
+        }
+        function voteHelpful(slug, voteType, btn) {
+          trackEvent('helpful_vote', { slug: slug, vote: voteType });
+          const box = document.getElementById('vote-feedback');
+          if (box) {
+            box.innerHTML = voteType === 'up'
+              ? '<span style="color:var(--accent);font-weight:700;">감사합니다! 👍 유익한 주제는 AI가 다음 브리핑에 더 자주 반영합니다.</span>'
+              : '<span style="color:var(--accent);font-weight:700;">소중한 의견 감사합니다! 💡 다음 업데이트 시 더 심층적인 분석으로 개선하겠습니다.</span>';
+          }
+        }
+        function copyCurrentLink(btn) {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+              const orig = btn.textContent;
+              btn.textContent = '✓ 링크 복사됨';
+              setTimeout(() => { btn.textContent = orig; }, 1800);
+            });
+          }
+          trackEvent('share_copy', { path: window.location.pathname });
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+          const btn = document.getElementById('theme-toggle-btn');
+          if (btn && document.documentElement.getAttribute('data-mode') === 'dark') {
+            btn.textContent = '☀️ 라이트';
+          }
+          const bar = document.getElementById('read-progress');
+          if (bar) {
+            window.addEventListener('scroll', () => {
+              const h = document.documentElement.scrollHeight - window.innerHeight;
+              const pct = h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0;
+              bar.style.width = pct + '%';
+            });
+          }
+        });
+        </script>
+        
+</body>
+</html>
