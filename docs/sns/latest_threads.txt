@@ -1,11 +1,11 @@
 [2026-12-04 오늘의 실용 브리핑]
 
-미국 SEC EDGAR: Paul Bigbee 관련 Form 4 공시 접수
+[미국 SEC] 모니 알레인(Monie Alain) Form 4 공시 접수
 
-· 접수 문서: 미국 증권거래위원회(SEC) 공식 Form 4
-· 보고자: BIGBEE PAUL (고유번호: 0001816200)
+· 접수 문서: 미국 증권거래위원회(SEC) 공식 전자공시 Form 4
+· 보고자: 모니 알레인 (Monie Alain, 고유번호 0001230564)
 
 공식 원문과 상세 조건 정리:
-/posts/sec-form4-951e7286581a.html
+/posts/sec-form4-340d06ae2cb9.html
 
 #데일리브리핑 #실용정보 #공식출처요약
