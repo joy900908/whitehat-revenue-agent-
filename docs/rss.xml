@@ -5,6 +5,62 @@
 <description>공식 출처 기반 화이트햇 데일리 큐레이션</description>
 
                 <item>
+                  <title>[미국 SEC 공시] Ainscow Donald George Form 4 접수 안내</title>
+                  <link>/posts/sec-form4-52a906d8630a.html</link>
+                  <description>접수 문서: 미국 증권거래위원회(SEC) 공식 전자공시 Form 4</description>
+                  <guid>/posts/sec-form4-52a906d8630a.html</guid>
+                </item>
+                
+                <item>
+                  <title>[공시] 미국 SEC Form 4: IonQ, Inc. 공식 접수 (2026-12-04)</title>
+                  <link>/posts/sec-form4-7509e64785a5.html</link>
+                  <description>출처: 미국 증권거래위원회(SEC) 공식 전자공시(EDGAR)</description>
+                  <guid>/posts/sec-form4-7509e64785a5.html</guid>
+                </item>
+                
+                <item>
+                  <title>[미국 SEC 공시] KAO MIN H 관련 Form 4 접수 안내</title>
+                  <link>/posts/sec-form4-7f8a5abb14f9.html</link>
+                  <description>접수 문서 종류: 미국 증권거래위원회(SEC) 공식 전자공시 Form 4</description>
+                  <guid>/posts/sec-form4-7f8a5abb14f9.html</guid>
+                </item>
+                
+                <item>
+                  <title>글로벌 Product Hunt 주목 신제품 Daymoon 소개</title>
+                  <link>/posts/ph-7b003f4a411b.html</link>
+                  <description>출처: Product Hunt 공식 Atom 피드</description>
+                  <guid>/posts/ph-7b003f4a411b.html</guid>
+                </item>
+                
+                <item>
+                  <title>2026년 12월 5일 Product Hunt 주목 신제품 Chrupio 소개</title>
+                  <link>/posts/ph-0efb1558b4bf.html</link>
+                  <description>Product Hunt 공식 Atom 피드에 신규 주목 프로젝트로 Chrupio가 등재되었습니다.</description>
+                  <guid>/posts/ph-0efb1558b4bf.html</guid>
+                </item>
+                
+                <item>
+                  <title>Product Hunt 신규 주목 프로젝트: Capies 소개</title>
+                  <link>/posts/ph-8c569985fc1f.html</link>
+                  <description>출처: Product Hunt 공식 Atom 피드</description>
+                  <guid>/posts/ph-8c569985fc1f.html</guid>
+                </item>
+                
+                <item>
+                  <title>Product Hunt 신규 주목 프로젝트: Netclicker 소개</title>
+                  <link>/posts/ph-1e3e1697ee16.html</link>
+                  <description>출처: Product Hunt 공식 Atom 피드</description>
+                  <guid>/posts/ph-1e3e1697ee16.html</guid>
+                </item>
+                
+                <item>
+                  <title>글로벌 Product Hunt 주목 신제품: Notchy 프로젝트 공개</title>
+                  <link>/posts/ph-41395037226d.html</link>
+                  <description>출처: Product Hunt 공식 Atom 피드 단독 분석</description>
+                  <guid>/posts/ph-41395037226d.html</guid>
+                </item>
+                
+                <item>
                   <title>[미국 SEC] 모니 알레인(Monie Alain) Form 4 공시 접수</title>
                   <link>/posts/sec-form4-340d06ae2cb9.html</link>
                   <description>접수 문서: 미국 증권거래위원회(SEC) 공식 전자공시 Form 4</description>
@@ -156,62 +212,6 @@
                   <link>/posts/ph-d13c7b1235fd.html</link>
                   <description>출처: Product Hunt 공식 Atom 피드</description>
                   <guid>/posts/ph-d13c7b1235fd.html</guid>
-                </item>
-                
-                <item>
-                  <title>[공시 체크] 중앙첨단소재(051980) 최대주주변경 안내</title>
-                  <link>/posts/dart-20261203900799.html</link>
-                  <description>대상 기업: 중앙첨단소재 (종목코드: 051980)</description>
-                  <guid>/posts/dart-20261203900799.html</guid>
-                </item>
-                
-                <item>
-                  <title>[지분·자본변동 · 중앙첨단소재] 최대주주변경을수반하는주식담보제공계약해제ㆍ취소등</title>
-                  <link>/posts/dart-20261203900802.html</link>
-                  <description>중앙첨단소재(051980)의 [지분·자본변동] 공식 공시(&#x27;최대주주변경을수반하는주식담보제공계약해제ㆍ취소등&#x27;)가 금융감독원 DART에 접수되었습니다.</description>
-                  <guid>/posts/dart-20261203900802.html</guid>
-                </item>
-                
-                <item>
-                  <title>[수주·실적 · 대우건설] [기재정정]단일판매ㆍ공급계약체결</title>
-                  <link>/posts/dart-20261203800803.html</link>
-                  <description>대우건설(047040)의 [수주·실적] 공식 공시(&#x27;[기재정정]단일판매ㆍ공급계약체결&#x27;)가 금융감독원 DART에 접수되었습니다.</description>
-                  <guid>/posts/dart-20261203800803.html</guid>
-                </item>
-                
-                <item>
-                  <title>[공시 체크] 디티앤씨 최대주주 변경 수반 주식담보제공계약 기재정정</title>
-                  <link>/posts/dart-20261203900810.html</link>
-                  <description>대상 기업: 디티앤씨 (종목코드: 187220)</description>
-                  <guid>/posts/dart-20261203900810.html</guid>
-                </item>
-                
-                <item>
-                  <title>[공시 체크] 육일씨엔에쓰 최대주주 변경 수반 주식양수도계약 기재정정 안내</title>
-                  <link>/posts/dart-20261203900822.html</link>
-                  <description>대상 기업: 육일씨엔에쓰 (종목코드: 191410)</description>
-                  <guid>/posts/dart-20261203900822.html</guid>
-                </item>
-                
-                <item>
-                  <title>[서울Pn] 우리동네 대중투자(크라우드펀딩) 소상공인 모집 공고 안내</title>
-                  <link>/posts/gov-rss-ee372fef1bfd.html</link>
-                  <description>출처: 서울Pn (등록일시: 2026년 11월 28일)</description>
-                  <guid>/posts/gov-rss-ee372fef1bfd.html</guid>
-                </item>
-                
-                <item>
-                  <title>[소상공인] AI 기반 상권 분석 및 정부 정책 지원 안내</title>
-                  <link>/posts/gov-rss-7c039b376535.html</link>
-                  <description>소상공인을 위한 AI 기반 상권 분석 서비스가 제공됩니다.</description>
-                  <guid>/posts/gov-rss-7c039b376535.html</guid>
-                </item>
-                
-                <item>
-                  <title>[미국 SEC] 린턴 폴 올더맨 Form 4 공식 공시</title>
-                  <link>/posts/sec-form4-7e4d5876ec83.html</link>
-                  <description>접수 문서: 미국 증권거래위원회(SEC) 공식 전자공시 Form 4</description>
-                  <guid>/posts/sec-form4-7e4d5876ec83.html</guid>
                 </item>
                 
 </channel></rss>
