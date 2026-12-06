@@ -1,11 +1,11 @@
-[2026-12-05 오늘의 실용 브리핑]
+[2026-12-06 오늘의 실용 브리핑]
 
-[미국 SEC 공시] Ainscow Donald George Form 4 접수 안내
+[Product Hunt] 글로벌 주목 신규 프로젝트 Marsell 소개
 
-· 접수 문서: 미국 증권거래위원회(SEC) 공식 전자공시 Form 4
-· 보고자: Ainscow Donald George (고유번호: 0002079961)
+· 출처: Product Hunt 공식 Atom 피드
+· 국내검색동향: 네이버 API 미설정 (해외 공식 피드 단독 분석)
 
 공식 원문과 상세 조건 정리:
-/posts/sec-form4-52a906d8630a.html
+/posts/ph-4f8c8b9b5343.html
 
 #데일리브리핑 #실용정보 #공식출처요약

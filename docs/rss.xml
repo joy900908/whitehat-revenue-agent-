@@ -5,6 +5,48 @@
 <description>공식 출처 기반 화이트햇 데일리 큐레이션</description>
 
                 <item>
+                  <title>Product Hunt 신규 주목 프로젝트 &#x27;Automono&#x27; 소개</title>
+                  <link>/posts/ph-ccd1486e5447.html</link>
+                  <description>출처피드: Product Hunt 공식 Atom 피드</description>
+                  <guid>/posts/ph-ccd1486e5447.html</guid>
+                </item>
+                
+                <item>
+                  <title>Product Hunt 신규 주목 프로젝트: ccdeck 소개</title>
+                  <link>/posts/ph-13ea957b1a92.html</link>
+                  <description>출처: Product Hunt 공식 Atom 피드</description>
+                  <guid>/posts/ph-13ea957b1a92.html</guid>
+                </item>
+                
+                <item>
+                  <title>Product Hunt 신규 주목 프로젝트 &#x27;Toat&#x27; 동향 브리핑</title>
+                  <link>/posts/ph-0143065927f9.html</link>
+                  <description>출처: Product Hunt 공식 Atom 피드 수집</description>
+                  <guid>/posts/ph-0143065927f9.html</guid>
+                </item>
+                
+                <item>
+                  <title>[Product Hunt] 글로벌 주목 신제품 ROOTKey MCP 공개</title>
+                  <link>/posts/ph-8697c80a6e53.html</link>
+                  <description>출처: Product Hunt 공식 Atom 피드 단독 분석</description>
+                  <guid>/posts/ph-8697c80a6e53.html</guid>
+                </item>
+                
+                <item>
+                  <title>[Product Hunt] 글로벌 주목 신규 프로젝트 Marsell 소개</title>
+                  <link>/posts/ph-4f8c8b9b5343.html</link>
+                  <description>출처: Product Hunt 공식 Atom 피드</description>
+                  <guid>/posts/ph-4f8c8b9b5343.html</guid>
+                </item>
+                
+                <item>
+                  <title>2026년 스마트상점 기술보급사업 2차 참여 소상공인 모집 공고</title>
+                  <link>/posts/gov-rss-7675798dcbba.html</link>
+                  <description>벤처스퀘어를 통해 2026년 스마트상점 기술보급사업 2차 참여 소상공인 모집 공고가 등록되었습니다.</description>
+                  <guid>/posts/gov-rss-7675798dcbba.html</guid>
+                </item>
+                
+                <item>
                   <title>[미국 SEC 공시] Ainscow Donald George Form 4 접수 안내</title>
                   <link>/posts/sec-form4-52a906d8630a.html</link>
                   <description>접수 문서: 미국 증권거래위원회(SEC) 공식 전자공시 Form 4</description>
@@ -170,48 +212,6 @@
                   <link>/posts/sec-form4-effc74ecfb08.html</link>
                   <description>Official U.S. SEC EDGAR Form 4 filing: 4 - Davis George S (0001379532) (Reporting). 미국 증권거래위원회(SEC) 공식 전자공시(Form 4) 접수 건입니다.</description>
                   <guid>/posts/sec-form4-effc74ecfb08.html</guid>
-                </item>
-                
-                <item>
-                  <title>미국 SEC 전자공시 시스템(EDGAR) Form 4 접수 건 (2026년 12월 3일)</title>
-                  <link>/posts/sec-form4-ce563161c464.html</link>
-                  <description>출처: 미국 증권거래위원회(SEC) 공식 전자공시 시스템(EDGAR)</description>
-                  <guid>/posts/sec-form4-ce563161c464.html</guid>
-                </item>
-                
-                <item>
-                  <title>[Product Hunt] 글로벌 주목 신제품 SPHEREx Space 소개</title>
-                  <link>/posts/ph-4a746aa76883.html</link>
-                  <description>출처: Product Hunt 공식 Atom 피드 기반 수집</description>
-                  <guid>/posts/ph-4a746aa76883.html</guid>
-                </item>
-                
-                <item>
-                  <title>Product Hunt 신규 주목 프로젝트: Capstacker</title>
-                  <link>/posts/ph-2552cb7741d8.html</link>
-                  <description>출처: Product Hunt 공식 Atom 피드</description>
-                  <guid>/posts/ph-2552cb7741d8.html</guid>
-                </item>
-                
-                <item>
-                  <title>Product Hunt 신규 주목 프로젝트: Waku Agent</title>
-                  <link>/posts/ph-8e2b69fc0849.html</link>
-                  <description>출처: Product Hunt 공식 Atom 피드</description>
-                  <guid>/posts/ph-8e2b69fc0849.html</guid>
-                </item>
-                
-                <item>
-                  <title>[해외 신제품/툴] Backdrop</title>
-                  <link>/posts/ph-9917ebe6bbd5.html</link>
-                  <description>글로벌 Product Hunt 신규 주목 프로젝트: Backdrop</description>
-                  <guid>/posts/ph-9917ebe6bbd5.html</guid>
-                </item>
-                
-                <item>
-                  <title>[Product Hunt] 글로벌 주목 신제품 VoxFusion Command Mode</title>
-                  <link>/posts/ph-d13c7b1235fd.html</link>
-                  <description>출처: Product Hunt 공식 Atom 피드</description>
-                  <guid>/posts/ph-d13c7b1235fd.html</guid>
                 </item>
                 
 </channel></rss>
