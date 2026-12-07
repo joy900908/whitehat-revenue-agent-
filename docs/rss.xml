@@ -5,6 +5,76 @@
 <description>공식 출처 기반 화이트햇 데일리 큐레이션</description>
 
                 <item>
+                  <title>[Product Hunt] 글로벌 주목 신제품 &#x27;HideTheRest&#x27; 소개</title>
+                  <link>/posts/ph-b87dfba9f52b.html</link>
+                  <description>출처: Product Hunt 공식 Atom 피드 기반 신규 프로젝트</description>
+                  <guid>/posts/ph-b87dfba9f52b.html</guid>
+                </item>
+                
+                <item>
+                  <title>[Product Hunt] 글로벌 주목 신제품 &#x27;HeyDock&#x27; 소개</title>
+                  <link>/posts/ph-3329325b1395.html</link>
+                  <description>출처: Product Hunt 공식 Atom 피드</description>
+                  <guid>/posts/ph-3329325b1395.html</guid>
+                </item>
+                
+                <item>
+                  <title>[Product Hunt] 해외 신제품 &#x27;Where Did I Go? Travel Recap&#x27; 공개</title>
+                  <link>/posts/ph-6cf6eb8c0cb1.html</link>
+                  <description>출처: Product Hunt 공식 Atom 피드</description>
+                  <guid>/posts/ph-6cf6eb8c0cb1.html</guid>
+                </item>
+                
+                <item>
+                  <title>[Product Hunt] 글로벌 주목 신제품 Mira 공식 피드 등록 안내</title>
+                  <link>/posts/ph-3ba365e48862.html</link>
+                  <description>출처: Product Hunt 공식 Atom 피드</description>
+                  <guid>/posts/ph-3ba365e48862.html</guid>
+                </item>
+                
+                <item>
+                  <title>[Product Hunt] 글로벌 주목 신제품 Qwen4-35B-A3B 공개</title>
+                  <link>/posts/ph-445cae064f3f.html</link>
+                  <description>출처: Product Hunt 공식 Atom 피드</description>
+                  <guid>/posts/ph-445cae064f3f.html</guid>
+                </item>
+                
+                <item>
+                  <title>BNK투자증권, 2026년 12월 7일자 IPO 관련 투자설명서(일괄신고) 공시</title>
+                  <link>/posts/dart-20261207000072.html</link>
+                  <description>금융감독원 DART를 통해 BNK투자증권의 투자설명서(일괄신고)가 접수되었습니다.</description>
+                  <guid>/posts/dart-20261207000072.html</guid>
+                </item>
+                
+                <item>
+                  <title>바이오플러스, 2026년 12월 7일 주식등의대량보유상황보고서 공시</title>
+                  <link>/posts/dart-20261207000077.html</link>
+                  <description>대상 기업: 바이오플러스 (종목코드: 099430)</description>
+                  <guid>/posts/dart-20261207000077.html</guid>
+                </item>
+                
+                <item>
+                  <title>한텍, 단일판매·공급계약체결 관련 기재정정 공시</title>
+                  <link>/posts/dart-20261207900312.html</link>
+                  <description>대상 기업: 한텍 (종목코드: 098070)</description>
+                  <guid>/posts/dart-20261207900312.html</guid>
+                </item>
+                
+                <item>
+                  <title>한국투자증권, 2026년 12월 7일 DART 투자설명서(일괄신고) 공시 접수</title>
+                  <link>/posts/dart-20261207000106.html</link>
+                  <description>공시 분류: IPO·공모주</description>
+                  <guid>/posts/dart-20261207000106.html</guid>
+                </item>
+                
+                <item>
+                  <title>유캐스트, 주식등의대량보유상황보고서(약식) DART 공시 접수</title>
+                  <link>/posts/dart-20261207000108.html</link>
+                  <description>대상 기업: 유캐스트 (종목코드: 0175C0)</description>
+                  <guid>/posts/dart-20261207000108.html</guid>
+                </item>
+                
+                <item>
                   <title>Product Hunt 신규 주목 프로젝트 &#x27;Automono&#x27; 소개</title>
                   <link>/posts/ph-ccd1486e5447.html</link>
                   <description>출처피드: Product Hunt 공식 Atom 피드</description>
@@ -142,76 +212,6 @@
                   <link>/posts/ph-fdc469ce1857.html</link>
                   <description>출처: Product Hunt 공식 Atom 피드</description>
                   <guid>/posts/ph-fdc469ce1857.html</guid>
-                </item>
-                
-                <item>
-                  <title>[Product Hunt] 글로벌 주목 신제품: Otari by Mozilla AI</title>
-                  <link>/posts/ph-568c72f8f5fa.html</link>
-                  <description>출처: Product Hunt 공식 Atom 피드</description>
-                  <guid>/posts/ph-568c72f8f5fa.html</guid>
-                </item>
-                
-                <item>
-                  <title>[Product Hunt] 글로벌 주목 신제품 SoduWork 공식 피드 소개</title>
-                  <link>/posts/ph-55ded200c127.html</link>
-                  <description>출처: Product Hunt 공식 Atom 피드</description>
-                  <guid>/posts/ph-55ded200c127.html</guid>
-                </item>
-                
-                <item>
-                  <title>극동유화, 주식등의대량보유상황보고서(일반) 공시 접수</title>
-                  <link>/posts/dart-20261204000654.html</link>
-                  <description>대상 기업: 극동유화 (종목코드: 014530)</description>
-                  <guid>/posts/dart-20261204000654.html</guid>
-                </item>
-                
-                <item>
-                  <title>KB금융, 상각형조건부자본증권 발행 결정 공시</title>
-                  <link>/posts/dart-20261204000652.html</link>
-                  <description>기업명: KB금융 (종목코드: 105560)</description>
-                  <guid>/posts/dart-20261204000652.html</guid>
-                </item>
-                
-                <item>
-                  <title>서울전자통신 유상증자 결정 기재정정 공시 안내</title>
-                  <link>/posts/dart-20261204000571.html</link>
-                  <description>기업명: 서울전자통신 (종목코드: 027040)</description>
-                  <guid>/posts/dart-20261204000571.html</guid>
-                </item>
-                
-                <item>
-                  <title>서울전자통신, 2026년 12월 4일 유상증자 결정 주요사항보고서 공시</title>
-                  <link>/posts/dart-20261204000594.html</link>
-                  <description>대상 기업: 서울전자통신 (종목코드: 027040)</description>
-                  <guid>/posts/dart-20261204000594.html</guid>
-                </item>
-                
-                <item>
-                  <title>서울전자통신, 2026년 12월 4일 유상증자 결정 공시</title>
-                  <link>/posts/dart-20261204000597.html</link>
-                  <description>기업명: 서울전자통신 (종목코드: 027040)</description>
-                  <guid>/posts/dart-20261204000597.html</guid>
-                </item>
-                
-                <item>
-                  <title>2027년 AI·데이터·마케팅 정부지원사업 참여 희망기업 모집 추진 안내</title>
-                  <link>/posts/gov-rss-bd1b57935ee1.html</link>
-                  <description>출처: 한국공공정책신문 (등록일시: 2026년 12월 4일)</description>
-                  <guid>/posts/gov-rss-bd1b57935ee1.html</guid>
-                </item>
-                
-                <item>
-                  <title>미국 SEC EDGAR: Paul Bigbee 관련 Form 4 공시 접수</title>
-                  <link>/posts/sec-form4-951e7286581a.html</link>
-                  <description>접수 문서: 미국 증권거래위원회(SEC) 공식 Form 4</description>
-                  <guid>/posts/sec-form4-951e7286581a.html</guid>
-                </item>
-                
-                <item>
-                  <title>[US SEC Form 4] 4 - Davis George S (0001379532) (Reporting)</title>
-                  <link>/posts/sec-form4-effc74ecfb08.html</link>
-                  <description>Official U.S. SEC EDGAR Form 4 filing: 4 - Davis George S (0001379532) (Reporting). 미국 증권거래위원회(SEC) 공식 전자공시(Form 4) 접수 건입니다.</description>
-                  <guid>/posts/sec-form4-effc74ecfb08.html</guid>
                 </item>
                 
 </channel></rss>

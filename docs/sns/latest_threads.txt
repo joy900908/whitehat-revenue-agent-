@@ -1,11 +1,11 @@
-[2026-12-06 오늘의 실용 브리핑]
+[2026-12-07 오늘의 실용 브리핑]
 
-[Product Hunt] 글로벌 주목 신규 프로젝트 Marsell 소개
+[Product Hunt] 글로벌 주목 신제품 'HeyDock' 소개
 
 · 출처: Product Hunt 공식 Atom 피드
 · 국내검색동향: 네이버 API 미설정 (해외 공식 피드 단독 분석)
 
 공식 원문과 상세 조건 정리:
-/posts/ph-4f8c8b9b5343.html
+/posts/ph-3329325b1395.html
 
 #데일리브리핑 #실용정보 #공식출처요약
