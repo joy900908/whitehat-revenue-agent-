@@ -1,11 +1,11 @@
-[2026-12-07 오늘의 실용 브리핑]
+[2026-12-08 오늘의 실용 브리핑]
 
-[Product Hunt] 글로벌 주목 신제품 'HeyDock' 소개
+Kensington Capital Acquisition Corp. VI, SEC Form 4 공시 접수
 
-· 출처: Product Hunt 공식 Atom 피드
-· 국내검색동향: 네이버 API 미설정 (해외 공식 피드 단독 분석)
+· 출처: 미국 증권거래위원회(SEC) EDGAR 시스템
+· 공시 유형: Form 4 (내부자 지분 변동 보고 등)
 
 공식 원문과 상세 조건 정리:
-/posts/ph-3329325b1395.html
+/posts/sec-form4-9aa2ed84ac75.html
 
 #데일리브리핑 #실용정보 #공식출처요약
