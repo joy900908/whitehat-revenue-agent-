@@ -1,11 +1,11 @@
-[2026-12-08 오늘의 실용 브리핑]
+[2026-12-09 오늘의 실용 브리핑]
 
-Kensington Capital Acquisition Corp. VI, SEC Form 4 공시 접수
+미국 SEC Form 4 공식 공시: Woltman Clyde M. 접수
 
-· 출처: 미국 증권거래위원회(SEC) EDGAR 시스템
-· 공시 유형: Form 4 (내부자 지분 변동 보고 등)
+· 접수 문서: 미국 증권거래위원회(SEC) 공식 Form 4
+· 보고자: Woltman Clyde M. (고유번호: 0002159507)
 
 공식 원문과 상세 조건 정리:
-/posts/sec-form4-9aa2ed84ac75.html
+/posts/sec-form4-cbea1dd0230f.html
 
 #데일리브리핑 #실용정보 #공식출처요약
