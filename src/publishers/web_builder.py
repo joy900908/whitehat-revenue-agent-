@@ -70,7 +70,9 @@ class WebArchiveBuilder:
             or "https://joy900908.github.io/whitehat-revenue-agent-"
         ).rstrip("/")
         self.adsense_id = os.getenv("ADSENSE_CLIENT_ID", "").strip()
-        self.ga4_id = os.getenv("GA4_MEASUREMENT_ID", "").strip()
+        self.ga4_id = (
+            os.getenv("GA4_MEASUREMENT_ID", "").strip() or "G-K58D1GQFQF"
+        )
         self.gsc_verification = (
             os.getenv("GSC_VERIFICATION_TOKEN", "").strip()
             or "RVzOJADleIQoAoMsspRgadfYIdIbjWHaXxbgBZZ8djo"
