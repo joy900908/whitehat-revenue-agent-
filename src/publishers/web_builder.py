@@ -62,18 +62,23 @@ class WebArchiveBuilder:
     def __init__(self, docs_dir: Path) -> None:
         self.docs_dir = docs_dir
         self.posts_dir = docs_dir / "posts"
-        self.site_title = os.getenv("SITE_TITLE", "데일리 실용 인사이트 허브")
-        self.base_url = os.getenv(
-            "SITE_BASE_URL", "https://joy900908.github.io/whitehat-revenue-agent-"
+        self.site_title = (
+            os.getenv("SITE_TITLE", "").strip() or "데일리 실용 인사이트 허브"
+        )
+        self.base_url = (
+            os.getenv("SITE_BASE_URL", "").strip()
+            or "https://joy900908.github.io/whitehat-revenue-agent-"
         ).rstrip("/")
         self.adsense_id = os.getenv("ADSENSE_CLIENT_ID", "").strip()
         self.ga4_id = os.getenv("GA4_MEASUREMENT_ID", "").strip()
-        self.gsc_verification = os.getenv(
-            "GSC_VERIFICATION_TOKEN", "RVzOJADleIQoAoMsspRgadfYIdIbjWHaXxbgBZZ8djo"
-        ).strip()
-        self.naver_verification = os.getenv(
-            "NAVER_VERIFICATION_TOKEN", "fc78ed4bfe776e6cde2ca5a95e7c22214b5ee999"
-        ).strip()
+        self.gsc_verification = (
+            os.getenv("GSC_VERIFICATION_TOKEN", "").strip()
+            or "RVzOJADleIQoAoMsspRgadfYIdIbjWHaXxbgBZZ8djo"
+        )
+        self.naver_verification = (
+            os.getenv("NAVER_VERIFICATION_TOKEN", "").strip()
+            or "fc78ed4bfe776e6cde2ca5a95e7c22214b5ee999"
+        )
         self.growth_cfg = self._load_growth_config()
 
     def _load_growth_config(self) -> dict[str, Any]:
@@ -544,6 +549,7 @@ class WebArchiveBuilder:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{headline} | {html.escape(self.site_title)}</title>
   <meta name="description" content="{html.escape(' '.join(p.get('summary_bullets', []))[:155])}" />
+  <link rel="canonical" href="{html.escape(f'{self.base_url}/posts/{slug}.html')}" />
   {self._gsc_head()}
   <style>{self._base_css()}</style>
   {self._adsense_head()}
@@ -671,6 +677,7 @@ class WebArchiveBuilder:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{html.escape(self.site_title)} | 공식 출처 데일리 브리핑 &amp; 무료 실무 계산기</title>
   <meta name="description" content="정부지원금·입찰, DART·미국 SEC 공시, 청약 일정, 해외 히트상품 트렌드와 무료 마진·배당·자부담 계산기를 매일 제공합니다." />
+  <link rel="canonical" href="{html.escape(f'{self.base_url}/')}" />
   {self._gsc_head()}
   <style>{self._base_css()}</style>
   {self._adsense_head()}
@@ -785,13 +792,21 @@ class WebArchiveBuilder:
         en_url = self._build_global_en_hub(records)
         sitemap_urls.append(en_url)
 
+        today_iso = now_kst().strftime("%Y-%m-%d")
         sitemap_xml = (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            + "\n".join(f"  <url><loc>{html.escape(u)}</loc></url>" for u in sitemap_urls)
+            + "\n".join(
+                f"  <url><loc>{html.escape(u)}</loc><lastmod>{today_iso}</lastmod></url>"
+                for u in sitemap_urls
+            )
             + "\n</urlset>\n"
         )
         (self.docs_dir / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
+        (self.docs_dir / "robots.txt").write_text(
+            f"User-agent: *\nAllow: /\nSitemap: {self.base_url}/sitemap.xml\n",
+            encoding="utf-8",
+        )
 
         rss_xml = (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
