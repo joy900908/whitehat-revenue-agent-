@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://joy900908.github.io/whitehat-revenue-agent-/sitemap.xml
