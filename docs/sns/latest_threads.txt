@@ -1,11 +1,11 @@
-[2026-12-10 오늘의 실용 브리핑]
+[2026-12-11 오늘의 실용 브리핑]
 
-[미국 SEC] SHAN LAO HU TONG LLC Form 4 공시 안내
+미국 증권거래위원회(SEC) 공식 Form 4 공시 접수 안내
 
-· 접수 문서: 미국 증권거래위원회(SEC) 공식 Form 4 전자공시
-· 보고 주체: SHAN LAO HU TONG LLC (고유번호: 0002004307)
+· 출처: 미국 증권거래위원회(SEC) 공식 전자공시 시스템(EDGAR)
+· 공시 유형: Form 4 (임원 및 주요 주주 등의 소유권 변경 보고)
 
 공식 원문과 상세 조건 정리:
-/posts/sec-form4-e7425c7f66a2.html
+/posts/sec-form4-895bef73d8bb.html
 
 #데일리브리핑 #실용정보 #공식출처요약
