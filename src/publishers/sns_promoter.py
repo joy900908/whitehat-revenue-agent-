@@ -105,6 +105,16 @@ class SNSPromoter:
         (self.sns_dir / "latest_threads.txt").write_text(threads_text, encoding="utf-8")
         (self.sns_dir / "latest_blog.md").write_text(blog_md, encoding="utf-8")
 
+        # 제휴 큐레이션 전용 스레드 포스트 (쿠팡 파트너스/애드픽 대가성 문구 포함)
+        aff_url = os.getenv("COUPANG_PARTNERS_URL", "").strip() or "https://bitl.bz/SyA88z"
+        aff_text = (
+            f"[{today_kst_str()} 오늘의 실용 추천]\n\n"
+            f"{top_record['payload']['headline']}\n\n"
+            f"관련 인기 상품·실판매가 바로 확인:\n{aff_url}\n\n"
+            f"※ 이 포스팅은 제휴 마케팅 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다."
+        )[:490]
+        (self.sns_dir / "latest_threads_affiliate.txt").write_text(aff_text, encoding="utf-8")
+
         published = False
         if not dry_run and self.threads_token and self.threads_user_id:
             published = self._publish_to_threads_api(threads_text)
