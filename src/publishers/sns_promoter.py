@@ -115,9 +115,25 @@ class SNSPromoter:
         )[:490]
         (self.sns_dir / "latest_threads_affiliate.txt").write_text(aff_text, encoding="utf-8")
 
+        # 스팸·도배 방지 가드: 하루 1회만 발행 허용 (중복 실행 시 자동 스킵)
+        state_path = self.sns_dir / "last_published.json"
+        today_str = today_kst_str()
+        already_posted_today = False
+        if state_path.exists():
+            try:
+                prev = json.loads(state_path.read_text(encoding="utf-8"))
+                already_posted_today = prev.get("last_date") == today_str
+            except Exception:
+                already_posted_today = False
+
         published = False
-        if not dry_run and self.threads_token and self.threads_user_id:
+        if not dry_run and not already_posted_today and self.threads_token and self.threads_user_id:
             published = self._publish_to_threads_api(threads_text)
+            if published:
+                state_path.write_text(
+                    json.dumps({"last_date": today_str, "updated_at": now_kst().isoformat()}, ensure_ascii=False),
+                    encoding="utf-8",
+                )
 
         return {
             "generated": True,
