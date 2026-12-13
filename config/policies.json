@@ -34,6 +34,20 @@
     "무료 리딩방",
     "세력 매집"
   ],
+  "sns_anti_ban_policy": {
+    "facebook_profile_id": "61597603076946",
+    "facebook_profile_url": "https://www.facebook.com/profile.php?id=61597603076946",
+    "account_created_kst": "2026-12-14",
+    "warmup_days": 14,
+    "warmup_end_kst": "2026-12-28",
+    "max_posts_per_day": 1,
+    "allowed_link_domains": ["joy900908.github.io"],
+    "ban_direct_affiliate_shortlinks_on_sns": true,
+    "banned_shortlink_domains_on_sns": ["iryan.kr", "bitl.bz", "link.coupang.com"],
+    "require_unique_daily_headline": true,
+    "require_2fa_and_profile_complete": true,
+    "notes": "신규 Meta/Facebook/Threads 계정은 최소 14일 워밍업 후 자동 발행하며, SNS 본문에는 제휴 단축 링크 대신 공식 정보 사이트(joy900908.github.io) 링크만 하루 1건 공유하여 스팸 차단을 원천 방지함."
+  },
   "disclosures": {
     "affiliate": "※ 안내: 본 추천 링크는 제휴 마케팅 활동의 일환으로, 이용 시 운영자에게 소정의 수수료가 제공될 수 있으며 이용자에게 추가 비용은 발생하지 않습니다.",
     "finance_realty": "※ 면책 고지: 본 내용은 공공기관(DART·청약홈 등) 공식 공시·공고 사실을 단순 요약한 정보이며, 특정 금융상품·종목·부동산의 매수·매도 권유나 투자 자문이 아닙니다. 모든 최종 판단과 책임은 본인에게 있습니다.",
