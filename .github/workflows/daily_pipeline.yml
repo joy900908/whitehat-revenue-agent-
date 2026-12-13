@@ -62,3 +62,7 @@ jobs:
           git add docs/ data/
           git diff --staged --quiet || git commit -m "chore: daily white-hat briefing & web archive update"
           git push
+
+      - name: Notify IndexNow (Naver/Bing) for fast indexing
+        run: |
+          python src/publishers/indexnow_ping.py
