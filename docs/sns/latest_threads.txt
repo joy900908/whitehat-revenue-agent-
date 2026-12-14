@@ -1,11 +1,11 @@
-[2026-12-13 오늘의 실용 브리핑]
+[2026-12-14 오늘의 실용 브리핑]
 
-[공시] Schlesinger Jeffrey Roy SEC Form 4 접수
+Product Hunt 신규 주목 프로젝트 'Enio' 소개
 
-· 미국 증권거래위원회(SEC) 공식 전자공시(Form 4) 접수 건입니다.
-· 보고자: Schlesinger Jeffrey Roy (고유번호: 0002096959)
+· 출처: Product Hunt 공식 Atom 피드
+· 국내검색동향: 네이버 API 미설정 (해외 공식 피드 단독 분석)
 
 공식 원문과 상세 조건 정리:
-/posts/sec-form4-de55696ec920.html
+/posts/ph-b7617b4d4759.html
 
 #데일리브리핑 #실용정보 #공식출처요약
