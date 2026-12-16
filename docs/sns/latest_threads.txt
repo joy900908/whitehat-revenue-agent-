@@ -1,11 +1,11 @@
 [2026-12-16 오늘의 실용 브리핑]
 
-[미국 SEC 공시] Bergwall Timothy Form 4 접수 (2026-12-15)
+미국 SEC EDGAR, 모리스 에스 영(YOUNG MORRIS S) Form 4 공식 공시 접수
 
-· 접수 문서: 미국 증권거래위원회(SEC) 공식 전자공시 Form 4
-· 보고자: Bergwall Timothy (고유번호: 0001628498)
+· 출처: 미국 증권거래위원회(SEC) 공식 전자공시 시스템(EDGAR)
+· 공시 유형: 내부자 거래 등을 보고하는 Form 4 문서
 
 공식 원문과 상세 조건 정리:
-/posts/sec-form4-1eabb02f0514.html
+/posts/sec-form4-1fdf0831e640.html
 
 #데일리브리핑 #실용정보 #공식출처요약
