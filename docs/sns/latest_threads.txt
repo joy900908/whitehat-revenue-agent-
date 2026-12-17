@@ -1,11 +1,11 @@
-[2026-12-16 오늘의 실용 브리핑]
+[2026-12-17 오늘의 실용 브리핑]
 
-미국 SEC EDGAR, 모리스 에스 영(YOUNG MORRIS S) Form 4 공식 공시 접수
+[공시] AerCap Holdings N.V. 미국 SEC Form 4 접수 안내
 
-· 출처: 미국 증권거래위원회(SEC) 공식 전자공시 시스템(EDGAR)
-· 공시 유형: 내부자 거래 등을 보고하는 Form 4 문서
+· 출처: 미국 증권거래위원회(SEC) EDGAR 시스템
+· 공시 유형: Form 4 (발행인 관련 지분 변동 보고)
 
 공식 원문과 상세 조건 정리:
-/posts/sec-form4-1fdf0831e640.html
+/posts/sec-form4-30bb3d143b85.html
 
 #데일리브리핑 #실용정보 #공식출처요약
