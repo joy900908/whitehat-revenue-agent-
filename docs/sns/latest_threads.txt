@@ -1,11 +1,11 @@
-[2026-12-17 오늘의 실용 브리핑]
+[2026-12-18 오늘의 실용 브리핑]
 
-[공시] AerCap Holdings N.V. 미국 SEC Form 4 접수 안내
+미국 SEC Form 4 공식 공시 접수 안내 (2026년 12월 17일)
 
-· 출처: 미국 증권거래위원회(SEC) EDGAR 시스템
-· 공시 유형: Form 4 (발행인 관련 지분 변동 보고)
+· 접수 문서 종류: 미국 증권거래위원회(SEC) 공식 전자공시 Form 4
+· 보고자: Thompson David Andrew (고유번호: 0001601933)
 
 공식 원문과 상세 조건 정리:
-/posts/sec-form4-30bb3d143b85.html
+/posts/sec-form4-a5c40993f5a7.html
 
 #데일리브리핑 #실용정보 #공식출처요약
