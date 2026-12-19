@@ -1,11 +1,11 @@
-[2026-12-18 오늘의 실용 브리핑]
+[2026-12-19 오늘의 실용 브리핑]
 
-미국 SEC Form 4 공식 공시 접수 안내 (2026년 12월 17일)
+미국 SEC EDGAR, Arcus Biosciences Form 4 공시 접수
 
-· 접수 문서 종류: 미국 증권거래위원회(SEC) 공식 전자공시 Form 4
-· 보고자: Thompson David Andrew (고유번호: 0001601933)
+· 출처: 미국 증권거래위원회(SEC) 공식 전자공시(EDGAR)
+· 공시 유형: Form 4 (기업 내부자 지분 변동 보고)
 
 공식 원문과 상세 조건 정리:
-/posts/sec-form4-a5c40993f5a7.html
+/posts/sec-form4-b45071b25600.html
 
 #데일리브리핑 #실용정보 #공식출처요약
