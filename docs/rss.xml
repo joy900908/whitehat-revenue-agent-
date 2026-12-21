@@ -5,6 +5,83 @@
 <description>공식 출처 기반 화이트햇 데일리 큐레이션</description>
 
                 <item>
+                  <title>[Product Hunt] 글로벌 주목 신규 프로젝트 &#x27;Aureum&#x27; 소개</title>
+                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-1d70c98691a8.html</link>
+                  <description>출처: Product Hunt 공식 Atom 피드 기반 신규 프로젝트 수집</description>
+                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-1d70c98691a8.html</guid>
+                </item>
+                
+                <item>
+                  <title>[해외 신제품/툴] Fish Audio Realtime1-Mini</title>
+                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-915194fe43a1.html</link>
+                  <description>글로벌 Product Hunt 신규 주목 프로젝트: Fish Audio Realtime1-Mini</description>
+                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-915194fe43a1.html</guid>
+                </item>
+                
+                <item>
+                  <title>[해외 신제품/툴] FolderKlick</title>
+                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-35abddd01161.html</link>
+                  <description>글로벌 Product Hunt 신규 주목 프로젝트: FolderKlick</description>
+                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-35abddd01161.html</guid>
+                </item>
+                
+                <item>
+                  <title>Product Hunt 신규 주목 프로젝트: Boop Diary 소개</title>
+                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-12538760f8c8.html</link>
+                  <description>출처피드: Product Hunt 공식 Atom 피드</description>
+                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-12538760f8c8.html</guid>
+                </item>
+                
+                <item>
+                  <title>글로벌 신규 프로젝트 &#x27;Perch&#x27; Product Hunt 공개</title>
+                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-aaa9b3f76cfc.html</link>
+                  <description>출처: Product Hunt 공식 Atom 피드</description>
+                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-aaa9b3f76cfc.html</guid>
+                </item>
+                
+                <item>
+                  <title>메리츠증권 투자설명서 일괄신고 공시 안내</title>
+                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/dart-20261221000043.html</link>
+                  <description>기업명: 메리츠증권 (종목코드: 008560)</description>
+                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/dart-20261221000043.html</guid>
+                </item>
+                
+                <item>
+                  <title>코윈로보틱스, 현금·현물배당 결정 공시 (2026년 12월 21일 접수)</title>
+                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/dart-20261221900161.html</link>
+                  <description>기업명: 코윈로보틱스 (종목코드: 282880)</description>
+                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/dart-20261221900161.html</guid>
+                </item>
+                
+                <item>
+                  <title>남광토건 단일판매·공급계약체결 기재정정 공시 안내</title>
+                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/dart-20261221800155.html</link>
+                  <description>기업명: 남광토건 (종목코드: 001260)</description>
+                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/dart-20261221800155.html</guid>
+                </item>
+                
+                <item>
+                  <title>현대차증권 증권발행실적보고서 DART 공시 접수</title>
+                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/dart-20261221000047.html</link>
+                  <description>대상 기업: 현대차증권 (종목코드: 001500)</description>
+                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/dart-20261221000047.html</guid>
+                </item>
+                
+                <item>
+                  <title>[공시] 태웅로직스, 주식등의대량보유상황보고서 접수</title>
+                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/dart-20261221000050.html</link>
+                  <description>대상 기업: 태웅로직스 (종목코드: 124560)</description>
+                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/dart-20261221000050.html</guid>
+                </item>
+                
+                <item>
+                  <title>2027년 소상공인 지원정책 변경 사항 및 확인 안내</title>
+                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/gov-rss-f707acdf9dab.html</link>
+                  <description>출처: KB Think (2026년 12월 21일 등록)</description>
+                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/gov-rss-f707acdf9dab.html</guid>
+                </item>
+                
+                <item>
                   <title>[US SEC Form 4] 4 - Ryan Robert John Andrew (0002011790) (Reporting)</title>
                   <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/sec-form4-8a98906e76ba.html</link>
                   <description>Official U.S. SEC EDGAR Form 4 filing: 4 - Ryan Robert John Andrew (0002011790) (Reporting). 미국 증권거래위원회(SEC) 공식 전자공시(Form 4) 접수 건입니다.</description>
@@ -135,83 +212,6 @@
                   <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/dart-20261218801015.html</link>
                   <description>대상 기업: 태영건설 (종목코드: 009410)</description>
                   <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/dart-20261218801015.html</guid>
-                </item>
-                
-                <item>
-                  <title>[공시] 티와이홀딩스 자회사 단일판매·공급계약 기재정정 안내</title>
-                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/dart-20261218801017.html</link>
-                  <description>대상 기업: 티와이홀딩스 (종목코드: 363280)</description>
-                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/dart-20261218801017.html</guid>
-                </item>
-                
-                <item>
-                  <title>[공시 체크] 육일씨엔에쓰 최대주주변경 안내 (접수일: 2026-12-18)</title>
-                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/dart-20261218901016.html</link>
-                  <description>대상 기업: 육일씨엔에쓰 (종목코드: 191410)</description>
-                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/dart-20261218901016.html</guid>
-                </item>
-                
-                <item>
-                  <title>[지원사업 공고] 12월 16~18일 새 정부 지원사업 공고 20건 안내</title>
-                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/gov-rss-b67e3d3ff710.html</link>
-                  <description>CEO Economy를 통해 12월 16일부터 18일까지 등록된 새 정부 지원사업 공고 소식이 발표되었습니다.</description>
-                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/gov-rss-b67e3d3ff710.html</guid>
-                </item>
-                
-                <item>
-                  <title>미국 SEC Form 4 공식 공시 접수 안내 (2026년 12월 17일)</title>
-                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/sec-form4-a5c40993f5a7.html</link>
-                  <description>접수 문서 종류: 미국 증권거래위원회(SEC) 공식 전자공시 Form 4</description>
-                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/sec-form4-a5c40993f5a7.html</guid>
-                </item>
-                
-                <item>
-                  <title>어펌 홀딩스(Affirm Holdings), 미국 SEC Form 4 공식 공시 접수</title>
-                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/sec-form4-62e0e16f6875.html</link>
-                  <description>출처: 미국 증권거래위원회(SEC) EDGAR 공식 시스템</description>
-                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/sec-form4-62e0e16f6875.html</guid>
-                </item>
-                
-                <item>
-                  <title>[미국 SEC] CIM GROUP INC. Form 4 공식 공시 접수 안내</title>
-                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/sec-form4-bd81dafc171a.html</link>
-                  <description>접수 문서: 미국 증권거래위원회(SEC) 공식 전자공시 Form 4</description>
-                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/sec-form4-bd81dafc171a.html</guid>
-                </item>
-                
-                <item>
-                  <title>Product Hunt 신규 주목 프로젝트: Replit 및 Claude Code 무료 혜택</title>
-                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-cbba1de0b49b.html</link>
-                  <description>출처: Product Hunt 공식 Atom 피드</description>
-                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-cbba1de0b49b.html</guid>
-                </item>
-                
-                <item>
-                  <title>[Product Hunt] 글로벌 신규 주목 프로젝트 Vocci 소개</title>
-                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-5c7348c1b936.html</link>
-                  <description>출처: Product Hunt 공식 Atom 피드 수집 데이터</description>
-                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-5c7348c1b936.html</guid>
-                </item>
-                
-                <item>
-                  <title>Product Hunt 신규 주목 프로젝트: Ateve 해외 공식 피드 분석</title>
-                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-ce254489a72b.html</link>
-                  <description>출처: Product Hunt 공식 Atom 피드</description>
-                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-ce254489a72b.html</guid>
-                </item>
-                
-                <item>
-                  <title>[해외 신제품/툴] LayerPx</title>
-                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-087674de41d5.html</link>
-                  <description>글로벌 Product Hunt 신규 주목 프로젝트: LayerPx</description>
-                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-087674de41d5.html</guid>
-                </item>
-                
-                <item>
-                  <title>[해외 신제품/툴] Infino for OpenSearch</title>
-                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-ddf5ce999fc6.html</link>
-                  <description>글로벌 Product Hunt 신규 주목 프로젝트: Infino for OpenSearch</description>
-                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-ddf5ce999fc6.html</guid>
                 </item>
                 
 </channel></rss>
