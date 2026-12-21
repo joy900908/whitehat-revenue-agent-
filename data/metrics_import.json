@@ -1,0 +1,17 @@
+{
+  "updated_at": "2026-12-22T05:58:00+09:00",
+  "currency": "KRW",
+  "channels": {
+    "adsense": 0,
+    "coupang": 0,
+    "aliexpress": 0,
+    "tradingview": 0,
+    "cpa_iryan": 0,
+    "smartstore": 0,
+    "shopee": 0,
+    "google_play": 0,
+    "adobe_stock": 0,
+    "etsy": 0
+  },
+  "notes": "Auto-sync revenue import file. Populate via API scripts or GitHub Actions."
+}

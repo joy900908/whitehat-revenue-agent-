@@ -107,7 +107,7 @@
   </div>
 
   <script>
-    const STATS = {"generated_at": "2026-12-13 23:43", "total_posts": 171, "total_dispatches": 32, "last_dispatch": "2026-12-13 18:52", "by_topic": {"trend_sourcing": 72, "finance_realty": 47, "global_sec": 29, "gov_support": 23}, "offers": [{"id": "gov_albamon_biz", "topic": "gov_support", "title": "소상공인·초기 창업자용 인력 채용·근로계약서 간편 관리 (알바몬 기업회원)", "url": "https://iryan.kr/t8hg0p2j3o", "epc": 840, "enabled": true}, {"id": "gov_alibaba_b2b", "topic": "gov_support", "title": "글로벌 제조사·원부자재 B2B 도매 소싱 탐색 (알리바바닷컴 공식 제휴)", "url": "https://bitl.bz/nJrRdT", "epc": 260, "enabled": true}, {"id": "fin_tradingview_partner", "topic": "finance_realty", "title": "글로벌 주식·지수·재무 차트 분석 도구 (TradingView 공식 파트너)", "url": "https://kr.tradingview.com/?aff_id=1176586", "epc": 650, "enabled": true}, {"id": "fin_moneytree_card", "topic": "finance_realty", "title": "연회비·전월실적 없는 선불카드 & 30% 소득공제 생활 금융 (머니트리카드)", "url": "https://iryan.kr/t8hg0p2681", "epc": 320, "enabled": true}, {"id": "trend_aliexpress_mall", "topic": "trend_sourcing", "title": "오늘의 해외 히트상품·직구 실판매가 바로 확인 (알리익스프레스 공식 제휴)", "url": "https://bitl.bz/SyA88z", "epc": 280, "enabled": true}, {"id": "trend_alibaba_sourcing", "topic": "trend_sourcing", "title": "해외 인기 신상품 B2B 도매·제조사 단가 비교 (알리바바닷컴 공식 제휴)", "url": "https://bitl.bz/nJrRdT", "epc": 300, "enabled": true}, {"id": "global_tradingview_usd", "topic": "global_sec", "title": "TradingView — Global Stock Charting & SEC Financial Screener (Partner Offer)", "url": "https://www.tradingview.com/?aff_id=1176586", "epc": 950, "enabled": true}]};
+    const STATS = {"generated_at": "2026-12-22 06:10", "total_posts": 171, "total_dispatches": 32, "last_dispatch": "2026-12-13 18:52", "by_topic": {"trend_sourcing": 72, "finance_realty": 47, "global_sec": 29, "gov_support": 23}, "offers": [{"id": "gov_albamon_biz", "topic": "gov_support", "title": "소상공인·초기 창업자용 인력 채용·근로계약서 간편 관리 (알바몬 기업회원)", "url": "https://iryan.kr/t8hg0p2j3o", "epc": 840, "enabled": true}, {"id": "gov_alibaba_b2b", "topic": "gov_support", "title": "글로벌 제조사·원부자재 B2B 도매 소싱 탐색 (알리바바닷컴 공식 제휴)", "url": "https://bitl.bz/nJrRdT", "epc": 260, "enabled": true}, {"id": "fin_tradingview_partner", "topic": "finance_realty", "title": "글로벌 주식·지수·재무 차트 분석 도구 (TradingView 공식 파트너)", "url": "https://kr.tradingview.com/?aff_id=1176586", "epc": 650, "enabled": true}, {"id": "fin_moneytree_card", "topic": "finance_realty", "title": "연회비·전월실적 없는 선불카드 & 30% 소득공제 생활 금융 (머니트리카드)", "url": "https://iryan.kr/t8hg0p2681", "epc": 320, "enabled": true}, {"id": "trend_aliexpress_mall", "topic": "trend_sourcing", "title": "오늘의 해외 히트상품·직구 실판매가 바로 확인 (알리익스프레스 공식 제휴)", "url": "https://bitl.bz/SyA88z", "epc": 280, "enabled": true}, {"id": "trend_alibaba_sourcing", "topic": "trend_sourcing", "title": "해외 인기 신상품 B2B 도매·제조사 단가 비교 (알리바바닷컴 공식 제휴)", "url": "https://bitl.bz/nJrRdT", "epc": 300, "enabled": true}, {"id": "global_tradingview_usd", "topic": "global_sec", "title": "TradingView — Global Stock Charting & SEC Financial Screener (Partner Offer)", "url": "https://www.tradingview.com/?aff_id=1176586", "epc": 950, "enabled": true}], "auto_revenue": {"tradingview": 0, "iryan_cpa": 0, "bitl_ali": 0, "coupang": 0, "adsense": 0, "adobe_stock": 0, "etsy_digital": 0, "smartstore": 0, "shopee": 0, "playconsole": 0}};
     const CHANNELS = [
       { id: "tradingview", name: "TradingView 파트너", tag: "자동사이트 제휴", url: "https://www.tradingview.com/partner-program/" },
       { id: "iryan_cpa", name: "제휴 CPA (iryan.kr)", tag: "알바몬·머니트리", url: "https://adpick.co.kr/" },
@@ -123,7 +123,12 @@
 
     const STORAGE_KEY = "cjl_unified_revenue_v1";
     function loadStore() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+      let local = {};
+      try { local = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { local = {}; }
+      const autoRev = STATS.auto_revenue || {};
+      const ym = new Date().getFullYear() + "-" + String(new Date().getMonth() + 1).padStart(2, "0");
+      local[ym] = Object.assign({}, autoRev, local[ym] || {});
+      return local;
     }
     function saveStore(data) { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
 

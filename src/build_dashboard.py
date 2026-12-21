@@ -6,6 +6,7 @@ from datetime import datetime
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_PATH = os.path.join(BASE_DIR, "data", "agent.db")
 MON_PATH = os.path.join(BASE_DIR, "config", "monetization.json")
+METRICS_PATH = os.path.join(BASE_DIR, "data", "metrics_import.json")
 OUT_PATH = os.path.join(BASE_DIR, "docs", "dashboard.html")
 
 
@@ -17,6 +18,7 @@ def load_stats():
         "last_dispatch": "-",
         "by_topic": {},
         "offers": [],
+        "auto_revenue": {},
     }
     if os.path.exists(DB_PATH):
         con = sqlite3.connect(DB_PATH)
@@ -44,6 +46,22 @@ def load_stats():
                 }
                 for o in mon.get("offers", [])
             ]
+    if os.path.exists(METRICS_PATH):
+        with open(METRICS_PATH, encoding="utf-8") as f:
+            metrics = json.load(f)
+            ch = metrics.get("channels", {})
+            stats["auto_revenue"] = {
+                "tradingview": ch.get("tradingview", 0),
+                "iryan_cpa": ch.get("cpa_iryan", 0),
+                "bitl_ali": ch.get("aliexpress", 0),
+                "coupang": ch.get("coupang", 0),
+                "adsense": ch.get("adsense", 0),
+                "adobe_stock": ch.get("adobe_stock", 0),
+                "etsy_digital": ch.get("etsy", 0),
+                "smartstore": ch.get("smartstore", 0),
+                "shopee": ch.get("shopee", 0),
+                "playconsole": ch.get("google_play", 0),
+            }
     return stats
 
 
@@ -175,7 +193,12 @@ def build():
 
     const STORAGE_KEY = "cjl_unified_revenue_v1";
     function loadStore() {{
-      try {{ return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{{}}"); }} catch {{ return {{}}; }}
+      let local = {{}};
+      try {{ local = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{{}}"); }} catch {{ local = {{}}; }}
+      const autoRev = STATS.auto_revenue || {{}};
+      const ym = new Date().getFullYear() + "-" + String(new Date().getMonth() + 1).padStart(2, "0");
+      local[ym] = Object.assign({{}}, autoRev, local[ym] || {{}});
+      return local;
     }}
     function saveStore(data) {{ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }}
 
