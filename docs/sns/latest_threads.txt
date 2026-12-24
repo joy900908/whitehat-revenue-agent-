@@ -1,11 +1,11 @@
-[2026-12-23 오늘의 실용 브리핑]
+[2026-12-24 오늘의 실용 브리핑]
 
-미국 SEC EDGAR, 쿠바 샤울 관련 Form 4 공시 접수
+[미국 SEC 공시] McCulloch Benjamin Form 4 제출 내역
 
 · 접수 문서: 미국 증권거래위원회(SEC) 공식 전자공시 Form 4
-· 보고자 및 고유번호: Kuba Shaul (0001601806)
+· 보고자: McCulloch Benjamin (고유번호: 0001796252)
 
 공식 원문과 상세 조건 정리:
-/posts/sec-form4-d8e6dd7a525a.html
+/posts/sec-form4-a4f4dce7af4c.html
 
 #데일리브리핑 #실용정보 #공식출처요약
