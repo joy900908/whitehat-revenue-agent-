@@ -1,11 +1,11 @@
-[2026-12-24 오늘의 실용 브리핑]
+[2026-12-25 오늘의 실용 브리핑]
 
-[미국 SEC 공시] McCulloch Benjamin Form 4 제출 내역
+[Product Hunt] 글로벌 주목 신규 프로젝트 21st 공식 피드 등록 안내
 
-· 접수 문서: 미국 증권거래위원회(SEC) 공식 전자공시 Form 4
-· 보고자: McCulloch Benjamin (고유번호: 0001796252)
+· 출처: Product Hunt 공식 Atom 피드 단독 분석 결과
+· 수집 일자: 2026년 12월 25일
 
 공식 원문과 상세 조건 정리:
-/posts/sec-form4-a4f4dce7af4c.html
+/posts/ph-1a5d4c8abd80.html
 
 #데일리브리핑 #실용정보 #공식출처요약
