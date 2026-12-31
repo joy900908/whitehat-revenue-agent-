@@ -1,11 +1,11 @@
-[2026-12-30 오늘의 실용 브리핑]
+[2026-12-31 오늘의 실용 브리핑]
 
-미국 SEC, 넥세라 테크놀로지스 Form 4 공시 접수
+[SEC 공시] Faeth Therapeutics Form 4 접수 안내
 
-· 출처: U.S. SEC EDGAR
-· 공시 유형: Form 4
+· 접수 문서: 미국 증권거래위원회(SEC) 공식 전자공시 Form 4
+· 대상 기업: Faeth Therapeutics, Inc. (고유번호: 0001829802)
 
 공식 원문과 상세 조건 정리:
-/posts/sec-form4-a6f53db7326d.html
+/posts/sec-form4-984be5f93093.html
 
 #데일리브리핑 #실용정보 #공식출처요약
