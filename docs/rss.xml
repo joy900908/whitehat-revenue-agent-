@@ -5,6 +5,41 @@
 <description>공식 출처 기반 화이트햇 데일리 큐레이션</description>
 
                 <item>
+                  <title>[Product Hunt] 글로벌 주목 신제품 프로젝트 Hum 동향</title>
+                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-ed1b40e40d3e.html</link>
+                  <description>출처: Product Hunt 공식 Atom 피드 단독 분석</description>
+                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-ed1b40e40d3e.html</guid>
+                </item>
+                
+                <item>
+                  <title>Product Hunt 신규 주목 프로젝트: Convoza 브리핑</title>
+                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-d7a85b0ac121.html</link>
+                  <description>출처: Product Hunt 공식 Atom 피드 기반 신규 프로젝트 수집</description>
+                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-d7a85b0ac121.html</guid>
+                </item>
+                
+                <item>
+                  <title>[Product Hunt] 글로벌 주목 신제품 Kelvin 공식 피드 공개</title>
+                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-b081f74c7a99.html</link>
+                  <description>출처: Product Hunt 공식 Atom 피드 기반 신규 프로젝트</description>
+                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-b081f74c7a99.html</guid>
+                </item>
+                
+                <item>
+                  <title>Product Hunt 신규 주목 프로젝트: Lucebox</title>
+                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-644847cd021a.html</link>
+                  <description>출처: Product Hunt 공식 Atom 피드</description>
+                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-644847cd021a.html</guid>
+                </item>
+                
+                <item>
+                  <title>[Product Hunt] 글로벌 주목 신규 프로젝트 Metal 소개</title>
+                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-b1ca36bb6ce8.html</link>
+                  <description>출처: Product Hunt 공식 Atom 피드 기반 신규 프로젝트</description>
+                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/ph-b1ca36bb6ce8.html</guid>
+                </item>
+                
+                <item>
                   <title>[미국 SEC 공시] Mataac Lara 관련 Form 4 접수 (2026년 12월 31일)</title>
                   <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/sec-form4-8b535421c8be.html</link>
                   <description>접수 문서: 미국 증권거래위원회(SEC) 공식 전자공시 Form 4</description>
@@ -177,41 +212,6 @@
                   <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/dart-20261231900254.html</link>
                   <description>기업명: 위드텍 (종목코드: 348350)</description>
                   <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/dart-20261231900254.html</guid>
-                </item>
-                
-                <item>
-                  <title>폰드그룹, 주식등의대량보유상황보고서(일반) 공시 접수</title>
-                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/dart-20261231000224.html</link>
-                  <description>기업명: 폰드그룹 (종목코드: 472850)</description>
-                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/dart-20261231000224.html</guid>
-                </item>
-                
-                <item>
-                  <title>2027년 소상공인 지원금 총정리 및 1월 접수 사업 안내</title>
-                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/gov-rss-69b1bf008b9e.html</link>
-                  <description>브런치 RSS를 통해 2027년 소상공인 지원금 및 1월 접수 사업 공고 소식이 등록되었습니다.</description>
-                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/gov-rss-69b1bf008b9e.html</guid>
-                </item>
-                
-                <item>
-                  <title>중기부, &#x27;2027년 지역상권육성 사업&#x27; 모집공고 - 글로벌뉴스통신GNA</title>
-                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/gov-rss-0e51f6b835ac.html</link>
-                  <description>정부·지자체 지원사업 및 소상공인·창업 지원 관련 최신 공고 소식입니다: 중기부, &#x27;2027년 지역상권육성 사업&#x27; 모집공고 - 글로벌뉴스통신GNA</description>
-                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/gov-rss-0e51f6b835ac.html</guid>
-                </item>
-                
-                <item>
-                  <title>미국 SEC, 넥세라 테크놀로지스 Form 4 공시 접수</title>
-                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/sec-form4-a6f53db7326d.html</link>
-                  <description>출처: U.S. SEC EDGAR</description>
-                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/sec-form4-a6f53db7326d.html</guid>
-                </item>
-                
-                <item>
-                  <title>미국 SEC Form 4 공식 전자공시 접수 건 안내 (토머 에치오니)</title>
-                  <link>https://joy900908.github.io/whitehat-revenue-agent-/posts/sec-form4-12f5e01ea43a.html</link>
-                  <description>출처: 미국 증권거래위원회(SEC) 공식 전자공시 시스템(EDGAR)</description>
-                  <guid>https://joy900908.github.io/whitehat-revenue-agent-/posts/sec-form4-12f5e01ea43a.html</guid>
                 </item>
                 
 </channel></rss>

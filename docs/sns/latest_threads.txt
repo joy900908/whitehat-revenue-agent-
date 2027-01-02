@@ -1,11 +1,11 @@
-[2027-01-01 오늘의 실용 브리핑]
+[2027-01-02 오늘의 실용 브리핑]
 
-[미국 SEC 공시] Mataac Lara 관련 Form 4 접수 (2026년 12월 31일)
+Product Hunt 신규 주목 프로젝트: Lucebox
 
-· 접수 문서: 미국 증권거래위원회(SEC) 공식 전자공시 Form 4
-· 보고자/대상: Mataac Lara (CIK: 0001935707)
+· 출처: Product Hunt 공식 Atom 피드
+· 국내검색동향: 네이버 API 미설정 (해외 공식 피드 단독 분석)
 
 공식 원문과 상세 조건 정리:
-/posts/sec-form4-8b535421c8be.html
+/posts/ph-644847cd021a.html
 
 #데일리브리핑 #실용정보 #공식출처요약
