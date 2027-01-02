@@ -165,13 +165,41 @@ class RevenueOptimizer:
         if not import_path.exists():
             return 0
         with import_path.open("r", encoding="utf-8") as f:
-            records = json.load(f)
+            data = json.load(f)
+
+        if isinstance(data, dict):
+            if isinstance(data.get("records"), list):
+                records = data["records"]
+            elif isinstance(data.get("channels"), dict):
+                count = 0
+                for channel, amount in data["channels"].items():
+                    rev = float(amount or 0.0)
+                    if rev > 0:
+                        self.storage.record_outcome(
+                            arm_type="channel",
+                            arm_id=str(channel),
+                            topic="all",
+                            clicks=0,
+                            conversions=0,
+                            revenue_krw=rev,
+                        )
+                        count += 1
+                return count
+            else:
+                return 0
+        elif isinstance(data, list):
+            records = data
+        else:
+            return 0
+
         count = 0
         for rec in records:
+            if not isinstance(rec, dict) or "arm_type" not in rec or "arm_id" not in rec:
+                continue
             self.storage.record_outcome(
                 arm_type=rec["arm_type"],
                 arm_id=rec["arm_id"],
-                topic=rec["topic"],
+                topic=rec.get("topic", "all"),
                 clicks=int(rec.get("clicks", 0)),
                 conversions=int(rec.get("conversions", 0)),
                 revenue_krw=float(rec.get("revenue_krw", 0.0)),
