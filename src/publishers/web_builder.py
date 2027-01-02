@@ -485,6 +485,13 @@ class WebArchiveBuilder:
         </header>
         """
 
+    def _is_substantial_post(self, payload: dict[str, Any]) -> bool:
+        """구글 애드센스 '저가치/얇은 콘텐츠' 판정 방지를 위한 최소 본문 분량 기준."""
+        bullets_len = sum(len(str(b)) for b in payload.get("summary_bullets", []))
+        tip_len = len(str(payload.get("action_tip", "")))
+        facts_len = sum(len(str(k)) + len(str(v)) for k, v in payload.get("verified_facts", {}).items())
+        return (bullets_len + tip_len + facts_len) >= 450
+
     def _render_post(self, record: dict[str, Any]) -> str:
         p = record["payload"]
         topic = record["topic"]
@@ -546,12 +553,18 @@ class WebArchiveBuilder:
         disclosures_html = "".join(
             f"<p>{html.escape(d)}</p>" for d in p.get("disclosures", [])
         )
+        robots_meta = (
+            '<meta name="robots" content="index, follow" />'
+            if self._is_substantial_post(p)
+            else '<meta name="robots" content="noindex, follow" />'
+        )
 
         return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  {robots_meta}
   <title>{headline} | {html.escape(self.site_title)}</title>
   <meta name="description" content="{html.escape(' '.join(p.get('summary_bullets', []))[:155])}" />
   <link rel="canonical" href="{html.escape(f'{self.base_url}/posts/{slug}.html')}" />
@@ -634,7 +647,8 @@ class WebArchiveBuilder:
             topic = rec["topic"]
             topic_name, color, _ = TOPIC_LABELS.get(topic, (topic, "#334155", "#f1f5f9"))
             post_url = f"{self.base_url}/posts/{slug}.html"
-            sitemap_urls.append(post_url)
+            if self._is_substantial_post(p):
+                sitemap_urls.append(post_url)
 
             first_bullet = html.escape((p.get("summary_bullets") or [""])[0][:135])
             search_blob = html.escape(f"{p['headline']} {p['source_name']} {first_bullet}".lower())
