@@ -608,7 +608,7 @@ class WebArchiveBuilder:
 
     <footer>
       <span>&copy; {now_kst().year} {html.escape(self.site_title)} · White-Hat Verified</span>
-      <span><a href="../rss.xml">RSS</a> · <a href="../sitemap.xml">Sitemap</a></span>
+      <span><a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../terms.html">이용약관</a> · <a href="../contact.html">문의</a> · <a href="../rss.xml">RSS</a> · <a href="../sitemap.xml">Sitemap</a></span>
     </footer>
   </div>
   {self._telemetry_script()}
@@ -747,7 +747,7 @@ class WebArchiveBuilder:
 
     <footer>
       <span>&copy; {now_kst().year} {html.escape(self.site_title)} · 공식 출처 기반 무스팸 큐레이션</span>
-      <span><a href="tools/index.html">무료 계산기</a> · <a href="guides/index.html">비교 가이드</a> · <a href="rss.xml">RSS</a> · <a href="sitemap.xml">Sitemap</a></span>
+      <span><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="contact.html">문의</a> · <a href="tools/index.html">무료 계산기</a> · <a href="guides/index.html">비교 가이드</a> · <a href="rss.xml">RSS</a> · <a href="sitemap.xml">Sitemap</a></span>
     </footer>
   </div>
   <script>
@@ -796,6 +796,10 @@ class WebArchiveBuilder:
         # 글로벌 영문 허브 (/en/index.html) 자동 빌드
         en_url = self._build_global_en_hub(records)
         sitemap_urls.append(en_url)
+
+        # 애드센스·검색엔진 신뢰 필수 페이지 4종 (소개/개인정보처리방침/이용약관/문의) 자동 빌드
+        policy_urls = self._build_policy_pages()
+        sitemap_urls.extend(policy_urls)
 
         today_iso = now_kst().strftime("%Y-%m-%d")
         sitemap_xml = (
@@ -902,7 +906,7 @@ class WebArchiveBuilder:
 
     <footer>
       <span>&copy; {now_kst().year} {html.escape(self.site_title)}</span>
-      <span><a href="../index.html">한국어 메인</a> · <a href="../rss.xml">RSS</a> · <a href="../sitemap.xml">Sitemap</a></span>
+      <span><a href="../index.html">한국어 메인</a> · <a href="../about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../contact.html">Contact</a> · <a href="../sitemap.xml">Sitemap</a></span>
     </footer>
   </div>
   {self._telemetry_script()}
@@ -911,3 +915,136 @@ class WebArchiveBuilder:
 """
         (en_dir / "index.html").write_text(en_html, encoding="utf-8")
         return f"{self.base_url}/en/index.html"
+
+    def _build_policy_pages(self) -> list[str]:
+        """구글 애드센스 심사 및 사용자 신뢰 필수 페이지 4종 자동 생성."""
+        contact_email = os.getenv("REPORT_TO_EMAIL", "joy900908@gmail.com").strip() or "joy900908@gmail.com"
+        year = now_kst().year
+        today_str = now_kst().strftime("%Y년 %m월 %d일")
+        site = html.escape(self.site_title)
+
+        pages = [
+            (
+                "about.html",
+                "사이트 소개 및 편집 원칙",
+                "공식 공공데이터·금융 공시·실무 계산기를 기반으로 검증된 정보만 제공하는 운영 원칙을 안내합니다.",
+                f"""
+                <h1>사이트 소개 및 편집 원칙</h1>
+                <p><strong>{site}</strong>는 소상공인·창업자·개인 투자자·이커머스 셀러가 매일 확인해야 하는 핵심 공공데이터와 금융·시장 정보를 한곳에서 쉽고 정확하게 살펴볼 수 있도록 구축된 실용 정보 허브입니다.</p>
+                <h2>1. 다루는 주요 주제</h2>
+                <ul>
+                  <li><strong>정부지원금 및 공공입찰</strong>: 중소벤처기업부·K-Startup·나라장터 등 공식 공고 기반 핵심 자격·마감일 브리핑</li>
+                  <li><strong>국내·미국 금융 및 공시</strong>: 금융감독원 DART, 미국 SEC EDGAR 공시 및 청약·배당 일정 요약</li>
+                  <li><strong>해외 트렌드·이커머스 소싱</strong>: 글로벌 신제품 동향, 마진 구조 및 셀러 실무 체크포인트</li>
+                  <li><strong>무료 실무 계산기 및 비교 가이드</strong>: 이커머스 마진 계산기, 배당금 세후 계산기, 정부지원금 자부담 계산기 제공</li>
+                </ul>
+                <h2>2. 편집 및 팩트체크 기준</h2>
+                <p>모든 콘텐츠는 공식 기관 발표·공시 원문 등 확인 가능한 1차 출처를 우선 참조하며, 과장된 수익 보장이나 스팸성 유도를 배제합니다. 제휴 링크가 포함된 경우 본문과 하단에 명확히 제휴 사실을 고지합니다.</p>
+                <h2>3. 운영 정보</h2>
+                <p>운영 주체: CJL Labs ({site} 편집팀)<br/>문의 이메일: <a href="mailto:{html.escape(contact_email)}">{html.escape(contact_email)}</a></p>
+                """,
+            ),
+            (
+                "privacy.html",
+                "개인정보처리방침",
+                f"{site}의 개인정보 보호, Google Analytics 및 Google AdSense 쿠키 사용 방침을 안내합니다.",
+                f"""
+                <h1>개인정보처리방침</h1>
+                <p><strong>{site}</strong>(이하 '본 사이트')는 방문자의 개인정보를 소중히 여기며, 관련 법령 및 Google 게시자 정책을 준수합니다. (시행일: {today_str})</p>
+                <h2>1. 수집하는 정보 및 이용 목적</h2>
+                <p>본 사이트는 별도의 회원가입 없이 누구나 이용할 수 있으며, 이름·전화번호·주민등록번호 등 민감한 개인정보를 직접 수집하지 않습니다. 다만 서비스 품질 개선과 방문 통계 분석을 위해 아래와 같은 비식별 접속 정보가 자동 수집될 수 있습니다.</p>
+                <ul>
+                  <li>방문 페이지, 체류 시간, 브라우저 종류, 기기 유형, 유입 경로 등 익명 통계 데이터</li>
+                </ul>
+                <h2>2. Google Analytics(GA4) 사용 안내</h2>
+                <p>본 사이트는 트래픽 분석을 위해 Google LLC의 Google Analytics를 사용합니다. 수집된 데이터는 익명화되어 사이트 콘텐츠 개선에만 활용됩니다.</p>
+                <h2>3. Google AdSense 및 제3자 광고 쿠키 안내</h2>
+                <p>본 사이트는 운영 재원 마련을 위해 Google AdSense 광고를 게재할 수 있습니다.</p>
+                <ul>
+                  <li>Google을 포함한 제3자 공급업체는 쿠키를 사용하여 사용자의 본 사이트 또는 다른 웹사이트 이전 방문 기록을 기반으로 맞춤형 광고를 게재할 수 있습니다.</li>
+                  <li>Google의 광고 쿠키 사용으로 인해 Google 및 파트너는 사용자의 사이트 방문 기록을 토대로 적합한 광고를 표시할 수 있습니다.</li>
+                  <li>사용자는 언제든지 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google 광고 설정</a> 페이지에서 맞춤형 광고를 비활성화(Opt-out)할 수 있습니다.</li>
+                </ul>
+                <h2>4. 제휴 링크 안내</h2>
+                <p>본 사이트의 일부 추천 링크는 공식 파트너스·제휴 프로그램 링크이며, 방문자가 해당 링크를 통해 서비스를 이용할 경우 본 사이트에 소정의 수수료가 지급될 수 있습니다. 이는 방문자의 이용 비용에 추가 부담을 주지 않습니다.</p>
+                <h2>5. 개인정보 보호 문의</h2>
+                <p>개인정보 및 쿠키 처리와 관련한 문의는 <a href="mailto:{html.escape(contact_email)}">{html.escape(contact_email)}</a>로 연락해 주시기 바랍니다.</p>
+                """,
+            ),
+            (
+                "terms.html",
+                "이용약관 및 면책조항",
+                f"{site} 이용 조건, 저작권 정책 및 금융·지원금 정보에 대한 면책조항을 안내합니다.",
+                f"""
+                <h1>이용약관 및 면책조항</h1>
+                <p>본 약관은 <strong>{site}</strong>가 제공하는 모든 웹 페이지, 브리핑 콘텐츠 및 무료 계산기 도구의 이용 조건을 규정합니다. (최종 업데이트: {today_str})</p>
+                <h2>1. 정보 제공의 성격 및 면책조항</h2>
+                <ul>
+                  <li>본 사이트에 게시된 정부지원금, 입찰 공고, 주식·공시, 부동산 및 세무 관련 요약 정보는 <strong>일반적인 정보 제공 및 실무 참고 목적</strong>으로 작성되었습니다.</li>
+                  <li>본 사이트의 콘텐츠는 투자 권유, 법률·세무 자문 또는 공식 기관의 유권해석이 아닙니다. 최종 의사결정 및 신청 전 반드시 해당 주관 기관·공시 원문(DART, SEC, K-Startup, 나라장터 등)을 직접 확인하시기 바랍니다.</li>
+                  <li>무료 계산기 결과는 참고용 추정치이며, 실제 세금·수수료·지원금 산정 결과와 차이가 발생할 수 있습니다.</li>
+                </ul>
+                <h2>2. 저작권 및 콘텐츠 이용</h2>
+                <p>본 사이트가 자체 작성한 요약문, 가이드, 계산기 UI 및 편집 구성의 저작권은 본 사이트에 있습니다. 출처를 명시한 비상업적 공유는 가능하나, 무단 전재 및 상업적 대량 복제는 금지됩니다.</p>
+                <h2>3. 외부 링크</h2>
+                <p>본 사이트는 독자의 편의를 위해 외부 공식 기관 및 파트너 웹사이트로 연결되는 링크를 제공합니다. 외부 사이트의 정책 및 서비스 내용에 대해서는 해당 사이트의 약관이 적용됩니다.</p>
+                """,
+            ),
+            (
+                "contact.html",
+                "문의 및 오류 제보",
+                f"{site} 운영팀 연락처, 콘텐츠 오류 정정 요청, 저작권 및 제휴 문의 안내입니다.",
+                f"""
+                <h1>문의 및 오류 제보</h1>
+                <p><strong>{site}</strong>를 이용해 주셔서 감사합니다. 콘텐츠 오류 정정, 계산기 개선 제안, 저작권 문의 또는 공식 제휴 관련 의견이 있으시면 아래 이메일로 언제든 연락해 주세요.</p>
+                <div class="card" style="margin:20px 0;">
+                  <p style="margin:0 0 8px;"><strong>운영팀 공식 이메일</strong></p>
+                  <p style="margin:0;font-size:1.08rem;"><a href="mailto:{html.escape(contact_email)}">{html.escape(contact_email)}</a></p>
+                  <p style="margin:10px 0 0;color:var(--muted);font-size:0.9rem;">접수된 문의는 영업일 기준 2~3일 이내에 확인 후 회신드립니다.</p>
+                </div>
+                <h2>자주 접수되는 문의 유형</h2>
+                <ul>
+                  <li>공고 마감일·공시 수치 등 사실관계 정정 요청</li>
+                  <li>무료 실무 계산기(마진·배당·자부담) 신규 기능 제안</li>
+                  <li>저작권 및 인용 출처 표기 관련 요청</li>
+                </ul>
+                """,
+            ),
+        ]
+
+        built_urls: list[str] = []
+        for filename, title, desc, body_html in pages:
+            page_url = f"{self.base_url}/{filename}"
+            page_html = f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{html.escape(title)} | {site}</title>
+  <meta name="description" content="{html.escape(desc)}" />
+  <link rel="canonical" href="{html.escape(page_url)}" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  {self._gsc_head()}
+  {self._adsense_head()}
+  <style>{self._base_css()}</style>
+</head>
+<body>
+  <div id="read-progress"></div>
+  {self._sticky_header_html("", "")}
+  <div class="wrap">
+    <main class="article-body" style="max-width:820px;margin:28px auto;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:32px;">
+      {body_html}
+    </main>
+    <footer>
+      <span>&copy; {year} {site} · 공식 출처 기반 무스팸 큐레이션</span>
+      <span><a href="index.html">홈</a> · <a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="contact.html">문의</a></span>
+    </footer>
+  </div>
+  {self._telemetry_script()}
+</body>
+</html>
+"""
+            (self.docs_dir / filename).write_text(page_html, encoding="utf-8")
+            built_urls.append(page_url)
+        return built_urls
